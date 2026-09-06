@@ -1,0 +1,25 @@
+# Nota: los patrones van anclados a la raíz (/) a propósito.
+# Sin la barra inicial, "*.pdf" excluiría también los dossiers de public/,
+# que sí forman parte del sitio.
+
+node_modules
+.next
+out
+.git
+
+# Artefactos y documentación interna que no intervienen en el build
+/out-docker
+/out.rar
+/talpa_web_plesk.zip
+/Info_Talpa_Web.pdf
+/Info_Talpa_Web.xlsx
+/Información miembros equipo.pdf
+/DEPLOYMENT_INSTRUCTIONS.txt
+/INICIAR_SITIO_WEB.bat
+/desktop.ini
+/GUIA_SUBIDA_PLESK.md
+/CLAUDE.md
+/.claude
+
+# Nunca meter secretos en la imagen
+.env*

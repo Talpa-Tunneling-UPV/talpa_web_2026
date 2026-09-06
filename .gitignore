@@ -7,6 +7,9 @@
 /.next/
 /out/
 
+# salida del build en Docker (docker build --output)
+/out-docker/
+
 # production
 /build
 
