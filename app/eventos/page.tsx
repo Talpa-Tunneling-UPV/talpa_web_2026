@@ -357,7 +357,7 @@ export default function EventosPage() {
                 {t("events.joinDescription")}
               </p>
               <Button asChild className="btn-primary">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdyjIfYQlXzuvfqzczbDjWh75WYl4gSYObInoUT2xMlE8WrBg/viewform?pli=1" target="_blank" rel="noopener noreferrer">
+                <a href="https://forms.gle/EjWgqKfQYBbdy6t78" target="_blank" rel="noopener noreferrer">
                   {t("events.joinButton")}
                 </a>
               </Button>

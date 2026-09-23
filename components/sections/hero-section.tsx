@@ -113,7 +113,7 @@ export function HeroSection() {
               size="lg"
               className="bg-[#00338D] hover:bg-blue-700 text-white px-8 py-4 text-lg font-semibold group"
             >
-              <Link href="https://docs.google.com/forms/d/e/1FAIpQLSdyjIfYQlXzuvfqzczbDjWh75WYl4gSYObInoUT2xMlE8WrBg/viewform?pli=1" target="_blank" rel="noopener noreferrer">
+              <Link href="https://forms.gle/EjWgqKfQYBbdy6t78" target="_blank" rel="noopener noreferrer">
                 {t("hero.joinTeam")}
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>

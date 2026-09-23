@@ -397,7 +397,7 @@ export default function EquipoPage() {
             <p className="text-white/80 mb-6">{t("team.joinDescription")}</p>
             <Button asChild className="btn-primary">
               <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSdyjIfYQlXzuvfqzczbDjWh75WYl4gSYObInoUT2xMlE8WrBg/viewform?pli=1"
+                href="https://forms.gle/EjWgqKfQYBbdy6t78"
                 target="_blank"
                 rel="noopener noreferrer"
               >
