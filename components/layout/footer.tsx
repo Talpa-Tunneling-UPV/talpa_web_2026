@@ -36,6 +36,9 @@ export function Footer() {
             <p className="text-sm text-white/80">
               Edificio 4Q · Camino de Vera s/n · 46022 Valencia
             </p>
+            <p className="text-sm text-white/80">
+              ETS de Ingeniería de Caminos, Canales y Puertos · 
+            </p>
             <a
               href="mailto:talpatunnelingupv@gmail.com"
               className="text-sm text-white/80 transition-colors hover:text-white"
