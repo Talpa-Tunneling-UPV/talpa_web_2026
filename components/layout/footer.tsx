@@ -7,89 +7,103 @@ import { useTranslation } from "@/hooks/use-translation"
 
 export function Footer() {
   const { t } = useTranslation()
+
+  const mainLinks = [
+    { href: "/equipo", label: t("navigation.team") },
+    { href: "/tuneladora", label: t("navigation.tunneler") },
+    { href: "/prensa", label: t("navigation.press") },
+    { href: "/eventos", label: t("navigation.events") },
+  ]
+
+  const legalLinks = [
+    { href: "/privacidad", label: t("footer.privacy") },
+    { href: "/terminos", label: t("footer.terms") },
+    { href: "/cookies", label: t("footer.cookies") },
+  ]
+
+  const linkClass = "text-sm text-white/80 transition-colors hover:text-white"
+
   return (
-    <footer className="border-t border-white/10 bg-black">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Logo y descripción */}
-          <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center space-x-2 mb-4">
-              {/* Logo */}
-              <Image src="/logo.png" alt="Talpa Tunneling UPV" width={32} height={32} />
-              <span className="font-overpass text-white text-xl font-semibold">Talpa Tunneling UPV</span>
+    <footer>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_auto_auto] md:gap-x-24">
+          {/* Marca */}
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <Image src="/logo_blanco.svg" alt="" width={24} height={24} className="h-6 w-6" />
+              <span className="font-bold text-white">Talpa Tunneling UPV</span>
             </div>
-            <p className="text-white/70 max-w-md">
-              {t("footer.description")}
+            <p className="text-sm text-white/80">
+              Edificio 4Q · Camino de Vera s/n · 46022 Valencia
             </p>
-            <div className="flex space-x-4 mt-6">
-              <Link href="https://www.instagram.com/talpatunnelingupv/" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-[#00338d] transition-colors">
+            <a
+              href="mailto:talpatunnelingupv@gmail.com"
+              className="text-sm text-white/80 transition-colors hover:text-white"
+            >
+              talpatunnelingupv@gmail.com
+            </a>
+            <div className="flex gap-4 mt-5">
+              <a
+                href="https://www.instagram.com/talpatunnelingupv/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="text-white/80 transition-colors hover:text-white"
+              >
                 <Instagram className="h-5 w-5" />
-              </Link>
-              <Link href="https://www.linkedin.com/company/talpa-tunneling-upv" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-[#00338d] transition-colors">
+              </a>
+              <a
+                href="https://www.linkedin.com/company/talpa-tunneling-upv"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-white/80 transition-colors hover:text-white"
+              >
                 <Linkedin className="h-5 w-5" />
-              </Link>
-              <Link
+              </a>
+              <a
                 href="mailto:talpatunnelingupv@gmail.com"
-                className="text-white/70 hover:text-[#00338d] transition-colors"
+                aria-label="Email"
+                className="text-white/80 transition-colors hover:text-white"
               >
                 <Mail className="h-5 w-5" />
-              </Link>
+              </a>
             </div>
           </div>
 
-          {/* Enlaces rápidos */}
-          <div>
-            <h3 className="font-overpass font-semibold text-lg mb-4">{t("footer.quickLinks")}</h3>
+          {/* Navegación */}
+          <nav aria-label="Enlaces del sitio">
             <ul className="space-y-2">
-              <li>
-                <Link href="/equipo" className="text-white/70 hover:text-white transition-colors">
-                  {t("navigation.team")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/tuneladora" className="text-white/70 hover:text-white transition-colors">
-                  {t("navigation.tunneler")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/prensa" className="text-white/70 hover:text-white transition-colors">
-                  {t("navigation.press")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/eventos" className="text-white/70 hover:text-white transition-colors">
-                  {t("navigation.events")}
-                </Link>
-              </li>
+              {mainLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contacto */}
-          <div>
-            <h3 className="font-overpass font-semibold text-lg mb-4">{t("footer.contact")}</h3>
-            <ul className="space-y-2 text-white/70">
-              <li>Edificio 4Q (Talpa Tunneling UPV)</li>
-              <li>Universidad Politécnica de Valencia</li>
-              <li>Camino de Vera, s/n</li>
-              <li>46022 Valencia, España</li>
-              <li>talpatunnelingupv@gmail.com</li>
-
+          {/* Legal */}
+          <nav aria-label="Información legal">
+            <ul className="space-y-2">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
         </div>
-
-        <div className="border-t border-white/10 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-white/70 text-sm">
-© {new Date().getFullYear()} Talpa Tunneling UPV. {t("footer.rights")}
+      </div>
+            <div className="container mx-auto mt-8 border-t pt-5 pb-5 flex flex-col md:flex-row justify-between items-center"
+  style={{ borderColor: "rgba(255, 255, 255, 0.2)" }}>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sm text-white/60 text-center">
+            © {new Date().getFullYear()} Talpa Tunneling UPV. Todos los derechos reservados.
           </p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link href="/privacidad" className="text-white/70 hover:text-white text-sm transition-colors">
-              {t("footer.privacy")}
-            </Link>
-            <Link href="/terminos" className="text-white/70 hover:text-white text-sm transition-colors">
-              {t("footer.terms")}
-            </Link>
-          </div>
         </div>
       </div>
     </footer>
