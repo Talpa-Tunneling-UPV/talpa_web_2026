@@ -27,37 +27,31 @@ export default function TuneladoraPage() {
       name: t("tunneler.cuttingHead"),
       description: t("tunneler.cuttingHeadDesc"),
       subsystem: t("tunneler.cuttingExcavation"),
-      status: t("tunneler.enDesarrollo"),
     },
     {
       name: t("tunneler.propulsionSystem"),
       description: t("tunneler.propulsionSystemDesc"),
       subsystem: t("tunneler.propulsionTitle"),
-      status: t("tunneler.prototipo"),
     },
     {
       name: t("tunneler.structuralChassis"),
       description: t("tunneler.structuralChassisDesc"),
       subsystem: t("tunneler.structuralDesign"),
-      status: t("tunneler.disenoFinal"),
     },
     {
       name: t("tunneler.evacuationSystem"),
       description: t("tunneler.evacuationSystemDesc"),
       subsystem: t("tunneler.materialHandlingTitle"),
-      status: t("tunneler.enDesarrollo"),
     },
     {
       name: t("tunneler.controlSystem"),
       description: t("tunneler.controlSystemDesc"),
       subsystem: t("tunneler.automationTitle"),
-      status: t("tunneler.investigacion"),
     },
     {
       name: t("tunneler.electricalFeeding"),
       description: t("tunneler.electricalFeedingDesc"),
       subsystem: t("tunneler.electricalSystems"),
-      status: t("tunneler.prototipo"),
     },
   ]
 
@@ -206,27 +200,9 @@ export default function TuneladoraPage() {
                   className="glass-card border-white/10 hover:border-white/30 transition-all duration-300"
                 >
                   <CardContent className="p-6">
-                    <div className="flex items-start justify-between mb-4">
-                      <h3 className="font-overpass font-semibold text-lg">{component.name}</h3>
-                      <Badge
-                        variant={component.status === t("tunneler.disenoFinal") ? "default" : "secondary"}
-                        className={`text-xs ${
-                          component.status === t("tunneler.disenoFinal")
-                            ? "bg-green-500/20 text-green-400"
-                            : component.status === t("tunneler.prototipo")
-                              ? "bg-yellow-500/20 text-yellow-400"
-                              : component.status === t("tunneler.enDesarrollo")
-                                ? "bg-blue-500/20 text-blue-400"
-                                : "bg-purple-500/20 text-purple-400"
-                        }`}
-                      >
-                        {component.status}
-                      </Badge>
-                    </div>
-
+                    <h3 className="font-overpass font-semibold text-lg mb-3">{component.name}</h3>
                     <p className="text-white/80 text-sm mb-4">{component.description}</p>
-
-                    <Badge variant="outline" className="text-xs border-[#00338d]/50 text-[#00338d]">
+                    <Badge variant="outline" className="text-xs border-[--accent-blue]/50 text-[--accent-blue]">
                       {component.subsystem}
                     </Badge>
                   </CardContent>
