@@ -1,11 +1,25 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { DM_Sans, Unbounded } from "next/font/google"
+// @ts-ignore
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TranslationProvider } from "@/components/translation-provider"
 import { Navigation } from "@/components/layout/navigation"
 import { Footer } from "@/components/layout/footer"
 import { CookieBanner } from "@/components/layout/cookie-banner"
+
+const fontDisplay = Unbounded({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
+  display: "swap",
+})
+
+const fontBody = DM_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-body",
+  display: "swap",
+})
 
 const siteUrl = "https://talpatunneling.webs.upv.es"
 
@@ -160,7 +174,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="es" className="dark" suppressHydrationWarning={true}>
+    <html lang="es" className={`dark ${fontDisplay.variable} ${fontBody.variable}`} suppressHydrationWarning={true}>
       <body className="font-sans bg-black text-white antialiased">
         <script
           type="application/ld+json"
@@ -172,7 +186,7 @@ export default function RootLayout({
         />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <TranslationProvider>
-            <div className="min-h-screen flex flex-col">
+            <div className="min-h-screen flex flex-col bg-talpa">
               <Navigation />
               <main className="flex-1">{children}</main>
               <Footer />

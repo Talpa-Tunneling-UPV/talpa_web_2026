@@ -10,7 +10,18 @@ const config: Config = {
   ],
   theme: {
   	extend: {
-  		colors: {
+		  fontFamily: {
+			  sans: ['var(--font-body)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
+			  display: ['var(--font-display)', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif']
+		  },
+		  colors: {
+			talpa: {
+  				blue: '#00338D',
+  				light: '#EEEEEE',
+  				teal: '#70AEAE',
+  				wine: '#732620',
+  				amber: '#E48906'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
