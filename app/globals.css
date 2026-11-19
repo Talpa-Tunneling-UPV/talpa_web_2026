@@ -38,6 +38,8 @@
     @apply bg-black text-white;
     font-feature-settings: "rlig" 1, "calt" 1;
     font-synthesis: none;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1,
