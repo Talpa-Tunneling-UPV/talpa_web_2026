@@ -26,11 +26,11 @@ const siteUrl = "https://talpatunneling.webs.upv.es"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Talpa Tunneling UPV | Microtuneladora Not-a-Boring Competition 2025",
+    default: "Talpa Tunneling UPV | Microtuneladora Not-a-Boring Competition 2027",
     template: "%s | Talpa Tunneling UPV"
   },
   description:
-    "Talpa Tunneling UPV - Equipo de estudiantes de la Universidad Politécnica de Valencia desarrollando microtuneladoras innovadoras para la Not-a-Boring Competition 2025. Tecnología de vanguardia en tunelización subterránea.",
+    "Talpa Tunneling UPV - Equipo de estudiantes de la Universidad Politécnica de Valencia desarrollando microtuneladoras innovadoras para la Not-a-Boring Competition 2027. Tecnología de vanguardia en tunelización subterránea.",
   keywords: [
     "Talpa Tunneling",
     "Talpa Tunneling UPV",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "microtuneladora",
     "tuneladora",
     "Not-a-Boring Competition",
-    "Not a Boring Competition 2025",
+    "Not a Boring Competition 2027",
     "UPV Valencia",
     "Universidad Politécnica de Valencia",
     "ingeniería UPV",
@@ -77,8 +77,8 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: siteUrl,
     siteName: "Talpa Tunneling UPV",
-    title: "Talpa Tunneling UPV | Microtuneladora Not-a-Boring Competition 2025",
-    description: "Equipo de estudiantes de la UPV desarrollando microtuneladoras de vanguardia para revolucionar el transporte subterráneo. Not-a-Boring Competition 2025.",
+    title: "Talpa Tunneling UPV | Microtuneladora Not-a-Boring Competition 2027",
+    description: "Equipo de estudiantes de la UPV desarrollando microtuneladoras de vanguardia para revolucionar el transporte subterráneo. Not-a-Boring Competition 2027.",
     images: [
       {
         url: `${siteUrl}/eventos/IMG_3610.jpg`,
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Talpa Tunneling UPV | Microtuneladora Not-a-Boring Competition",
-    description: "Desarrollamos microtuneladoras de vanguardia. Equipo UPV en la Not-a-Boring Competition 2025.",
+    description: "Desarrollamos microtuneladoras de vanguardia. Equipo UPV en la Not-a-Boring Competition 2027.",
     images: [`${siteUrl}/eventos/IMG_3610.jpg`],
     creator: "@TalpaTunneling",
     site: "@TalpaTunneling",
@@ -133,7 +133,7 @@ export default function RootLayout({
     "alternateName": "Talpa UPV",
     "url": "https://talpatunneling.webs.upv.es",
     "logo": "https://talpatunneling.webs.upv.es/logo.png",
-    "description": "Equipo de estudiantes de la Universidad Politécnica de Valencia desarrollando microtuneladoras innovadoras para la Not-a-Boring Competition 2025",
+    "description": "Equipo de estudiantes de la Universidad Politécnica de Valencia desarrollando microtuneladoras innovadoras para la Not-a-Boring Competition 2027",
     "sameAs": [
       "https://www.instagram.com/talpa_tunneling_upv/",
       "https://www.linkedin.com/company/talpa-tunneling-upv/",
@@ -164,7 +164,7 @@ export default function RootLayout({
     "@type": "WebSite",
     "name": "Talpa Tunneling UPV",
     "url": "https://talpatunneling.webs.upv.es",
-    "description": "Desarrollamos microtuneladoras de vanguardia para la Not-a-Boring Competition 2025",
+    "description": "Desarrollamos microtuneladoras de vanguardia para la Not-a-Boring Competition 2027",
     "inLanguage": ["es-ES", "en-US"],
     "potentialAction": {
       "@type": "SearchAction",
