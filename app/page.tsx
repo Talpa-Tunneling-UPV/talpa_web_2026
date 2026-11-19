@@ -67,12 +67,12 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <main className="min-h-screen bg-black">
+      <div className="min-h-screen bg-black">
         <HeroSection />
         <StatsSection />
         <SubsystemsSection />
         <CTASection />
-      </main>
+      </div>
     </>
   )
 }
