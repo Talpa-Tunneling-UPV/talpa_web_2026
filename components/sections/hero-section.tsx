@@ -1,6 +1,6 @@
 "use client"
-
-import { motion } from "framer-motion"
+import { useState, useEffect } from "react"
+import { motion, useScroll, useTransform } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Play } from "lucide-react"
 import Link from "next/link"
@@ -33,14 +33,26 @@ const starPositions = [
 
 export function HeroSection() {
   const { t } = useTranslation()
-  
+  // Para ocultar la animación del mouse cuando el user baja la página \\
+  const { scrollY } = useScroll()
+  // De 0px a 100px de scroll, pasa de opacidad 1 (visible) a 0 (invisible) \\
+  const scrollIndicatorOpacity = useTransform(scrollY, [0, 100], [1, 0])
+
+  // Para ocultar la animación del mouse después de 4.5 segundos \\
+  const [isTimerVisible, setIsTimerVisible] = useState(true)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsTimerVisible(false)
+    }, 4500)
+
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-[#00338D] opacity-50" />
+    <section className="relative min-h-screen flex items-center justify-center">
 
       {/* Animated background elements */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 pointer-events-none">
         {starPositions.map((star, i) => (
           <motion.div
             key={i}
@@ -72,7 +84,7 @@ export function HeroSection() {
           >
             <div className="mb-8">
               <Image 
-                src="/logo.png" 
+                src="/logo_blanco.svg" 
                 alt="Talpa Tunneling UPV" 
                 width={80} 
                 height={80}
@@ -80,7 +92,7 @@ export function HeroSection() {
               />
             </div>
             <span className="inline-block px-4 py-2 bg-[#00338D] bg-opacity-20 border border-[#00338D] rounded-full text-[#00338D] text-sm font-medium mb-6">
-              Not-a-Boring Competition 2025
+              Not-a-Boring Competition
             </span>
           </motion.div>
 
@@ -136,10 +148,17 @@ export function HeroSection() {
 
       {/* Scroll indicator */}
       <motion.div
+        style={{ opacity: scrollIndicatorOpacity }}
+        className="absolute bottom-24 left-1/2 transform -translate-x-1/2 pointer-events-none"
+      ></motion.div>
+      <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        animate={{ opacity: isTimerVisible ? 1 : 0 }}
+        transition={{
+          delay: isTimerVisible ? 1.5 : 0,
+          duration: 0.5,
+        }}
+        className="absolute bottom-24 left-1/2 transform -translate-x-1/2"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}
