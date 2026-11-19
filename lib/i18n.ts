@@ -349,7 +349,10 @@ const esTranslations = {
     rights: "Todos los derechos reservados.",
     privacy: "Política de Privacidad",
     terms: "Términos de Uso",
-    cookies: "Política de Cookies"
+    cookies: "Política de Cookies",
+    privacyShort: "Privacidad",
+    termsShort: "Términos",
+    cookiesShort: "Cookies",
   },
   press: {
     title: "Sala de Prensa",
@@ -1076,7 +1079,10 @@ const enTranslations = {
     contact: "Contact",
     contactDesc: "If you have any questions about these terms and conditions, you can contact us:",
     email: "Email",
-    address: "Address"
+    address: "Address",
+    privacyShort: "Privacy",
+    termsShort: "Terms",
+    cookiesShort: "Cookies",
   },
   footer: {
     description: "Talpa Tunneling UPV is a team of students from the Polytechnic University of Valencia developing innovative tunneling technology.",
