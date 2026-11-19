@@ -8,17 +8,17 @@ import { useTranslation } from "@/hooks/use-translation"
 
 export function CTASection() {
   const { t } = useTranslation()
-  
+
   return (
-    <section className="py-20 bg-gradient-to-r from-[#00338D] to-blue-600">
+    <section className="py-20">
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-4xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-6"
+            className="text-2xl md:text-3xl font-bold text-white mb-5"
           >
             {t("cta.title")}
           </motion.h2>
@@ -28,7 +28,7 @@ export function CTASection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-blue-100 mb-12 leading-relaxed"
+            className="text-lg text-white/90 mb-10 leading-relaxed"
           >
             {t("cta.description")}
           </motion.p>
@@ -56,7 +56,7 @@ export function CTASection() {
               asChild
               variant="outline"
               size="lg"
-              className="border-white text-white hover:bg-white hover:text-[#00338D] px-8 py-4 text-lg font-semibold group"
+              className="bg-white/05 backdrop-blur-sm border-white/40 text-white hover:bg-white hover:text-[#00338D] px-8 py-4 text-lg font-semibold group transition-colors"
             >
               <Link href="/contacto">
                 <Briefcase className="mr-2 w-5 h-5" />

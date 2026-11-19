@@ -25,7 +25,7 @@ export function Footer() {
 
   return (
     <footer>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-2">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_auto_auto] md:gap-x-24">
           {/* Marca */}
           <div>
