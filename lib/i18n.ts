@@ -686,11 +686,12 @@ const esTranslations = {
     competition: "Competición",
     competitionDesc: "Not-a-Boring Competition",
     edition: "Edición",
+    editionValue: "2ª",   
     editionDesc: "En la Universitat Politècnica de València"
   },
   subsystems: {
     title: "Nuestros Subsistemas",
-    description: "Diez áreas especializadas trabajando en conjunto para crear la tuneladora más avanzada de la competición",
+    description: "Diez áreas especializadas trabajando en conjunto para crear la tuneladora más avanzada de la competición.",
     partners: "Partners",
     partnersDesc: "Gestión empresarial, patrocinios y relaciones estratégicas",
     marketing: "Marketing", 
@@ -700,7 +701,7 @@ const esTranslations = {
     structural: "Diseño Estructural",
     structuralDesc: "Chasis principal e integración de componentes",
     cutting: "Corte y Excavación",
-    cuttingDesc: "Cabezales cortadores y sistemas de perforación",
+    cuttingDesc: "Cabezal de corte y sistema de perforación",
     ventilation: "Ventilación y Desescombro",
     ventilationDesc: "Evacuación de materiales y refrigeración",
     terrain: "Terrenos",
@@ -765,7 +766,7 @@ const enTranslations = {
   cta: {
     title: "Ready to Make History?",
     description: "Join us on this underground adventure. We are looking for passionate students and visionary companies who want to be part of the future.",
-    joinStudent: "Join as Student", 
+    joinStudent: "Join as a Student", 
     collaborateCompany: "Collaborate as Company"
   },
   about: {
@@ -1426,21 +1427,22 @@ const enTranslations = {
     competition: "Competition",
     competitionDesc: "Not-a-Boring Competition",
     edition: "Edition",
+    editionValue: "1st", 
     editionDesc: "At the Universitat Politècnica de València"
   },
   subsystems: {
     title: "Our Subsystems",
-    description: "Ten specialized areas working together to create the most advanced tunneler in the competition",
+    description: "Ten specialized areas working together to create the most advanced tunneler in the competition.",
     partners: "Partners",
     partnersDesc: "Business management, sponsorships and strategic relationships",
     marketing: "Marketing",
-    marketingDesc: "Visual identity, communication and digital presence",
+    marketingDesc: "Visual identity, communication and social media",
     propulsion: "Propulsion", 
-    propulsionDesc: "Advancement systems and high-efficiency motors",
+    propulsionDesc: "Drive systems and high-efficiency motors",
     structural: "Structural Design",
     structuralDesc: "Main chassis and component integration",
     cutting: "Cutting and Excavation",
-    cuttingDesc: "Cutting heads and drilling systems",
+    cuttingDesc: "Cutting head and drilling systems",
     ventilation: "Ventilation and Debris Removal",
     ventilationDesc: "Material evacuation and cooling",
     terrain: "Terrain",
