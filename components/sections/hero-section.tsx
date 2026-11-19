@@ -1,6 +1,6 @@
 "use client"
 import { useState, useEffect } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
+import { motion, useScroll, useMotionValueEvent } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Play } from "lucide-react"
 import Link from "next/link"
@@ -35,8 +35,9 @@ export function HeroSection() {
   const { t } = useTranslation()
   // Para ocultar la animación del mouse cuando el user baja la página \\
   const { scrollY } = useScroll()
-  // De 0px a 100px de scroll, pasa de opacidad 1 (visible) a 0 (invisible) \\
-  const scrollIndicatorOpacity = useTransform(scrollY, [0, 100], [1, 0])
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    if (latest > 100) setIsTimerVisible(false)
+  })
 
   // Para ocultar la animación del mouse después de 4.5 segundos \\
   const [isTimerVisible, setIsTimerVisible] = useState(true)
@@ -148,17 +149,13 @@ export function HeroSection() {
 
       {/* Scroll indicator */}
       <motion.div
-        style={{ opacity: scrollIndicatorOpacity }}
-        className="absolute bottom-24 left-1/2 transform -translate-x-1/2 pointer-events-none"
-      ></motion.div>
-      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: isTimerVisible ? 1 : 0 }}
         transition={{
           delay: isTimerVisible ? 1.5 : 0,
           duration: 0.5,
         }}
-        className="absolute bottom-24 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-24 left-1/2 transform -translate-x-1/2 pointer-events-none"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}
