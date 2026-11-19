@@ -37,26 +37,26 @@ export function StatsSection() {
   },
   {
     icon: Zap,
-    value: "9",
+    value: "10",
     label: t("stats.subsystems"),
     description: t("stats.subsystemsDesc"),
   },
   {
     icon: Target,
-    value: "2026",
+    value: "2027",
     label: t("stats.competition"),
     description: t("stats.competitionDesc"),
   },
   {
     icon: Trophy,
-    value: "1ª",
+    value: t("stats.editionValue"),
     label: t("stats.edition"),
     description: t("stats.editionDesc"),
   },
 ]
 
   return (
-    <section className="py-20 bg-gradient-to-b from-black to-gray-900">
+    <section className="py-6 mb-20">
       <div className="container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -68,7 +68,7 @@ export function StatsSection() {
           {stats.map((stat, index) => (
             <motion.div key={index} variants={itemVariants} className="text-center group">
               <div className="relative mb-4">
-                <div className="w-16 h-16 mx-auto bg-gradient-to-br from-[#00338D] to-blue-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <div className="w-16 h-16 mx-auto bg-gradient-to-br from-[#2563d9] to-[#00338D] rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   <stat.icon className="w-8 h-8 text-white" />
                 </div>
                 <div className="absolute inset-0 w-16 h-16 mx-auto bg-[#00338D] rounded-full blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-300" />
@@ -78,12 +78,12 @@ export function StatsSection() {
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 transition={{ delay: 0.3 + index * 0.1, type: "spring", stiffness: 200 }}
-                className="text-4xl md:text-5xl font-bold text-white mb-2"
+                className="font-display text-3xl md:text-4xl font-bold text-white mb-1"
               >
                 {stat.value}
               </motion.div>
 
-              <h3 className="text-xl font-semibold text-white mb-1">{stat.label}</h3>
+              <h3 className="text-l font-semibold text-white mb-1">{stat.label}</h3>
 
               <p className="text-gray-400 text-sm">{stat.description}</p>
             </motion.div>
