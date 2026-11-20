@@ -120,16 +120,6 @@ export const metadata: Metadata = {
   category: 'technology',
 }
 
-const pageBackground: React.CSSProperties = {
-  backgroundColor: "#00338d",
-  backgroundImage: [
-    "linear-gradient(to top, #000000 0%, #001a4d 45%, rgba(0, 51, 141, 0) 100%)",
-    "linear-gradient(to bottom, #000000 0%, #00102e 35%, #00338d 100%)",
-  ].join(", "),
-  backgroundSize: "100% 900px, 100% 900px",
-  backgroundPosition: "bottom, top",
-  backgroundRepeat: "no-repeat",
-}
 export default function RootLayout({
   children,
 }: {
