@@ -4,9 +4,24 @@ import Link from "next/link"
 import Image from "next/image"
 import { Instagram, Linkedin, Mail } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
+import { usePathname } from "next/navigation"
 
-export function Footer() {
+export function Footer({ embedded = false }: { embedded?: boolean }) {
   const { t } = useTranslation()
+  /**
+     * En las rutas que usan el componente <PageBackground> propio (ejemplo /equipo),
+     * el Footer se renderiza incrustado dentro de esa página (<Footer embedded />)
+     * para que el degradado inferior del fondo lo cubra sin cortes de color.
+     *
+     * Si el layout global intenta pintar este Footer en esas rutas (embedded = false),
+     * devolvemos null para evitar que aparezca duplicado. En el resto de páginas
+     * que no usan <PageBackground>, esta condición se ignora y se muestra normal.
+     */
+  /* const pathname = usePathname()
+
+  if (pathname === "-insertar pagina que use PageBackground-" && !embedded) {
+    return null
+  } */
 
   const mainLinks = [
     { href: "/equipo", label: t("navigation.team") },
