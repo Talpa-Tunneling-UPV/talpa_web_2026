@@ -19,9 +19,10 @@ type GroupId =
 
 interface TeamMember {
   name: string
-  role: string
+  roleKey: string
+  isProjectManager?: boolean
   group: GroupId
-  degree: string
+  degreeKey: string
   image: string
   linkedin?: string
   github?: string
@@ -46,44 +47,44 @@ const currentMembers: TeamMember[] = [
   // Dirección
   {
     name: "Anna Alemany Escrivà",
-    role: "Capitana y Directora de Operaciones",
+    roleKey: "team.capitana",
     group: "direction",
-    degree: "Ingeniería Mecánica",
+    degreeKey: "team.gradoMecanica",
     image: "/equipo/Anna Alemany.jpg",
     linkedin: "https://www.linkedin.com/in/anna-alemany-escriva",
   },
   {
     name: "Enric Solano Peris",
-    role: "Director Técnico",
+    roleKey: "team.directorTecnico",
     group: "direction",
-    degree: "Ingeniería Mecánica",
+    degreeKey: "team.gradoMecanica",
     image: "/equipo/Enric Solano.png",
     linkedin: "https://www.linkedin.com/in/quique-solano-peris/",
   },
   // Software
   {
     name: "Ricardo Casasnovas Martín",
-    role: "Project Manager",
+    roleKey: "team.projectManager",
     group: "software",
-    degree: "Grado en Informática Industrial y Robótica",
+    degreeKey: "team.gradoInformaticaRobotica",
     image: "/equipo/Ricardo Casasnovas.jfif",
     linkedin: "https://www.linkedin.com/in/ricardocasasnovas23/",
     github: "https://github.com/rcasmar2",
   },
   {
     name: "David Bernad López",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "software",
-    degree: "Grado en Informática Industrial y Robótica",
+    degreeKey: "team.gradoInformaticaRobotica",
     image: "/equipo/David Bernad Lopez.jfif",
     linkedin: "https://www.linkedin.com/in/david-bernad-l%C3%B3pez-83392b289/",
     github: "https://github.com/David32UPV",
   },
   {
     name: "Gonzalo Sáez Pardo",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "software",
-    degree: "Grado en Ing. de Telecomunicaciones",
+    degreeKey: "team.gradoTelecomunicaciones",
     image: "/equipo/Gonzalo Saez.jpeg",
     linkedin: "https://www.linkedin.com/in/gonzalo-s%C3%A1ez-pardo/",
     github: "https://github.com/gonse",
@@ -91,134 +92,134 @@ const currentMembers: TeamMember[] = [
   // Hardware
   {
     name: "Vicente Burdeus Sánchez",
-    role: "Project Manager",
+    roleKey: "team.projectManager",
     group: "hardware",
-    degree: "Grado en Informática Industrial y Robótica",
+    degreeKey: "team.gradoInformaticaRobotica",
     image: "/equipo/Vicente Burdeus.jpg",
     linkedin: "https://www.linkedin.com/in/vburdeus/",
   },
   {
     name: "David Ramón Alamán",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "hardware",
-    degree: "Máster en Sistemas Embebidos",
+    degreeKey: "team.masterTecnologiasIndustriales",
     image: "/equipo/David Ramón Alamán.jpeg",
     linkedin: "https://www.linkedin.com/in/davidramonalaman/",
     github: "https://github.com/David-R-A",
   },
   {
     name: "Marc Antoni Orengo Barrantes",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "hardware",
-    degree: "Grado en Ing. Eléctrica",
+    degreeKey: "team.gradoElectrica",
     image: "/equipo/Marc Antoni Orengo.jpg",
     linkedin: "https://www.linkedin.com/in/marc-antoni",
   },
   // Estructural
   {
     name: "Josías Diego Ágreda Revilla",
-    role: "Project Manager",
+    roleKey: "team.projectManager",
     group: "structural",
-    degree: "Grado en Ing. Mecánica",
+    degreeKey: "team.gradoMecanica",
     image: "/equipo/Josias Diego Agreda.png",
     linkedin: "https://www.linkedin.com/in/josias-diego-agreda-revilla-2a984635b",
   },
   {
     name: "Àlvar Sánchez Heinen",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "structural",
-    degree: "Ing. en Tecnologías Industriales",
+    degreeKey: "team.ingTecnologiasIndustriales",
     image: "/placeholder.svg",
     linkedin: "https://www.linkedin.com/in/alvarsanchez",
   },
   {
     name: "Guillem Blanes Tortajada",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "structural",
-    degree: "Grado en Ing. Mecánica",
+    degreeKey: "team.gradoMecanica",
     image: "/placeholder.svg",
     linkedin: "https://www.linkedin.com/in/guillem-blanes/",
   },
   {
     name: "Pablo Llácer Torrijo",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "structural",
-    degree: "Ingeniería Mecánica",
+    degreeKey: "team.gradoMecanica",
     image: "/placeholder.svg",
     linkedin: "https://www.linkedin.com/in/pablo-ll%C3%A1cer-torrijo-9a831b1a8",
   },
   // Propulsión
   {
     name: "Radu Andres Ruja Maier",
-    role: "Project Manager",
+    roleKey: "team.projectManager",
     group: "propulsion",
-    degree: "Ing. en Tecnologías Industriales",
+    degreeKey: "team.ingTecnologiasIndustriales",
     image: "/equipo/Radu Andres Ruja.jpg",
     linkedin: "https://www.linkedin.com/in/radu-andres-ruja-maier-4b72bb360/",
   },
   {
     name: "Rosario Pérez Morte",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "propulsion",
-    degree: "Grado en Tecnologías Industriales",
+    degreeKey: "team.gradoTecnologiasIndustriales",
     image: "/equipo/Rosario Perez Morte.jpg",
     linkedin: "https://www.linkedin.com/in/rosario-p%C3%A9rez-3506b1299",
   },
   {
     name: "Mateo Llenderrozas López",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "propulsion",
-    degree: "Grado en Tecnologías Industriales",
+    degreeKey: "team.gradoTecnologiasIndustriales",
     image: "/placeholder.svg",
     linkedin: "https://www.linkedin.com/in/mateo-llendenderrozas-l%C3%B3pez-ingeniero-industrial",
   },
   {
     name: "Mario López Sancho",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "propulsion",
-    degree: "Grado en Tecnologías Industriales",
+    degreeKey: "team.gradoTecnologiasIndustriales",
     image: "/placeholder.svg",
     linkedin: "https://www.linkedin.com/in/mario-l%C3%B3pez-sancho-a80491396",
   },
   // Terrenos
   {
     name: "Luis Roger Morro",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "terrain",
-    degree: "Grado en Geomática y Topografía",
+    degreeKey: "team.gradoGeomatica",
     image: "/equipo/Luis Roger Morro.jpeg",
     linkedin: "https://www.linkedin.com/in/luis-roger-morro-a07b51237",
   },
   // Marketing
   {
     name: "Sandra Villora Parra",
-    role: "Project Manager",
+    roleKey: "team.projectManager",
     group: "marketing",
-    degree: "Bellas Artes",
+    degreeKey: "team.bellasArtes",
     image: "/equipo/Sandra Villora.jpg",
     linkedin: "https://www.linkedin.com/in/sandra-villora-826589398",
   },
   {
     name: "Emilio Esteban Díaz",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "marketing",
-    degree: "Máster en Tecnologías Industriales",
+    degreeKey: "team.masterTecnologiasIndustriales",
     image: "/equipo/Emilio Esteban Díaz.jpg",
     linkedin: "https://www.linkedin.com/in/emilio-esteban-diaz-11b864364",
   },
   {
     name: "Martín Redondo",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "marketing",
-    degree: "Bellas Artes",
+    degreeKey: "team.bellasArtes",
     image: "/placeholder.svg",
   },
   // Partners
   {
     name: "Juan José Yáñez Moreno",
-    role: "Miembro",
+    roleKey: "team.miembro",
     group: "partners",
-    degree: "Ing. en Geomática y Topografía",
+    degreeKey: "team.gradoGeomatica",
     image: "/placeholder.svg",
     linkedin: "https://www.linkedin.com/in/juanjyanez/",
   },
@@ -227,52 +228,52 @@ const currentMembers: TeamMember[] = [
 const hallOfFameMembers: TeamMember[] = [
   {
     name: "Beatriz de Silva Espinar Hernández",
-    role: "Ex-Capitana del equipo",
+    roleKey: "team.exCapitana",
     group: "partners",
-    degree: "Ingeniería de Caminos, Canales y Puertos",
+    degreeKey: "team.gradoObrasPublicas",
     image: "/equipo/Beatriz de Silva.jpeg",
     linkedin: "https://www.linkedin.com/in/beatriz-de-silva-espinar-hern%C3%A1ndez/",
   },
   {
     name: "Francisco Soler Bejarano",
-    role: "Ex-Director Técnico",
+    roleKey: "team.exDirectorTecnico",
     group: "structural",
-    degree: "Ingeniería de Caminos, Canales y Puertos",
+    degreeKey: "team.gradoObrasPublicas",
     image: "/equipo/Francisco Soler.jpeg",
     linkedin: "https://www.linkedin.com/in/francisco-soler-bejarano-495877331/",
   },
   {
     name: "Mario Sanchis Tormo",
-    role: "Ex-Director de Operaciones",
+    roleKey: "team.exDirectorOperaciones",
     group: "marketing",
-    degree: "Grado en Diseño Industrial",
+    degreeKey: "team.gradoDiseñoIndustrial",
     image: "/equipo/Mario Sanchis Tormo.jpeg",
     linkedin: "https://www.linkedin.com/in/mariosanchistormo",
   },
   {
     name: "Javier Abío Buendía",
-    role: "Ex-Project Manager de Terrenos",
+    roleKey: "team.exPmTerrenos",
     group: "terrain",
-    degree: "Máster en Ingeniería de Caminos, Canales y Puertos",
+    degreeKey: "team.gradoObrasPublicas",
     image: "/equipo/Javier Abio Buendia.jpg",
     linkedin: "https://www.linkedin.com/in/javier-ab%C3%ADo-buend%C3%ADa-42151a271/",
   },
   {
     name: "Alejandro Clemente Agulló",
-    role: "Colaborador",
+    roleKey: "team.colaborador",
     group: "structural",
-    degree: "Ingeniería en Tecnologías Industriales",
-    image: "/equipo/Alejandro Clemente.jpe",
+    degreeKey: "team.ingTecnologiasIndustriales",
+    image: "/equipo/Alejandro Clemente.jpg",
     linkedin: "https://www.linkedin.com/in/alejandro-clemente-agull%C3%B3",
   },
 ]
 
 function MemberCard({ member }: { member: TeamMember }) {
+  const { t } = useTranslation()
   const [imgSrc, setImgSrc] = useState(member.image)
   const color = GROUP_COLOR[member.group]
   // Dirección y Project Managers van destacados (borde completo con el color del grupo)
-  const featured = member.group === "direction" || member.role === "Project Manager"
-
+  const featured = member.group === "direction" || member.roleKey === "team.projectManager"
   return (
     <div
       className="overflow-hidden rounded-xl border bg-[#00102e]/70 transition-transform duration-300 hover:-translate-y-1"
@@ -297,9 +298,9 @@ function MemberCard({ member }: { member: TeamMember }) {
       <div className="p-5">
         <h3 className="font-overpass text-lg font-bold leading-tight text-white">{member.name}</h3>
         <p className="mt-1 text-sm font-semibold" style={{ color }}>
-          {member.role}
+          {t(member.roleKey)}
         </p>
-        <p className="mt-1 text-xs text-white/70">{member.degree}</p>
+        <p className="mt-1 text-xs text-white/70">{t(member.degreeKey)}</p>
 
         {(member.linkedin || member.github) && (
           <div className="mt-3 flex gap-3">
