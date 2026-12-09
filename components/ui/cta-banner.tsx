@@ -16,7 +16,7 @@ export function CtaBanner({ title, description, buttonLabel, href, external, pat
     <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
       <div
         className="rounded-3xl bg-[#00388c] px-6 py-14 text-center"
-        style={pattern ? { backgroundImage: `url(${pattern})`, backgroundSize: "cover" } : undefined}
+        style={pattern ? { backgroundImage: `url(${pattern})`, backgroundSize: "auto" } : undefined}
       >
         <h2 className="font-overpass text-2xl md:text-3xl font-bold text-white mb-4">{title}</h2>
         <p className="mx-auto max-w-2xl text-white/90 mb-8">{description}</p>
