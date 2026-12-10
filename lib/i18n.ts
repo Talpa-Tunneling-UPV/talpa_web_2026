@@ -761,8 +761,8 @@ const esTranslations = {
     title: "Nuestros Patrocinadores",
     subtitle: "Empresas y organizaciones que apoyan nuestra misión",
     become_sponsor_title: "¿Quieres reinventar la forma de moverse?",
-    become_sponsor_description: "Únete a nosotros como patrocinador y forma parte de la revolución.",
-    contact_button: "Contáctanos"
+    become_sponsor_description: "Súmate como patrocinador y forma parte de la próxima generación de ingeniería subterránea.",
+    contact_button: "Conviértete en patrocinador"
   }
 }
 
@@ -1525,7 +1525,7 @@ const enTranslations = {
     title: "Our Sponsors",
     subtitle: "Companies and organizations supporting our mission",
     become_sponsor_title: "Do you want to reinvent the way you move?",
-    become_sponsor_description: "Join us as a sponsor and be part of the revolution.",
+    become_sponsor_description: "Become a sponsor and be part of the next generation of underground engineering.",
     contact_button: "Contact Us"
   }
 }
