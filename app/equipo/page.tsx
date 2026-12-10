@@ -300,7 +300,7 @@ function MemberCard({ member }: { member: TeamMember }) {
         <p className="mt-1 text-sm font-semibold" style={{ color }}>
           {t(member.roleKey)}
         </p>
-        <p className="mt-1 text-xs text-white/70">{t(member.degreeKey)}</p>
+        <p className="mt-1 text-sm text-white/60">{t(member.degreeKey)}</p>
 
         {(member.linkedin || member.github) && (
           <div className="mt-3 flex gap-3">
