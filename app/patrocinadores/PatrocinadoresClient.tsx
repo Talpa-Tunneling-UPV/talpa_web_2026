@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from '@/hooks/use-translation'
+import { PageBackground } from '@/components/layout/page-background'
+import { Footer } from '@/components/layout/footer'
 
 export type Patrocinador = {
   nombre: string
@@ -141,6 +143,7 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
   const { t } = useTranslation()
 
   return (
+    <PageBackground>
     <div className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cabecera */}
@@ -205,5 +208,7 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
         </div>
       </div>
     </div>
+    <Footer embedded />
+    </PageBackground>
   )
 }
