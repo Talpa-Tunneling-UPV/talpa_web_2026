@@ -22,44 +22,38 @@ export type NivelPatrocinio = {
 
 const ESTILOS_POR_NIVEL: Record<
   string,
-  { texto: string; borde: string; fondo: string; lineaHex: string }
+  { texto: string;fondo: string; colorHex: string }
 > = {
   Diamante: {
     texto: 'text-cyan-300',
-    borde: 'border-cyan-400/30',
-    fondo: 'bg-cyan-950/20',
-    lineaHex: '#67e8f9',
+    fondo: 'bg-[#0C4853]/10',
+    colorHex: '#67e8f9',
   },
   Rubí: {
     texto: 'text-rose-400',
-    borde: 'border-rose-400/30',
-    fondo: 'bg-rose-950/20',
-    lineaHex: '#fb7185',
+    fondo: 'bg-[#1a0810]/85',
+    colorHex: '#fb7185',
   },
   Cuarzo: {
     texto: 'text-violet-400',
-    borde: 'border-violet-400/30',
-    fondo: 'bg-violet-950/20',
-    lineaHex: '#a78bfa',
+    fondo: 'bg-[#110b24]/85',
+    colorHex: '#a78bfa',
   },
   Titanio: {
     texto: 'text-slate-300',
-    borde: 'border-slate-400/30',
-    fondo: 'bg-slate-800/20',
-    lineaHex: '#cbd5e1',
+    fondo: 'bg-[#0f141f]/85',
+    colorHex: '#cbd5e1',
   },
   Acero: {
     texto: 'text-zinc-400',
-    borde: 'border-zinc-500/30',
-    fondo: 'bg-zinc-800/20',
-    lineaHex: '#a1a1aa',
+    fondo: 'bg-[#121318]/85',
+    colorHex: '#a1a1aa',
   },
 }
 const ESTILO_POR_DEFECTO = {
   texto: 'text-slate-400',
-  borde: 'border-slate-400/30',
   fondo: 'bg-slate-800/20',
-  lineaHex: '#8E9BB8',
+  colorHex: '#8E9BB8',
 }
 
 const ALTURA_LOGO_POR_NIVEL: Record<string, string> = {
@@ -91,7 +85,7 @@ function obtenerColumnasCuadricula(cantidad: number): string {
 
 interface TarjetaPatrocinadorProps {
   patrocinador: Patrocinador
-  claseBorde: string
+  colorHex: string
   claseFondo: string
   alturaLogoPorDefecto: string
   alturaTarjeta: string
@@ -99,20 +93,21 @@ interface TarjetaPatrocinadorProps {
 
 function TarjetaPatrocinador({
   patrocinador,
-  claseBorde,
+  colorHex,
   claseFondo,
   alturaLogoPorDefecto,
   alturaTarjeta,
 }: TarjetaPatrocinadorProps) {
-  const clasesBase = `group relative flex items-center justify-center overflow-hidden rounded-xl ${claseBorde} ${claseFondo} p-6 transition-colors duration-300 ${alturaTarjeta}`
+  const clasesBase = `group relative flex items-center justify-center overflow-hidden rounded-xl border border-solid p-6 transition-all duration-300 ${claseFondo} ${alturaTarjeta}`
+  const estiloBorde = { borderColor: `${colorHex}59` }
 
   const contenido = (
-      <Image
-        src={patrocinador.logo}
-        alt={patrocinador.nombre}
-        width={400}
-        height={200}
-        className={`w-auto ${patrocinador.alturaLogo ?? alturaLogoPorDefecto} object-contain transition-transform duration-300 ${
+    <Image
+      src={patrocinador.logo}
+      alt={patrocinador.nombre}
+      width={400}
+      height={200}
+      className={`w-auto ${patrocinador.alturaLogo ?? alturaLogoPorDefecto} object-contain transition-transform duration-300 ${
         patrocinador.url ? 'group-hover:scale-105' : ''
       }`}
     />
@@ -120,7 +115,7 @@ function TarjetaPatrocinador({
 
   if (!patrocinador.url) {
     return (
-      <div className={clasesBase} >
+      <div className={clasesBase} style={estiloBorde}>
         {contenido}
       </div>
     )
@@ -132,7 +127,8 @@ function TarjetaPatrocinador({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={patrocinador.nombre}
-      className={`${clasesBase} hover:-translate-y-1 hover:bg-white/10 hover:shadow-lg`}
+      className={`${clasesBase} hover:-translate-y-1 hover:shadow-lg`}
+      style={estiloBorde}
     >
       {contenido}
     </a>
@@ -167,11 +163,11 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
               <section key={nivel.nombre}>
                 {/* Título del nivel con líneas laterales */}
                 <div className="mb-8 flex items-center gap-4">
-                  <div className="h-px flex-1" style={{ backgroundColor: `${estilo.lineaHex}80` }} />
-                  <h2 className="font-overpass text-xl font-bold" style={{ color: estilo.lineaHex }}>
+                  <div className="h-px flex-1" style={{ backgroundColor: `${estilo.colorHex}80` }} />
+                  <h2 className="font-overpass text-xl font-bold" style={{ color: estilo.colorHex }}>
                     {nivel.nombre}
                   </h2>
-                  <div className="h-px flex-1" style={{ backgroundColor: `${estilo.lineaHex}80` }} />
+                  <div className="h-px flex-1" style={{ backgroundColor: `${estilo.colorHex}80` }} />
                 </div>
 
                 <div className={`grid items-center gap-6 ${obtenerColumnasCuadricula(nivel.patrocinadores.length)}`}>
@@ -179,7 +175,7 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
                     <TarjetaPatrocinador
                       key={patrocinador.logo}
                       patrocinador={patrocinador}
-                      claseBorde={estilo.borde}
+                      colorHex={estilo.colorHex}
                       claseFondo={estilo.fondo}
                       alturaLogoPorDefecto={alturaLogo}
                       alturaTarjeta={alturaTarjeta}
