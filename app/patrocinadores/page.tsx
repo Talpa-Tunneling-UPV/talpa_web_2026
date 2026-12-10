@@ -1,53 +1,69 @@
 import fs from 'fs'
 import path from 'path'
-import PatrocinadoresClient, { type Tier } from './PatrocinadoresClient'
+import PatrocinadoresClient, { type NivelPatrocinio } from './PatrocinadoresClient'
+import { getSponsorInfo } from './sponsors-data'
 
-function readSponsors(): Tier[] {
-  const baseDir = path.join(process.cwd(), 'public', 'patrocinadores')
 
-  if (!fs.existsSync(baseDir)) return []
+const ordenadorNatural = new Intl.Collator('es', { numeric: true, sensitivity: 'base' })
+const esCarpeta = (ruta: string) => fs.statSync(ruta).isDirectory()
 
-  const tierFolders = fs
-    .readdirSync(baseDir)
-    .filter((f) => fs.statSync(path.join(baseDir, f)).isDirectory())
-    .sort()
+/**
+ * Lee dinámicamente las carpetas de `public/patrocinadores/` para construir
+ * los niveles de patrocinio y extraer el logotipo y datos de cada empresa.
+ */
+function leerPatrocinadores(): NivelPatrocinio[] {
+  const carpetaBase = path.join(process.cwd(), 'public', 'patrocinadores')
 
-  return tierFolders
-    .map((tierFolder) => {
-      const tierPath = path.join(baseDir, tierFolder)
-      // "01 Diamante" → "Diamante"
-      const tierName = tierFolder.replace(/^\d+\s+/, '')
+  if (!fs.existsSync(carpetaBase)) return []
 
-      const companies = fs
-        .readdirSync(tierPath)
-        .filter((f) => fs.statSync(path.join(tierPath, f)).isDirectory())
-        .sort()
+  const carpetasNiveles = fs
+    .readdirSync(carpetaBase)
+    .filter((nombre) => esCarpeta(path.join(carpetaBase, nombre)))
+    .sort(ordenadorNatural.compare)
 
-      const sponsors = companies
-        .map((company) => {
-          const companyPath = path.join(tierPath, company)
-          const files = fs.readdirSync(companyPath)
-          const logoFile = files.find((f) => /\.(png|jpg|jpeg|svg|webp)$/i.test(f))
+  return carpetasNiveles
+    .map((carpetaNivel) => {
+      const rutaNivel = path.join(carpetaBase, carpetaNivel)
+      const nombreNivel = carpetaNivel.replace(/^\d+\s+/, '')
 
-          if (!logoFile) return null
+      const carpetasEmpresas = fs
+        .readdirSync(rutaNivel)
+        .filter((nombre) => esCarpeta(path.join(rutaNivel, nombre)))
+        .sort(ordenadorNatural.compare)
 
-          // Codificar cada segmento por separado para manejar espacios y tildes
-          const logo =
+      const patrocinadores = carpetasEmpresas
+        .map((carpetaEmpresa) => {
+          const rutaEmpresa = path.join(rutaNivel, carpetaEmpresa)
+          const archivos = fs.readdirSync(rutaEmpresa)
+          const archivoLogo = archivos.find((archivo) =>
+            /\.(png|jpg|jpeg|svg|webp)$/i.test(archivo)
+          )
+
+          if (!archivoLogo) return null
+
+          const rutaLogo =
             '/patrocinadores/' +
-            [tierFolder, company, logoFile]
-              .map((s) => encodeURIComponent(s))
+            [carpetaNivel, carpetaEmpresa, archivoLogo]
+              .map((segmento) => encodeURIComponent(segmento))
               .join('/')
 
-          return { name: company, logo }
-        })
-        .filter(Boolean) as { name: string; logo: string }[]
+          const datosExtra = getSponsorInfo(carpetaEmpresa)
 
-      return { name: tierName, sponsors }
+          return {
+            nombre: datosExtra.name,
+            logo: rutaLogo,
+            url: datosExtra.url,
+            alturaLogo: datosExtra.logoHeight,
+          }
+        })
+        .filter((item): item is NonNullable<typeof item> => item !== null)
+
+      return { nombre: nombreNivel, patrocinadores }
     })
-    .filter((tier) => tier.sponsors.length > 0)
+    .filter((nivel) => nivel.patrocinadores.length > 0)
 }
 
 export default function PatrocinadoresPage() {
-  const tiers = readSponsors()
-  return <PatrocinadoresClient tiers={tiers} />
+  const niveles = leerPatrocinadores()
+  return <PatrocinadoresClient niveles={niveles} />
 }
