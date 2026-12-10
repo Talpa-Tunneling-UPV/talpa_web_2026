@@ -17,11 +17,11 @@ export function Footer({ embedded = false }: { embedded?: boolean }) {
      * devolvemos null para evitar que aparezca duplicado. En el resto de páginas
      * que no usan <PageBackground>, esta condición se ignora y se muestra normal.
      */
-  /* const pathname = usePathname()
+   const pathname = usePathname()
 
-  if (pathname === "-insertar pagina que use PageBackground-" && !embedded) {
+  if (pathname === "/patrocinadores/" && !embedded) {
     return null
-  } */
+  } 
 
   const mainLinks = [
     { href: "/equipo", label: t("navigation.team") },
