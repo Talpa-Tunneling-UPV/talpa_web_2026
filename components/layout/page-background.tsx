@@ -17,10 +17,10 @@ import type React from "react"
  */
 
 const pageBackgroundStyle: React.CSSProperties = {
-  backgroundColor: "#00338d",
+  backgroundColor: "#001b4d",
   backgroundImage: [
-    "linear-gradient(to top, #000000 0%, #001a4d 45%, rgba(0, 51, 141, 0) 100%)",
-    "linear-gradient(to bottom, #000000 0%, #00102e 35%, #00338d 100%)",
+    "linear-gradient(to top, #000000 0%, #000d26 45%, rgba(0, 27, 77, 0) 100%)",
+    "linear-gradient(to bottom, #000000 0%, #00091c 35%, #001b4d 100%)",
   ].join(", "),
   backgroundSize: "100% 900px, 100% 900px",
   backgroundPosition: "bottom, top",
