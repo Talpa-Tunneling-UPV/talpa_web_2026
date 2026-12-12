@@ -6,6 +6,15 @@ import { Instagram, Linkedin, Mail } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
 import { usePathname } from "next/navigation"
 
+const EMBEDDED_ROUTES = [
+  "/patrocinadores",
+  "/tuneladora",
+  "/prensa",
+  "/eventos",
+  "/faq",
+  "/contacto",
+]
+
 export function Footer({ embedded = false }: { embedded?: boolean }) {
   const { t } = useTranslation()
   /**
@@ -19,9 +28,10 @@ export function Footer({ embedded = false }: { embedded?: boolean }) {
      */
    const pathname = usePathname()
 
-  if (pathname === "/patrocinadores/" && !embedded) {
+   const path = pathname && pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname
+  if (!embedded && path && EMBEDDED_ROUTES.includes(path)) {
     return null
-  } 
+  }
 
   const mainLinks = [
     { href: "/equipo", label: t("navigation.team") },
