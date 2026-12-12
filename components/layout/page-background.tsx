@@ -16,23 +16,32 @@ import type React from "react"
  * Al usar este componente se debe usar <Footer embedded/> para no duplicar los footers. (esto es una solucion a que el footer global usa el degradado bg-talpa normal)
  */
 
-const pageBackgroundStyle: React.CSSProperties = {
-  backgroundColor: "#001b4d",
-  backgroundImage: [
-    "linear-gradient(to top, #000000 0%, #000d26 45%, rgba(0, 27, 77, 0) 100%)",
-    "linear-gradient(to bottom, #000000 0%, #00091c 35%, #001b4d 100%)",
-  ].join(", "),
-  backgroundSize: "100% 900px, 100% 900px",
-  backgroundPosition: "bottom, top",
-  backgroundRepeat: "no-repeat",
-}
-
 interface PageBackgroundProps {
   children: React.ReactNode
   className?: string
+  /** Altura del degradado superior desde negro hasta el azul base (por defecto "900px") */
+  topFadeHeight?: string
+  /** Altura del degradado inferior hacia negro (por defecto "900px") */
+  bottomFadeHeight?: string
 }
 
-export function PageBackground({ children, className = "" }: PageBackgroundProps) {
+export function PageBackground({
+  children,
+  className = "",
+  topFadeHeight = "900px",
+  bottomFadeHeight = "900px",
+}: PageBackgroundProps) {
+  const pageBackgroundStyle: React.CSSProperties = {
+    backgroundColor: "#001b4d",
+    backgroundImage: [
+      `linear-gradient(to top, #000000 0%, #000d26 45%, rgba(0, 27, 77, 0) 100%)`,
+      `linear-gradient(to bottom, #000000 0%, #00091c 35%, #001b4d 100%)`,
+    ].join(", "),
+    backgroundSize: `100% ${bottomFadeHeight}, 100% ${topFadeHeight}`,
+    backgroundPosition: "bottom, top",
+    backgroundRepeat: "no-repeat",
+  }
+
   return (
     <div className={`min-h-screen ${className}`} style={pageBackgroundStyle}>
       {children}
