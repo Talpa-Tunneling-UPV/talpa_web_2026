@@ -9,6 +9,8 @@ import { Download, FileText, Globe } from "lucide-react"
 import { getPdfPath } from "@/lib/assets"
 import { useTranslation } from "@/hooks/use-translation"
 import { Tunneler3DModel } from "@/components/ui/tunneler-3d-model"
+import { Footer } from "@/components/layout/footer"
+import { PageBackground } from "@/components/layout/page-background"
 
 export default function TuneladoraPage() {
   const { t } = useTranslation()
@@ -56,7 +58,7 @@ export default function TuneladoraPage() {
   ]
 
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
+    <PageBackground bottomFadeHeight="260px" topFadeHeight="1600px" className="pt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -378,6 +380,7 @@ export default function TuneladoraPage() {
           </Card>
         </div>
       </div>
-    </div>
+      <Footer embedded/>
+    </PageBackground>
   )
 }
