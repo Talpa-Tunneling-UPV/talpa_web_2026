@@ -11,6 +11,7 @@ import { useTranslation } from "@/hooks/use-translation"
 import { Tunneler3DModel } from "@/components/ui/tunneler-3d-model"
 import { Footer } from "@/components/layout/footer"
 import { PageBackground } from "@/components/layout/page-background"
+import { CtaBanner } from "@/components/ui/cta-banner"
 
 export default function TuneladoraPage() {
   const { t } = useTranslation()
@@ -56,6 +57,9 @@ export default function TuneladoraPage() {
       subsystem: t("tunneler.electricalSystems"),
     },
   ]
+
+  const dossierEs = getPdfPath("Dossier Talpa Tunneling UPV_2025-Español.pdf")
+  const dossierEn = getPdfPath("Dossier Talpa Tunneling UPV_2025 - Inglés.pdf")
 
   return (
     <PageBackground bottomFadeHeight="260px" topFadeHeight="1600px" className="pt-20">
@@ -308,39 +312,64 @@ export default function TuneladoraPage() {
         </Tabs>
 
         {/* CTA Section */}
-        <div className="text-center mt-16">
-          <Card className="glass-card border-white/10 max-w-3xl mx-auto">
-            <CardContent className="p-8">
-              <h2 className="font-overpass text-2xl font-bold mb-4">{t("tunneler.wantToKnowMore")}</h2>
-              <p className="text-white/80 mb-6">
-                {t("tunneler.downloadDesc")}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
-                  asChild 
-                  className="btn-primary relative overflow-hidden group transition-all duration-300 hover:scale-105 active:scale-95 border border-white/30 hover:border-white/50"
-                >
-                  <a 
-                    href={getPdfPath("Dossier Talpa Tunneling UPV_2025-Español.pdf")}
-                    download="Dossier_Talpa_Tunneling_UPV_2025_Español.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <div className="flex items-center justify-center gap-2 relative z-10">
-                      <Download className="h-4 w-4 transition-transform group-hover:scale-110" />
-                      <span className="font-semibold">{t("tunneler.downloadDossier")}</span>
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                  </a>
-                </Button>
-                <Button asChild variant="outline" className="border-white/30 hover:bg-white/10 hover:border-white/50 transition-all duration-200 hover:scale-105 active:scale-95">
-                  <a href="https://forms.gle/EjWgqKfQYBbdy6t78" target="_blank" rel="noopener noreferrer">
-                    <span className="font-medium">{t("tunneler.joinProject")}</span>
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+         <div className="mt-32 mb-28 md:mb-36 text-center">
+          <h2 className="font-overpass mb-4 text-2xl font-bold text-white md:text-3xl">
+            {t("tunneler.wantToKnowMore")}
+          </h2>
+          <p className="mx-auto mb-8 max-w-5xl text-lg text-white/90">
+            {t("tunneler.downloadDesc")}
+          </p>
+
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+              <a
+                href={dossierEs}
+                download="Dossier_Talpa_Tunneling_UPV_2025_Español.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#00338D] transition-colors duration-1000 hover:bg-[var(--surface-card-navy)] hover:border hover:border-white hover:text-white w-full sm:w-auto"
+              >
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <Download className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                  <span>Dossier Español</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338D]/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full "
+                  />
+              </a>
+              <a
+                href={dossierEn}
+                download="Dossier_Talpa_Tunneling_UPV_2025_English.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#00338D] transition-colors duration-1000 hover:bg-[var(--surface-card-navy)] hover:border hover:border-white hover:text-white w-full sm:w-auto"
+              >
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <Download className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                  <span>English Dossier</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338D]/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                />
+              </a>
+            </div>
+            <a
+              href="https://forms.gle/EjWgqKfQYBbdy6t78"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative overflow-hidden inline-flex items-center justify-center rounded-xl border border-white/70 bg-[var(--surface-card-navy)]  px-8 py-3 text-sm font-bold text-white transition-colors duration-1000 hover:bg-[white] hover:border hover:border-[var(--surface-card-navy)] hover:text-[var(--accent-blue)] w-full sm:w-auto"
+            >
+              <span className="relative z-10">
+                {t("tunneler.joinProject")}
+              </span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+              />
+            </a>
+          </div>
         </div>
       </div>
       <Footer embedded/>
