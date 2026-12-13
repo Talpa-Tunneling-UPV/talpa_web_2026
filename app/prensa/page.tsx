@@ -146,7 +146,7 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                   className="w-full h-64 object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute top-2 left-2">
-                  <Badge variant="outline" className="text-xs rounded-sm border border-sky-400 text-sky-400 bg-[#000d2a] mt-auto">
+                  <Badge variant="outline" className="text-xs rounded-sm border-2 border-sky-400 text-sky-400 bg-[#000d2a] mt-auto">
                     {article.category}
                   </Badge>
                 </div>
