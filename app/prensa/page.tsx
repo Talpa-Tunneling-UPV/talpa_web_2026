@@ -191,7 +191,7 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                   
                   <Button 
                     size="sm" 
-                    className="flex-1 bg-[#000d2a] hover:bg-[#0077B5]/80 border border-sky-400 hover:border-[#00338d]/80 transition-all duration-200"
+                    className="flex-1 bg-[var(--surface-card-navy)] hover:bg-[#00A6FF] border-2 border-sky-400 hover:border-[var(--surface-card-elevated)] transition-all duration-500 ease-in-out"
                     onClick={() => window.open(article.linkedinUrl, '_blank')}
                   >
                     <Linkedin className="h-4 w-4 mr-2" />
