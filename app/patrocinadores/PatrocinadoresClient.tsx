@@ -197,9 +197,15 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
           </p>
           <Link
             href="/contacto"
-            className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#00338D] transition-colors hover:bg-gray-100"
+            className=" group relative overflow-hidden inline-flex items-center justify-center rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#00338D] transition-colors duration-1000 hover:bg-[var(--surface-card-navy)] hover:border hover:border-white hover:text-white"
           >
-            {t('sponsors.contact_button')}
+            <span className="relative z-10">
+              {t("sponsors.contact_button")}
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+            />
           </Link>
         </div>
       </div>
