@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge"
 import { ExternalLink, Calendar, Share2, Linkedin, Users, Trophy } from "lucide-react"
 import { getAssetPath } from "@/lib/assets"
 import { useTranslation } from "@/hooks/use-translation"
+import { PageBackground } from "@/components/layout/page-background"
+import { Footer } from "@/components/layout/footer"
 
 interface Article {
   id: string
@@ -114,7 +116,8 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
   ]
   
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
+    <PageBackground>
+  <div className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -125,19 +128,6 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
             {t("press.subtitle")}
           </p>
                      <div className="flex flex-col sm:flex-row gap-4 justify-center">
-             <Button 
-               asChild 
-               className="bg-[#00338d] hover:bg-[#00338d]/80 border border-[#00338d] hover:border-[#00338d]/80 transition-all duration-200"
-             >
-               <a 
-                 href="https://www.linkedin.com/company/talpa-tunneling-upv/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-               >
-                 <Linkedin className="h-4 w-4 mr-2" />
-                 {t("press.followLinkedIn")}
-               </a>
-             </Button>
            </div>
         </div>
 
@@ -259,5 +249,7 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
         </div>
       </div>
     </div>
+    <Footer embedded />
+    </PageBackground>
   )
 }
