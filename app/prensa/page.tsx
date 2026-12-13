@@ -1,11 +1,15 @@
 "use client"
 
+import { useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ExternalLink, Calendar, Share2, Linkedin, Users, Trophy } from "lucide-react"
 import { getAssetPath } from "@/lib/assets"
 import { useTranslation } from "@/hooks/use-translation"
+import { PageBackground } from "@/components/layout/page-background"
+import { Footer } from "@/components/layout/footer"
 
 interface Article {
   id: string
@@ -31,6 +35,8 @@ const getImageSrc = (image: string | null) => {
 
 export default function PrensaPage() {
   const { t } = useTranslation()
+
+  const [isSwapped, setIsSwapped] = useState(false)
   
   const articles: Article[] = [
     {
@@ -114,7 +120,8 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
   ]
   
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
+    <PageBackground>
+  <div className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -125,19 +132,6 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
             {t("press.subtitle")}
           </p>
                      <div className="flex flex-col sm:flex-row gap-4 justify-center">
-             <Button 
-               asChild 
-               className="bg-[#00338d] hover:bg-[#00338d]/80 border border-[#00338d] hover:border-[#00338d]/80 transition-all duration-200"
-             >
-               <a 
-                 href="https://www.linkedin.com/company/talpa-tunneling-upv/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-               >
-                 <Linkedin className="h-4 w-4 mr-2" />
-                 {t("press.followLinkedIn")}
-               </a>
-             </Button>
            </div>
         </div>
 
@@ -151,8 +145,8 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                   alt={article.title}
                   className="w-full h-64 object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 />
-                <div className="absolute top-4 left-4">
-                  <Badge variant="secondary" className="bg-[#00338d]/90 text-white border-none">
+                <div className="absolute top-2 left-2">
+                  <Badge variant="outline" className="text-xs rounded-sm border-2 border-sky-400 text-sky-400 bg-[#000d2a] mt-auto">
                     {article.category}
                   </Badge>
                 </div>
@@ -170,7 +164,7 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                   <span>{article.readTime}</span>
                 </div>
                 
-                <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-[#00338d] transition-colors">
+                <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-sky-400 transition-colors">
                   {article.title}
                 </h3>
                 
@@ -197,7 +191,7 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                   
                   <Button 
                     size="sm" 
-                    className="flex-1 bg-[#00338d] hover:bg-[#0077B5]/80 border border-[#00338d] hover:border-[#00338d]/80 transition-all duration-200"
+                    className="flex-1 bg-[var(--surface-card-navy)] hover:bg-[#00A6FF] border-2 border-sky-400 hover:border-[var(--surface-card-elevated)] transition-all duration-500 ease-in-out"
                     onClick={() => window.open(article.linkedinUrl, '_blank')}
                   >
                     <Linkedin className="h-4 w-4 mr-2" />
@@ -226,38 +220,58 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
         </div>
 
         {/* CTA para más contenido */}
-        <div className="text-center mt-16">
-          <Card className="glass-card border-white/10 max-w-2xl mx-auto">
-            <CardContent className="p-8">
-              <Users className="h-12 w-12 text-[#00338d] mx-auto mb-4" />
-              <h2 className="font-overpass text-2xl font-bold mb-4">{t("press.stayUpdated")}</h2>
-              <p className="text-white/80 mb-6">
+        <div className="mt-32 mb-28 md:mb-36 text-center">
+              <Users className="h-12 w-12 text-sky-400 mx-auto mb-4" />
+              <h2 className="font-overpass mb-4 text-2xl font-bold text-white md:text-3xl">{t("press.stayUpdated")}</h2>
+              <p className="mx-auto mb-8 max-w-5xl text-lg text-white/90">
                 {t("press.followDescription")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                 <Button 
-                   asChild 
-                   className="bg-[#00338d] hover:bg-[#00338d]/80 border border-[#00338d] hover:border-[#00338d]/80 transition-all duration-200"
-                 >
-                   <a 
-                     href="https://www.linkedin.com/company/talpa-tunneling-upv/"
-                     target="_blank"
-                     rel="noopener noreferrer"
-                   >
-                     <Linkedin className="h-4 w-4 mr-2" />
-                     {t("press.followLinkedIn")}
-                   </a>
-                 </Button>
-                <Button asChild variant="outline" className="border-white/30 hover:bg-white/10 hover:border-white/50">
-                  <a href="/contacto">
-                    <span className="font-medium">{t("press.contactTeam")}</span>
-                  </a>
-                </Button>
+                {/* Botón principal */}
+                <Link
+                  href="https://www.linkedin.com/company/talpa-tunneling-upv/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => setIsSwapped(true)}
+                  onMouseLeave={() => setIsSwapped(false)}
+                  className={`group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white px-6 py-3 text-sm font-bold text-[#00338D] transition-all duration-1000 hover:border-white hover:bg-[var(--surface-card-navy)] hover:text-white w-full sm:w-auto ${
+                    isSwapped
+                      ? "border-white !bg-[#000d2a] !text-white"
+                      : "border-white/20 !bg-white !text-[#00338d]"
+                  }`}
+                >
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    <Linkedin className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                    <span>{t("press.followLinkedIn")}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                  />
+                </Link>
+                <Link
+                  href="/contacto"
+                  onMouseEnter={() => setIsSwapped(true)}
+                  onMouseLeave={() => setIsSwapped(false)}
+                  className={`group relative overflow-hidden inline-flex items-center justify-center rounded-xl border px-6 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${
+                    isSwapped
+                      ? "border-[#000d2a] !bg-white !text-[#00338d]"
+                      : "border-white/70 !bg-[#000d2a] !text-white"
+                  }`}
+                >
+                  <span className="relative z-10">
+                    {t("press.contactTeam")}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338D]/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                  />
+                </Link>
               </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </div>
+    <Footer embedded />
+    </PageBackground>
   )
 }
