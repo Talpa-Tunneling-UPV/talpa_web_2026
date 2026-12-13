@@ -262,7 +262,7 @@ export function Tunneler3DModel({ className }: Tunneler3DModelProps) {
     <div className={`relative ${className}`}>
       <Canvas
         camera={{ position: [5, 3, 8], fov: 45 }}  // Posición optimizada para vista completa
-        style={{ background: 'radial-gradient(circle, rgba(0,51,141,0.1) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, var(--surface-fade-top) 0%, var(--surface-fade-bottom) 40%, var(--surface-fade-bottom), transparent 70%)' }}
         gl={{ antialias: true, alpha: true }}
         onCreated={() => setIsLoading(false)}
       >

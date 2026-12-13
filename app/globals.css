@@ -6,6 +6,14 @@
   --primary-black: #000000;
   --primary-white: #ffffff;
   --accent-blue: #00338d;
+  --accent-blue-mid: #002f9c;
+
+  --surface-page: #001b4d;
+  --surface-fade-top: #00091c;
+  --surface-fade-bottom: ##00040d;
+  --surface-card-dark: #00040d;
+  --surface-card-elevated: #00081a;
+  --surface-card-navy: #000d2a;
 
   --background: 0 0% 0%;
   --foreground: 0 0% 100%;
