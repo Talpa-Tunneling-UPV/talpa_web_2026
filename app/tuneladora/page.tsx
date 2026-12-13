@@ -71,7 +71,7 @@ export default function TuneladoraPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           {/* Modelo 3D Interactivo */}
           <div className="space-y-6">
-            <Card className="glass-card border-white/10">
+            <Card className="bg-[var(--surface-card-dark)] border-white/10">
               <CardHeader>
                 <CardTitle className="font-overpass text-xl">
                   {t("tunneler.interactiveModel")}
@@ -88,14 +88,14 @@ export default function TuneladoraPage() {
 
           {/* Especificaciones Técnicas */}
           <div className="space-y-6">
-            <Card className="glass-card border-white/10">
+            <Card className="bg-[var(--surface-card-dark)] border-white/10">
               <CardHeader>
                 <CardTitle className="font-overpass text-xl">{t("tunneler.specifications")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 gap-4">
                   {specs.map((spec, index) => (
-                    <div key={index} className="flex items-center space-x-3 p-3 rounded-lg bg-white/5">
+                    <div key={index} className="flex items-center space-x-3 p-3 rounded-lg border border-white/10 bg-[var(--surface-card-elevated)]"> {/* bg-#00112F or bg-[#00081A] */}
                       <span className="text-2xl">{spec.icon}</span>
                       <div>
                         <div className="font-semibold text-white">{spec.value}</div>
@@ -107,13 +107,13 @@ export default function TuneladoraPage() {
               </CardContent>
             </Card>
 
-            <Card className="glass-card border-white/10">
+            <Card className="bg-[var(--surface-card-dark)] border-white/10">
               <CardHeader>
                 <CardTitle className="font-overpass text-xl">{t("tunneler.features")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-[#00338d] rounded-full mt-2"></div>
+                  <div className="w-2 h-2 bg-[var(--accent-blue-mid)] rounded-full mt-2"></div>
                   <div>
                     <h4 className="font-semibold">{t("tunneler.optimizedDiameter")}</h4>
                     <p className="text-white/70 text-sm">
@@ -122,21 +122,21 @@ export default function TuneladoraPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-[#00338d] rounded-full mt-2"></div>
+                  <div className="w-2 h-2 bg-[var(--accent-blue-mid)] rounded-full mt-2"></div>
                   <div>
                     <h4 className="font-semibold">{t("tunneler.electricPropulsion")}</h4>
                     <p className="text-white/70 text-sm">{t("tunneler.electricPropulsionDesc")}</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-[#00338d] rounded-full mt-2"></div>
+                  <div className="w-2 h-2 bg-[var(--accent-blue-mid)] rounded-full mt-2"></div>
                   <div>
                     <h4 className="font-semibold">{t("tunneler.automatedControl")}</h4>
                     <p className="text-white/70 text-sm">{t("tunneler.automatedControlDesc")}</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-[#00338d] rounded-full mt-2"></div>
+                  <div className="w-2 h-2 bg-[var(--accent-blue-mid)] rounded-full mt-2"></div>
                   <div>
                     <h4 className="font-semibold">{t("tunneler.robustStructure")}</h4>
                     <p className="text-white/70 text-sm">
@@ -162,12 +162,12 @@ export default function TuneladoraPage() {
               {components.map((component, index) => (
                 <Card
                   key={index}
-                  className="glass-card border-white/10 hover:border-white/30 transition-all duration-300"
+                  className="bg-[var(--surface-card-navy)] border-white/10 hover:border-white/30 transition-all duration-300 flex flex-col"
                 >
-                  <CardContent className="p-6">
+                  <CardContent className="p-6 flex-1 flex flex-col">
                     <h3 className="font-overpass font-semibold text-lg mb-3">{component.name}</h3>
                     <p className="text-white/80 text-sm mb-4">{component.description}</p>
-                    <Badge variant="outline" className="text-xs border-[--accent-blue]/50 text-[--accent-blue]">
+                    <Badge variant="outline" className="text-xs rounded-sm border-2 text-sky-400 mt-auto self-start">
                       {component.subsystem}
                     </Badge>
                   </CardContent>
@@ -177,13 +177,13 @@ export default function TuneladoraPage() {
           </TabsContent>
 
           <TabsContent value="process" className="mt-8">
-            <Card className="glass-card border-white/10">
+            <Card className="bg-[var(--surface-card-navy)] border-white/10">
               <CardContent className="p-8">
                 <h3 className="font-overpass text-2xl font-bold mb-6">{t("tunneler.procesoExcavacion")}</h3>
 
                 <div className="space-y-8">
                   <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-[#00338d] rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="w-8 h-8 bg-[var(--accent-blue-mid)] rounded-full flex items-center justify-center text-white font-bold">
                       1
                     </div>
                     <div>
@@ -195,7 +195,7 @@ export default function TuneladoraPage() {
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-[#00338d] rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="w-8 h-8 bg-[var(--accent-blue-mid)] rounded-full flex items-center justify-center text-white font-bold">
                       2
                     </div>
                     <div>
@@ -207,7 +207,7 @@ export default function TuneladoraPage() {
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-[#00338d] rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="w-8 h-8 bg-[var(--accent-blue-mid)] rounded-full flex items-center justify-center text-white font-bold">
                       3
                     </div>
                     <div>
@@ -219,7 +219,7 @@ export default function TuneladoraPage() {
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-[#00338d] rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="w-8 h-8 bg-[var(--accent-blue-mid)] rounded-full flex items-center justify-center text-white font-bold">
                       4
                     </div>
                     <div>
@@ -231,7 +231,7 @@ export default function TuneladoraPage() {
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 bg-[#00338d] rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="w-8 h-8 bg-[var(--accent-blue-mid)] rounded-full flex items-center justify-center text-white font-bold">
                       5
                     </div>
                     <div>
@@ -248,27 +248,27 @@ export default function TuneladoraPage() {
 
           <TabsContent value="innovation" className="mt-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <Card className="glass-card border-white/10">
+              <Card className="bg-[var(--surface-card-navy)] border-white/10">
                 <CardHeader>
                   <CardTitle className="font-overpass text-xl">{t("tunneler.innovacionesTecnologicas")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div>
-                    <h4 className="font-semibold text-lg mb-2 text-[#00338d]">{t("tunneler.navegacionAutonoma")}</h4>
+                    <h4 className="font-semibold text-lg mb-2 text-sky-400">{t("tunneler.navegacionAutonoma")}</h4>
                     <p className="text-white/80 text-sm">
                       {t("tunneler.navegacionAutonomaDesc")}
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="font-semibold text-lg mb-2 text-[#00338d]">{t("tunneler.disenoModular")}</h4>
+                    <h4 className="font-semibold text-lg mb-2 text-sky-400">{t("tunneler.disenoModular")}</h4>
                     <p className="text-white/80 text-sm">
                       {t("tunneler.disenoModularDesc")}
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="font-semibold text-lg mb-2 text-[#00338d]">{t("tunneler.controlRemotoAvanzado")}</h4>
+                    <h4 className="font-semibold text-lg mb-2 text-sky-400">{t("tunneler.controlRemotoAvanzado")}</h4>
                     <p className="text-white/80 text-sm">
                       {t("tunneler.controlRemotoAvanzadoDesc")}
                     </p>
@@ -276,7 +276,7 @@ export default function TuneladoraPage() {
                 </CardContent>
               </Card>
 
-              <Card className="glass-card border-white/10">
+              <Card className="bg-[var(--surface-card-navy)] border-white/10">
                 <CardHeader>
                   <CardTitle className="font-overpass text-xl">{t("tunneler.ventajasCompetitivas")}</CardTitle>
                 </CardHeader>
