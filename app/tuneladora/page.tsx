@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, {useState} from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -12,6 +12,7 @@ import { Tunneler3DModel } from "@/components/ui/tunneler-3d-model"
 import { Footer } from "@/components/layout/footer"
 import { PageBackground } from "@/components/layout/page-background"
 import { CtaBanner } from "@/components/ui/cta-banner"
+
 
 export default function TuneladoraPage() {
   const { t } = useTranslation()
@@ -60,6 +61,12 @@ export default function TuneladoraPage() {
 
   const dossierEs = getPdfPath("Dossier Talpa Tunneling UPV_2025-Español.pdf")
   const dossierEn = getPdfPath("Dossier Talpa Tunneling UPV_2025 - Inglés.pdf")
+
+  const [hoveredBtn, setHoveredBtn] = useState<"es" | "en" | "join" | null>(null)
+
+const isEsBlue = hoveredBtn === "es" || hoveredBtn === "join"
+const isEnBlue = hoveredBtn === "en" || hoveredBtn === "join"
+const isJoinWhite = hoveredBtn !== null // Se pone blanco cuando haces hover en cualquiera de los 3
 
   return (
     <PageBackground bottomFadeHeight="260px" topFadeHeight="1600px" className="pt-20">
@@ -322,28 +329,45 @@ export default function TuneladoraPage() {
 
           <div className="flex flex-col items-center gap-4">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+              {/* Dossier Español */}
               <a
                 href={dossierEs}
                 download="Dossier_Talpa_Tunneling_UPV_2025_Español.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#00338D] transition-colors duration-1000 hover:bg-[var(--surface-card-navy)] hover:border hover:border-white hover:text-white w-full sm:w-auto"
+                onMouseEnter={() => setHoveredBtn("es")}
+                onMouseLeave={() => setHoveredBtn(null)}
+                className={`group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border px-8 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${
+                  isEsBlue
+                    ? "border-white !bg-[#000d2a] !text-white"
+                    : "border-white/20 !bg-white !text-[#00338d]"
+                }`}
               >
                 <span className="relative z-10 inline-flex items-center gap-2">
                   <Download className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
                   <span>Dossier Español</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338D]/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full "
-                  />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full ${
+                    isEsBlue ? "via-white/35" : "via-[#00338d]/35"
+                  }`}
+                />
               </a>
+
+              {/* English Dossier */}
               <a
                 href={dossierEn}
                 download="Dossier_Talpa_Tunneling_UPV_2025_English.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#00338D] transition-colors duration-1000 hover:bg-[var(--surface-card-navy)] hover:border hover:border-white hover:text-white w-full sm:w-auto"
+                onMouseEnter={() => setHoveredBtn("en")}
+                onMouseLeave={() => setHoveredBtn(null)}
+                className={`group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border px-8 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${
+                  isEnBlue
+                    ? "border-white !bg-[#000d2a] !text-white"
+                    : "border-white/20 !bg-white !text-[#00338d]"
+                }`}
               >
                 <span className="relative z-10 inline-flex items-center gap-2">
                   <Download className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
@@ -351,22 +375,34 @@ export default function TuneladoraPage() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338D]/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                  className={`pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full ${
+                    isEnBlue ? "via-white/35" : "via-[#00338d]/35"
+                  }`}
                 />
               </a>
             </div>
+
+            {/* Únete al equipo */}
             <a
               href="https://forms.gle/EjWgqKfQYBbdy6t78"
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative overflow-hidden inline-flex items-center justify-center rounded-xl border border-white/70 bg-[var(--surface-card-navy)]  px-8 py-3 text-sm font-bold text-white transition-colors duration-1000 hover:bg-[white] hover:border hover:border-[var(--surface-card-navy)] hover:text-[var(--accent-blue)] w-full sm:w-auto"
+              onMouseEnter={() => setHoveredBtn("join")}
+              onMouseLeave={() => setHoveredBtn(null)}
+              className={`group relative overflow-hidden inline-flex items-center justify-center rounded-xl border px-8 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${
+                isJoinWhite
+                  ? "border-[#000d2a] !bg-white !text-[#00338d]"
+                  : "border-white/70 !bg-[#000d2a] !text-white"
+              }`}
             >
               <span className="relative z-10">
                 {t("tunneler.joinProject")}
               </span>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                className={`pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full ${
+                  isJoinWhite ? "via-[#00338d]/30" : "via-white/30"
+                }`}
               />
             </a>
           </div>
