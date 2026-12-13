@@ -164,7 +164,7 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                   <span>{article.readTime}</span>
                 </div>
                 
-                <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-[#00338d] transition-colors">
+                <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-sky-400 transition-colors">
                   {article.title}
                 </h3>
                 
