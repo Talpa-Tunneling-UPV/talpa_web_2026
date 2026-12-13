@@ -67,44 +67,7 @@ export default function TuneladoraPage() {
             {t("tunneler.description")}
           </p>
           
-          {/* Botones de descarga */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-            <Button 
-              asChild 
-              className="btn-primary relative overflow-hidden group transition-all duration-300 hover:scale-105 active:scale-95 border border-white/30 hover:border-white/50"
-            >
-              <a 
-                href={getPdfPath("Dossier Talpa Tunneling UPV_2025-Español.pdf")}
-                download="Dossier_Talpa_Tunneling_UPV_2025_Español.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div className="flex items-center justify-center gap-2 relative z-10">
-                  <FileText className="h-4 w-4 transition-transform group-hover:scale-110" />
-                  <span className="font-semibold">Dossier Español</span>
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-              </a>
-            </Button>
-            
-            <Button 
-              asChild 
-              variant="outline" 
-              className="border-white/30 hover:bg-white/10 text-white/90 transition-all duration-200 hover:border-white/50 hover:scale-105 active:scale-95"
-            >
-              <a 
-                href={getPdfPath("Dossier Talpa Tunneling UPV_2025 - Inglés.pdf")}
-                download="Dossier_Talpa_Tunneling_UPV_2025_English.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Globe className="h-4 w-4 mr-2 transition-transform hover:rotate-12" />
-                <span className="font-medium">English Dossier</span>
-              </a>
-            </Button>
-          </div>
         </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           {/* Modelo 3D Interactivo */}
           <div className="space-y-6">
