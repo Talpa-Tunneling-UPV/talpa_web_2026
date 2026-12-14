@@ -122,18 +122,18 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
   return (
     <PageBackground>
   <div className="py-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="font-overpass text-4xl sm:text-5xl font-bold mb-6">
-            <span className="gradient-text">{t("press.title")}</span>
-          </h1>
-          <p className="text-xl text-white/80 max-w-3xl mx-auto mb-8">
-            {t("press.subtitle")}
-          </p>
-                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-           </div>
-        </div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <h1 className="font-overpass text-4xl sm:text-5xl font-bold mb-6">
+              <span className="gradient-text">{t("press.title")}</span>
+            </h1>
+            <p className="text-xl text-white/80 max-w-3xl mx-auto mb-8">
+              {t("press.subtitle")}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            </div>
+          </div>
 
         {/* Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
@@ -167,12 +167,12 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                 <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-sky-400 transition-colors">
                   {article.title}
                 </h3>
-                
-                                 <p className="text-white/80 mb-1 line-clamp-2 flex-grow text-sm">
-                   {article.excerpt}
-                 </p>
-                 
-                 <div className="flex items-center justify-between mb-2">
+
+                <p className="text-white/80 mb-1 line-clamp-2 flex-grow text-sm">
+                  {article.excerpt}
+                </p>
+
+                <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-white/60">{article.author}</span>
                   <div className="flex items-center gap-4 text-sm text-white/60">
                     <div className="flex items-center gap-1">
