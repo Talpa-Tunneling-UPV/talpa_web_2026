@@ -1,78 +1,13 @@
 "use client"
 
-import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Mail, Phone, MapPin, Clock, Send, MessageCircle, Instagram, Linkedin, Music } from "lucide-react"
+import { Mail, MapPin, Instagram, Linkedin } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
 import { PageBackground } from "@/components/layout/page-background"
 import { Footer } from "@/components/layout/footer"
 
 export default function ContactoPage() {
   const { t } = useTranslation()
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: "",
-    reason: ""
-  })
-
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    
-    // Simular envío del formulario
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    setIsSubmitted(true)
-    setIsSubmitting(false)
-  }
-
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }))
-  }
-
-  if (isSubmitted) {
-    return (
-      <PageBackground>
-        <div className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center">
-            <Card className="glass-card border-green-500/50">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MessageCircle className="w-8 h-8 text-green-500" />
-                </div>
-                <h2 className="font-overpass text-2xl font-bold mb-4">{t("contact.messageSent")}</h2>
-                <p className="text-white/80 mb-6">
-                  {t("contact.thankYouMessage")}
-                </p>
-                <div className="flex space-x-4 justify-center">
-                  <Button onClick={() => setIsSubmitted(false)} className="btn-primary">
-                    {t("contact.sendAnotherMessage")}
-                  </Button>
-                  <Button asChild variant="outline" className="btn-secondary">
-                    <a href="/">{t("contact.backToHome")}</a>
-                  </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-        <Footer embedded />
-      </PageBackground>
-    )
-  }
 
   return (
     <PageBackground>
@@ -137,7 +72,7 @@ export default function ContactoPage() {
               </Card>
 
             {/* Social Media */}
-            <Card className="bg-gradient-to-b from-[#001b4d] via-[#0f0524] to-[#1E0524] border-purple-400/20 shadow-xl flex flex-col ">
+            <Card className="bg-gradient-to-b from-[#001b4d] via-[var(--surface-card-navy)] to-[var(--surface-card-navy)] border-blue-400/20 shadow-xl flex flex-col ">
               <CardHeader>
                 <CardTitle className="font-overpass text-2xl">{t("contact.followUs")}</CardTitle>
                 <p className="text-white/60 text-base">{t("contact.stayUpdated")}</p>
@@ -166,15 +101,15 @@ export default function ContactoPage() {
 
                 {/* Instagram */}
                 <div 
-                  className="group cursor-pointer bg-gradient-to-r from-pink-600/10 to-purple-500/10 hover:from-pink-600/20 hover:to-purple-500/20 border border-pink-500/20 hover:border-pink-500/40 rounded-lg p-4 transition-all duration-300"
+                  className="group cursor-pointer bg-gradient-to-r from-sky-400/10 to-blue-500/10 hover:from-sky-400/20 hover:to-blue-500/20 border border-sky-500/20 hover:border-sky-500/40 rounded-lg p-4 transition-all duration-300"
                   onClick={() => window.open("https://instagram.com/talpatunnelingupv", "_blank")}
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-full flex items-center justify-center group-hover:from-pink-500/30 group-hover:to-purple-500/30 transition-all">
-                      <Instagram className="h-5 w-5 text-pink-400" />
+                    <div className="w-10 h-10 bg-gradient-to-br from-sky-400/20 to-blue-500/20 rounded-full flex items-center justify-center group-hover:from-sky-400/30 group-hover:to-blue-500/30 transition-all">
+                      <Instagram className="h-5 w-5 text-sky-400" />
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-semibold text-pink-400 group-hover:text-pink-300">Instagram</h4>
+                      <h4 className="font-semibold text-sky-400 group-hover:text-sky-300">Instagram</h4>
                       <p className="text-sm text-white/60">@talpatunnelingupv</p>
                       <p className="text-sm text-white/40">{t("contact.projectPhotosVideos")}</p>
                     </div>
@@ -184,28 +119,6 @@ export default function ContactoPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* TikTok */}
-                <div 
-                  className="group cursor-pointer bg-gradient-to-r from-black/20 to-pink-500/10 hover:from-black/30 hover:to-pink-500/20 border border-pink-500/20 hover:border-pink-500/40 rounded-lg p-4 transition-all duration-300"
-                  onClick={() => window.open("https://tiktok.com/@talpatunnelingupv", "_blank")}
-                >
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-black/30 to-pink-500/20 rounded-full flex items-center justify-center group-hover:from-black/40 group-hover:to-pink-500/30 transition-all">
-                      <Music className="h-5 w-5 text-pink-400" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-semibold text-pink-400 group-hover:text-pink-300">TikTok</h4>
-                      <p className="text-sm text-white/60">@talpatunnelingupv</p>
-                      <p className="text-sm text-white/40">{t("contact.projectTeamVideos")}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm text-white/40">-</p>
-                      <p className="text-sm text-white/40">{t("contact.followers")}</p>
-                    </div>
-                  </div>
-                </div>
-
                 {/* Call to Action */}
                 <div className="pt-2 mt-4 border-t border-white/10">
                   <p className="text-sm text-white/60 text-center">
@@ -215,166 +128,6 @@ export default function ContactoPage() {
               </CardContent>
             </Card>
           </div>
-            {/* Contact Form */}
-            <Card className="relative overflow-hidden rounded-2xl border-2 border-sky-400/40 bg-[var(--surface-card-navy)] shadow-2xl">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none relative h-16 w-full overflow-hidden"
-              >
-                <div
-                  className="absolute inset-0 bg-gradient-to-b from-[#001b4d]/90 to-[#00081a]"
-                  style={{ clipPath: "polygon(0 0, 50% 100%, 100% 0)" }}
-                />
-                <svg
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 h-full w-full"
-                >
-                  <polyline
-                    points="0,0 50,98 100,0"
-                    fill="none"
-                    stroke="rgba(56, 189, 248, 0.35)"
-                    strokeWidth="1.5"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-              </div>
-              <CardHeader>
-                <CardTitle className="font-overpass text-2xl text-white">
-                  {t("contact.getInTouch")}
-                </CardTitle>
-                <p className="text-white/60 text-base">
-                  {t("contact.subtitle")}
-                </p>
-              </CardHeader>
-              <CardContent>
-                {isSubmitted ? (
-                  <div className="py-10 text-center">
-                    <div className="w-16 h-16 bg-emerald-500/20 border border-emerald-500/40 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <MessageCircle className="w-8 h-8 text-emerald-400" />
-                    </div>
-                    <h3 className="font-overpass text-2xl font-bold mb-3 text-white">
-                      {t("contact.messageSent")}
-                    </h3>
-                    <p className="text-white/80 mb-6 max-w-md mx-auto">
-                      {t("contact.thankYouMessage")}
-                    </p>
-                    <Button
-                      onClick={() => {
-                        setIsSubmitted(false)
-                        setFormData({ name: "", email: "", phone: "", subject: "", message: "", reason: "" })
-                      }}
-                      className="rounded-xl border border-white/20 !bg-white !text-[#00338d] font-bold hover:border-white hover:!bg-[#000d2a] hover:!text-white transition-all duration-700"
-                    >
-                      {t("contact.sendAnotherMessage")}
-                    </Button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name" className="text-white/90">Nombre *</Label>
-                        <Input
-                          id="name"
-                          required
-                          value={formData.name}
-                          onChange={(e) => handleInputChange("name", e.target.value)}
-                          placeholder="Tu nombre"
-                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400/80 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="email" className="text-white/90">Email *</Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          required
-                          value={formData.email}
-                          onChange={(e) => handleInputChange("email", e.target.value)}
-                          placeholder="tu@email.com"
-                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="phone" className="text-white/90">Teléfono</Label>
-                        <Input
-                          id="phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={(e) => handleInputChange("phone", e.target.value)}
-                          placeholder="+34 600 000 000"
-                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400/80 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
-                        />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="reason" className="text-white/90">Motivo *</Label>
-                        <Select
-                          value={formData.reason}
-                          onValueChange={(value) => handleInputChange("reason", value)}
-                          required
-                        >
-                          <SelectTrigger id="reason" className="bg-[#00081a]/80 border-white/15 text-white focus:border-sky-400/80 focus:border-2 data-[state=open]:border-sky-400/80 data-[state=open]:border-2 focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0 outline-none">
-                            <SelectValue placeholder="Selecciona un motivo" />
-                          </SelectTrigger>
-                          <SelectContent className="bg-[#000d2a] border-white/15 text-white">
-                            <SelectItem value="sponsorship">Patrocinio / Colaboración</SelectItem>
-                            <SelectItem value="join">Unirse al equipo</SelectItem>
-                            <SelectItem value="press">Prensa y medios</SelectItem>
-                            <SelectItem value="other">Consulta general</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="subject" className="text-white/90">Asunto *</Label>
-                        <Input
-                          id="subject"
-                          required
-                          value={formData.subject}
-                          onChange={(e) => handleInputChange("subject", e.target.value)}
-                          placeholder="¿Sobre qué quieres hablar?"
-                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400/80 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="message" className="text-white/90">Mensaje *</Label>
-                      <Textarea
-                        id="message"
-                        required
-                        rows={5}
-                        value={formData.message}
-                        onChange={(e) => handleInputChange("message", e.target.value)}
-                        placeholder="Cuéntanos los detalles de tu consulta..."
-                        className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400/80 focus:border-2 resize-none focus-visible:ring-0 focus-visible:ring-offset-0"
-                      />
-                    </div>
-
-                    <div className="flex justify-center pt-4">
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 !bg-white px-12 py-3.5 text-base font-bold !text-[#00338d] transition-all duration-1000 hover:border-white hover:!bg-[#000d2a] hover:!text-white disabled:opacity-60 w-full sm:w-auto"
-                      >
-                        <span className="relative z-10 inline-flex items-center gap-2.5">
-                          <Send className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          <span>{isSubmitting ? "Enviando..." : "Enviar mensaje"}</span>
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-                        />
-                      </button>
-                    </div>
-                  </form>
-                )}
-              </CardContent>
-            </Card>
         </div>
       </div>
     </div>
