@@ -9,6 +9,10 @@ import { useTranslation } from "@/hooks/use-translation"
 import { PageBackground } from "@/components/layout/page-background"
 import { Footer } from "@/components/layout/footer"
 
+{/* Todo: Dependiendo de que direccion tomar con los iconos de las categorias, haria dos cosas. 
+    O con iconos nuevos, sin colores, se queda el state-open en azul
+    O con iconos nuevos coloridos, o con estos mismos, matchear el color de state-open y hover con el color de los iconos */}
+
 interface FAQ {
   id: string
   question: string
