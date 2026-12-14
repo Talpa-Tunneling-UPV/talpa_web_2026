@@ -179,7 +179,7 @@ export default function FAQPage() {
                     <Accordion type="single" collapsible className="w-full">
                       {categoryFAQs.map((faq) => (
                         <AccordionItem key={faq.id} value={faq.id} className="border-white/10">
-                          <AccordionTrigger className="text-left font-overpass font-semibold text-white hover:text-sky-400 text-md md:text-base transition-colors">
+                          <AccordionTrigger className="text-left font-overpass font-semibold text-white hover:text-sky-400 text-md md:text-base transition-colors data-[state=open]:text-sky-400">
                             {faq.question}
                           </AccordionTrigger>
                           <AccordionContent className="text-white leading-relaxed text-sm md:text-base">
