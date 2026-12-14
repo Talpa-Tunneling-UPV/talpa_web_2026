@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { MessageCircle, Users, Wrench, Trophy, GraduationCap, Mail } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
+import { PageBackground } from "@/components/layout/page-background"
+import { Footer } from "@/components/layout/footer"
 
 interface FAQ {
   id: string
@@ -146,7 +148,8 @@ export default function FAQPage() {
   ]
   
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
+    <PageBackground>
+      <div className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -192,29 +195,7 @@ export default function FAQPage() {
           })}
         </div>
 
-        {/* Contact Section */}
-        <div className="text-center mt-16">
-          <Card className="glass-card border-white/10 max-w-2xl mx-auto">
-            <CardContent className="p-8">
-              <div className="flex items-center justify-center space-x-3 mb-4">
-                <Mail className="h-6 w-6 text-[#00338d]" />
-                <h2 className="font-overpass text-2xl font-bold">{t("faq.notFoundAnswer")}</h2>
-              </div>
-              <p className="text-white/80 mb-6">
-                {t("faq.notFoundAnswerDesc")}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-               
-                <Button asChild variant="outline" className="btn-secondary">
-                  <a href="mailto:talpatunnelingupv@gmail.com">
-                    {t("faq.contactUs")}
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
+      <Footer embedded />
+    </PageBackground>
   )
 } 
