@@ -28,3 +28,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local Victor files
+**/*.md
+**/*.bat
+*.vbs
+/lib
