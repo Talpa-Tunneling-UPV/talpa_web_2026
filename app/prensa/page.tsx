@@ -140,6 +140,13 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
           {articles.map((article) => (
             <Card key={article.id} className="glass-card border-white/10 hover:border-white/20 transition-all duration-300 group h-full flex flex-col">
               <div className="relative overflow-hidden rounded-t-lg">
+                <a
+                  href={article.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={article.title}
+                  className="relative block overflow-hidden rounded-t-lg"
+                >
                 <img 
                   src={getImageSrc(article.image)}
                   alt={article.title}
@@ -149,7 +156,8 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                   <Badge variant="outline" className="text-xs rounded-sm border-2 border-sky-400 text-sky-400 bg-[#000d2a] mt-auto">
                     {article.category}
                   </Badge>
-                </div>
+                  </div>
+                </a>
               </div>
               
               <CardContent className="p-8 flex flex-col h-full">
@@ -163,11 +171,16 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
                   <span>•</span>
                   <span>{article.readTime}</span>
                 </div>
-                
-                <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-sky-400 transition-colors">
-                  {article.title}
-                </h3>
-
+                <a
+                  href={article.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block mb-2"
+                >
+                  <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-sky-400 transition-colors">
+                    {article.title}
+                  </h3>
+                </a>
                 <p className="text-white/80 mb-1 line-clamp-2 flex-grow text-sm">
                   {article.excerpt}
                 </p>
