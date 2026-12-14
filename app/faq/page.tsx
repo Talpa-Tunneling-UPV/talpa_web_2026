@@ -174,15 +174,15 @@ export default function FAQPage() {
                   <h2 className="font-overpass text-2xl font-bold">{category.name}</h2>
                 </div>
                 
-                <Card className="glass-card border-white/10">
+                <Card className="glass-card border-sky-400/40 bg-[var(--surface-card-navy)] shadow-2xl">
                   <CardContent className="p-6">
                     <Accordion type="single" collapsible className="w-full">
                       {categoryFAQs.map((faq) => (
                         <AccordionItem key={faq.id} value={faq.id} className="border-white/10">
-                          <AccordionTrigger className="text-left font-overpass font-semibold text-white hover:text-white/80">
+                          <AccordionTrigger className="text-left font-overpass font-semibold text-white hover:text-sky-400 text-md md:text-base transition-colors">
                             {faq.question}
                           </AccordionTrigger>
-                          <AccordionContent className="text-white/80 leading-relaxed">
+                          <AccordionContent className="text-white leading-relaxed text-sm md:text-base">
                             {faq.answer}
                           </AccordionContent>
                         </AccordionItem>
