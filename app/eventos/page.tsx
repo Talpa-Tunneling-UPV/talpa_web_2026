@@ -148,7 +148,7 @@ export default function EventosPage() {
       <div className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-24">
           <h1 className="font-overpass text-4xl sm:text-5xl font-bold mb-6">{t("events.title")}</h1>
           <p className="text-xl text-white/80 max-w-3xl mx-auto">
             {t("events.subtitle")}
