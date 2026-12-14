@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Calendar, MapPin, Clock, Users, ExternalLink } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
+import { PageBackground } from "@/components/layout/page-background"
+import { Footer } from "@/components/layout/footer"
 
 interface Event {
   id: string
@@ -142,7 +144,8 @@ export default function EventosPage() {
   const pastEvents = events.filter(event => event.type === "pasado")
 
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
+    <PageBackground>
+      <div className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -363,8 +366,10 @@ export default function EventosPage() {
               </Button>
             </CardContent>
           </Card>
+          </div>
         </div>
       </div>
-    </div>
+      <Footer embedded />
+    </PageBackground>
   )
 } 
