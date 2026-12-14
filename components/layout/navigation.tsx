@@ -31,7 +31,7 @@ export function Navigation() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
+          <Link href="/" className="flex shrink-0 items-center space-x-2 mr-4">
             <Image
               src="/logo_blanco.svg"
               alt="Talpa Tunneling Logo"
@@ -43,7 +43,7 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-6 2xl:space-x-8">
             {navigation.map((item) => (
               <Link
                 key={item.name}
