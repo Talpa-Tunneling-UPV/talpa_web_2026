@@ -88,12 +88,12 @@ export default function ContactoPage() {
           <div className="max-w-6xl mx-auto space-y-10">
             {/* Contact Information */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-              <Card className="glass-card border-white/10 flex flex-col shadow-xl">
+              <Card className="bg-gradient-to-b from-[#001b4d] via-[#000d2a] to-[var(--surface-card-navy)] border-sky-400/20 flex flex-col shadow-xl">
                 <CardHeader>
-                  <CardTitle className="font-overpass text-xl text-white">
+                  <CardTitle className="font-overpass text-2xl text-white">
                     {t("contact.whereAreWeQuestion")}
                   </CardTitle>
-                  <p className="text-white/60 text-sm">{t("contact.visitCampus")}</p>
+                  <p className="text-white/60 text-base">{t("contact.visitCampus")}</p>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col space-y-4">
                   {/* Email */}
@@ -103,7 +103,7 @@ export default function ContactoPage() {
                       <p className="font-semibold text-white">Email</p>
                       <a
                         href="mailto:talpatunnelingupv@gmail.com"
-                        className="text-sky-400 hover:text-sky-300 text-sm transition-colors break-all"
+                        className="text-sky-400 hover:text-sky-300 text-base transition-colors break-all"
                       >
                         talpatunnelingupv@gmail.com
                       </a>
@@ -115,7 +115,7 @@ export default function ContactoPage() {
                     <MapPin className="h-5 w-5 text-sky-400 mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold text-white">{t("contact.building4Q")}</p>
-                      <p className="text-white/80 text-sm mt-0.5">
+                      <p className="text-white/80 text-base mt-0.5">
                         {t("contact.polytechnicUniversity")} · {t("contact.caminoVera")}, {t("contact.algiros")}
                       </p>
                     </div>
@@ -139,8 +139,8 @@ export default function ContactoPage() {
             {/* Social Media */}
             <Card className="bg-gradient-to-b from-[#001b4d] via-[#0f0524] to-[#1E0524] border-purple-400/20 shadow-xl flex flex-col ">
               <CardHeader>
-                <CardTitle className="font-overpass text-xl">{t("contact.followUs")}</CardTitle>
-                <p className="text-white/60 text-sm">{t("contact.stayUpdated")}</p>
+                <CardTitle className="font-overpass text-2xl">{t("contact.followUs")}</CardTitle>
+                <p className="text-white/60 text-base">{t("contact.stayUpdated")}</p>
               </CardHeader>
               <CardContent className="space-y-4">
                 {/* LinkedIn */}
@@ -154,12 +154,12 @@ export default function ContactoPage() {
                     </div>
                     <div className="flex-1">
                       <h4 className="font-semibold text-blue-400 group-hover:text-blue-300">LinkedIn</h4>
-                      <p className="text-xs text-white/60">Talpa Tunneling UPV</p>
-                      <p className="text-xs text-white/40">{t("contact.professionalUpdates")}</p>
+                      <p className="text-sm text-white/60">Talpa Tunneling UPV</p>
+                      <p className="text-sm text-white/40">{t("contact.professionalUpdates")}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-white/40">124</p>
-                      <p className="text-xs text-white/40">{t("contact.followers")}</p>
+                      <p className="text-sm text-white/40">124</p>
+                      <p className="text-sm text-white/40">{t("contact.followers")}</p>
                     </div>
                   </div>
                 </div>
@@ -175,12 +175,12 @@ export default function ContactoPage() {
                     </div>
                     <div className="flex-1">
                       <h4 className="font-semibold text-pink-400 group-hover:text-pink-300">Instagram</h4>
-                      <p className="text-xs text-white/60">@talpatunnelingupv</p>
-                      <p className="text-xs text-white/40">{t("contact.projectPhotosVideos")}</p>
+                      <p className="text-sm text-white/60">@talpatunnelingupv</p>
+                      <p className="text-sm text-white/40">{t("contact.projectPhotosVideos")}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-white/40">295</p>
-                      <p className="text-xs text-white/40">{t("contact.followers")}</p>
+                      <p className="text-sm text-white/40">295</p>
+                      <p className="text-sm text-white/40">{t("contact.followers")}</p>
                     </div>
                   </div>
                 </div>
@@ -196,19 +196,19 @@ export default function ContactoPage() {
                     </div>
                     <div className="flex-1">
                       <h4 className="font-semibold text-pink-400 group-hover:text-pink-300">TikTok</h4>
-                      <p className="text-xs text-white/60">@talpatunnelingupv</p>
-                      <p className="text-xs text-white/40">{t("contact.projectTeamVideos")}</p>
+                      <p className="text-sm text-white/60">@talpatunnelingupv</p>
+                      <p className="text-sm text-white/40">{t("contact.projectTeamVideos")}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-white/40">-</p>
-                      <p className="text-xs text-white/40">{t("contact.followers")}</p>
+                      <p className="text-sm text-white/40">-</p>
+                      <p className="text-sm text-white/40">{t("contact.followers")}</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Call to Action */}
                 <div className="pt-2 mt-4 border-t border-white/10">
-                  <p className="text-xs text-white/60 text-center">
+                  <p className="text-sm text-white/60 text-center">
                     {t("contact.joinCommunityProgress")}
                   </p>
                 </div>
@@ -240,10 +240,10 @@ export default function ContactoPage() {
                 </svg>
               </div>
               <CardHeader>
-                <CardTitle className="font-overpass text-xl text-white">
+                <CardTitle className="font-overpass text-2xl text-white">
                   {t("contact.getInTouch")}
                 </CardTitle>
-                <p className="text-white/60 text-sm">
+                <p className="text-white/60 text-base">
                   {t("contact.subtitle")}
                 </p>
               </CardHeader>
@@ -280,7 +280,7 @@ export default function ContactoPage() {
                           value={formData.name}
                           onChange={(e) => handleInputChange("name", e.target.value)}
                           placeholder="Tu nombre"
-                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
+                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400/80 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                       </div>
 
