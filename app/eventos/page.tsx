@@ -168,31 +168,31 @@ export default function EventosPage() {
                       alt={event.title}
                       className="w-full h-48 object-cover"
                     />
-                    <div className="absolute top-4 left-4 flex space-x-2">
+                    </div>
+                      <CardContent className="p-6">
+                    <h3 className="font-overpass text-xl font-bold mb-3">
+                      {event.title}
+                    </h3>
+
+                    <p className="text-white/80 text-sm mb-4 line-clamp-3">
+                      {event.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 mb-4">
                       <Badge className={getEventStatus(event.type).color}>
                         {getEventStatus(event.type).label}
                       </Badge>
                       <Badge className={getCategoryColor(event.category)}>
                         {event.category}
                       </Badge>
-                    </div>
                     {event.isOnline && (
                       <div className="absolute top-4 right-4">
-                        <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">
+                        <Badge className="bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border-blue-500/30">
                           {t("events.online")}
                         </Badge>
                       </div>
                     )}
                   </div>
-                  
-                  <CardContent className="p-6">
-                    <h3 className="font-overpass text-xl font-bold mb-3">
-                      {event.title}
-                    </h3>
-                    
-                    <p className="text-white/80 text-sm mb-4 line-clamp-3">
-                      {event.description}
-                    </p>
                     
                     <div className="space-y-2 mb-4">
                       <div className="flex items-center text-white/60 text-sm">
@@ -234,14 +234,22 @@ export default function EventosPage() {
                       alt={event.title}
                       className="w-full h-48 object-cover"
                     />
-                    <div className="absolute top-4 left-4 flex space-x-2">
+                    </div>
+                  <CardContent className="p-6">
+                    <h3 className="font-overpass text-xl font-bold mb-3">
+                      {event.title}
+                    </h3>
+                    <p className="text-white/80 text-sm mb-4 line-clamp-3">
+                      {event.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-4">
                       <Badge className={getEventStatus(event.type).color}>
                         {getEventStatus(event.type).label}
                       </Badge>
                       <Badge className={getCategoryColor(event.category)}>
                         {event.category}
                       </Badge>
-                    </div>
+                    
                     {event.isOnline && (
                       <div className="absolute top-4 right-4">
                         <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">
@@ -249,17 +257,7 @@ export default function EventosPage() {
                         </Badge>
                       </div>
                     )}
-                  </div>
-                  
-                  <CardContent className="p-6">
-                    <h3 className="font-overpass text-xl font-bold mb-3">
-                      {event.title}
-                    </h3>
-                    
-                    <p className="text-white/80 text-sm mb-4 line-clamp-3">
-                      {event.description}
-                    </p>
-                    
+                  </div> 
                     <div className="space-y-2 mb-4">
                       <div className="flex items-center text-white/60 text-sm">
                         <Calendar className="h-4 w-4 mr-2" />
@@ -304,7 +302,15 @@ export default function EventosPage() {
                     alt={event.title}
                     className="w-full h-48 object-cover grayscale"
                   />
-                  <div className="absolute top-4 left-4 flex space-x-2">
+                  </div>
+                <CardContent className="p-6">
+                  <h3 className="font-overpass text-xl font-bold mb-3">
+                    {event.title}
+                  </h3>
+                  <p className="text-white/80 text-sm mb-4 line-clamp-3">
+                    {event.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-4">
                     <Badge className={getEventStatus(event.type).color}>
                       {getEventStatus(event.type).label}
                     </Badge>
@@ -312,16 +318,6 @@ export default function EventosPage() {
                       {event.category}
                     </Badge>
                   </div>
-                </div>
-                
-                <CardContent className="p-6">
-                  <h3 className="font-overpass text-xl font-bold mb-3">
-                    {event.title}
-                  </h3>
-                  
-                  <p className="text-white/80 text-sm mb-4 line-clamp-3">
-                    {event.description}
-                  </p>
                   
                   <div className="space-y-2 mb-4">
                     <div className="flex items-center text-white/60 text-sm">
@@ -343,8 +339,6 @@ export default function EventosPage() {
                       </div>
                     )}
                   </div>
-                  
-                 
                 </CardContent>
               </Card>
             ))}
