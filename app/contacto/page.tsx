@@ -9,6 +9,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Mail, Phone, MapPin, Clock, Send, MessageCircle, Instagram, Linkedin, Music } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
+import { PageBackground } from "@/components/layout/page-background"
+import { Footer } from "@/components/layout/footer"
 
 export default function ContactoPage() {
   const { t } = useTranslation()
@@ -41,7 +43,8 @@ export default function ContactoPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
+      <PageBackground>
+        <div className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
             <Card className="glass-card border-green-500/50">
@@ -60,25 +63,28 @@ export default function ContactoPage() {
                   <Button asChild variant="outline" className="btn-secondary">
                     <a href="/">{t("contact.backToHome")}</a>
                   </Button>
-                </div>
-              </CardContent>
-            </Card>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
-      </div>
+        <Footer embedded />
+      </PageBackground>
     )
   }
 
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="font-overpass text-4xl sm:text-5xl font-bold mb-6">{t("contact.title")}</h1>
-          <p className="text-xl text-white/80 max-w-3xl mx-auto">
-            {t("contact.subtitle")}
-          </p>
-        </div>
+    <PageBackground>
+      <div className="py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <h1 className="font-overpass text-4xl sm:text-5xl font-bold mb-6">{t("contact.title")}</h1>
+            <p className="text-xl text-white/80 max-w-3xl mx-auto">
+              {t("contact.subtitle")}
+            </p>
+          </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Information */}
@@ -232,13 +238,11 @@ export default function ContactoPage() {
                 </div>
               </CardContent>
             </Card>
-
-
           </div>
         </div>
-
-       
       </div>
     </div>
+  <Footer embedded />
+</PageBackground>
   )
 } 
