@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Mail, MapPin, Instagram, Linkedin, Music } from "lucide-react"
+import { Mail, MapPin, Instagram, Linkedin } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
 import { PageBackground } from "@/components/layout/page-background"
 import { Footer } from "@/components/layout/footer"
@@ -146,28 +146,6 @@ export default function ContactoPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* TikTok */}
-                <div 
-                  className="group cursor-pointer bg-gradient-to-r from-black/20 to-pink-500/10 hover:from-black/30 hover:to-pink-500/20 border border-pink-500/20 hover:border-pink-500/40 rounded-lg p-4 transition-all duration-300"
-                  onClick={() => window.open("https://tiktok.com/@talpatunnelingupv", "_blank")}
-                >
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-black/30 to-pink-500/20 rounded-full flex items-center justify-center group-hover:from-black/40 group-hover:to-pink-500/30 transition-all">
-                      <Music className="h-5 w-5 text-pink-400" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-semibold text-pink-400 group-hover:text-pink-300">TikTok</h4>
-                      <p className="text-sm text-white/60">@talpatunnelingupv</p>
-                      <p className="text-sm text-white/40">{t("contact.projectTeamVideos")}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm text-white/40">-</p>
-                      <p className="text-sm text-white/40">{t("contact.followers")}</p>
-                    </div>
-                  </div>
-                </div>
-
                 {/* Call to Action */}
                 <div className="pt-2 mt-4 border-t border-white/10">
                   <p className="text-sm text-white/60 text-center">
