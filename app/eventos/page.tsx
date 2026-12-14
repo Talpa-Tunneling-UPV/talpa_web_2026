@@ -345,21 +345,32 @@ export default function EventosPage() {
           </div>
         </div>
 
-        {/* CTA Section */}
-        <div className="text-center">
-          <Card className="glass-card border-white/10 max-w-2xl mx-auto">
-            <CardContent className="p-8">
-              <h2 className="font-overpass text-2xl font-bold mb-4">{t("events.joinCta")}</h2>
-              <p className="text-white/80 mb-6">
-                {t("events.joinDescription")}
-              </p>
-              <Button asChild className="btn-primary">
-                <a href="https://forms.gle/EjWgqKfQYBbdy6t78" target="_blank" rel="noopener noreferrer">
-                  {t("events.joinButton")}
-                </a>
-              </Button>
-            </CardContent>
-          </Card>
+          {/* CTA Section */}
+          <div className="mt-32 md:mb-24 text-center">
+            <Users className="h-12 w-12 text-sky-400 mx-auto mb-4" />
+            <h2 className="font-overpass mb-4 text-2xl font-bold text-white md:text-3xl">
+              {t("events.joinCta")}
+            </h2>
+            <p className="mx-auto mb-8 max-w-5xl text-lg text-white/90">
+              {t("events.joinDescription")}
+            </p>
+            <div className="flex justify-center">
+              <a
+                href="https://forms.gle/EjWgqKfQYBbdy6t78"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 !bg-white px-6 py-3 text-sm font-bold !text-[#00338d] transition-all duration-1000 hover:border-white hover:!bg-[#000d2a] hover:!text-white w-full sm:w-auto"
+              >
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <span>{t("events.joinButton")}</span>
+                  <ExternalLink className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                />
+              </a>
+            </div>
           </div>
         </div>
       </div>
