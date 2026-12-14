@@ -6,6 +6,12 @@ import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { MessageCircle, Users, Wrench, Trophy, GraduationCap, Mail } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
+import { PageBackground } from "@/components/layout/page-background"
+import { Footer } from "@/components/layout/footer"
+
+{/* Todo: Dependiendo de que direccion tomar con los iconos de las categorias, haria dos cosas. 
+    O con iconos nuevos, sin colores, se queda el state-open en azul
+    O con iconos nuevos coloridos, o con estos mismos, matchear el color de state-open y hover con el color de los iconos */}
 
 interface FAQ {
   id: string
@@ -146,7 +152,8 @@ export default function FAQPage() {
   ]
   
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
+    <PageBackground>
+      <div className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -171,15 +178,15 @@ export default function FAQPage() {
                   <h2 className="font-overpass text-2xl font-bold">{category.name}</h2>
                 </div>
                 
-                <Card className="glass-card border-white/10">
+                <Card className="glass-card border-sky-400/40 bg-[var(--surface-card-navy)] shadow-2xl">
                   <CardContent className="p-6">
                     <Accordion type="single" collapsible className="w-full">
                       {categoryFAQs.map((faq) => (
                         <AccordionItem key={faq.id} value={faq.id} className="border-white/10">
-                          <AccordionTrigger className="text-left font-overpass font-semibold text-white hover:text-white/80">
+                          <AccordionTrigger className="text-left font-overpass font-semibold text-white hover:text-sky-400 text-md md:text-base transition-colors data-[state=open]:text-sky-400">
                             {faq.question}
                           </AccordionTrigger>
-                          <AccordionContent className="text-white/80 leading-relaxed">
+                          <AccordionContent className="text-white leading-relaxed text-sm md:text-base">
                             {faq.answer}
                           </AccordionContent>
                         </AccordionItem>
@@ -192,29 +199,65 @@ export default function FAQPage() {
           })}
         </div>
 
-        {/* Contact Section */}
-        <div className="text-center mt-16">
-          <Card className="glass-card border-white/10 max-w-2xl mx-auto">
-            <CardContent className="p-8">
-              <div className="flex items-center justify-center space-x-3 mb-4">
-                <Mail className="h-6 w-6 text-[#00338d]" />
-                <h2 className="font-overpass text-2xl font-bold">{t("faq.notFoundAnswer")}</h2>
-              </div>
-              <p className="text-white/80 mb-6">
-                {t("faq.notFoundAnswerDesc")}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-               
-                <Button asChild variant="outline" className="btn-secondary">
-                  <a href="mailto:talpatunnelingupv@gmail.com">
-                    {t("faq.contactUs")}
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          {/* Contact Section */}
+          <div className="text-center mt-28 mb-28 md:mb-16">
+            <div className="relative max-w-2xl mx-auto">
+              <Card className="relative overflow-hidden rounded-2xl border-2 border-sky-400/40 bg-[var(--surface-card-navy)] shadow-2xl">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none relative h-16 w-full overflow-hidden"
+                >
+                  <div
+                    className="absolute inset-0 bg-gradient-to-b from-[#001b4d]/90 to-[#00081a]"
+                    style={{ clipPath: "polygon(0 0, 50% 100%, 100% 0)" }}
+                  />
+                  <svg
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 h-full w-full"
+                  >
+                    <polyline
+                      points="0,0 50,98 100,0"
+                      fill="none"
+                      stroke="rgba(56, 189, 248, 0.35)"
+                      strokeWidth="1.5"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                </div>
+                <CardContent className="px-8 pb-10 pt-4">
+                  <div className="flex items-center justify-center gap-3 mb-4">
+                    <h2 className="font-overpass text-2xl font-bold text-white">
+                      {t("faq.notFoundAnswer")}
+                    </h2>
+                  </div>
+
+                  <p className="text-white/80 mb-8 max-w-xl mx-auto">
+                    {t("faq.notFoundAnswerDesc")}
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a
+                      href="mailto:talpatunnelingupv@gmail.com"
+                      className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/70 !bg-[#000d2a] px-8 py-3 text-sm font-bold !text-white transition-all duration-1000 hover:border-[#000d2a] hover:!bg-white hover:!text-[#00338d] w-full sm:w-auto"
+                    >
+                      <span className="relative z-10 inline-flex items-center gap-2">
+                        <Mail className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                        <span>{t("faq.contactUs")}</span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338d]/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                      />
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+      <Footer embedded />
+    </PageBackground>
   )
 } 
