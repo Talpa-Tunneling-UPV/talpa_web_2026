@@ -305,7 +305,7 @@ export default function ContactoPage() {
                           value={formData.phone}
                           onChange={(e) => handleInputChange("phone", e.target.value)}
                           placeholder="+34 600 000 000"
-                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
+                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400/80 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                       </div>
                     </div>
@@ -317,7 +317,7 @@ export default function ContactoPage() {
                           onValueChange={(value) => handleInputChange("reason", value)}
                           required
                         >
-                          <SelectTrigger id="reason" className="bg-[#00081a]/80 border-white/15 text-white focus:border-sky-400 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0">
+                          <SelectTrigger id="reason" className="bg-[#00081a]/80 border-white/15 text-white focus:border-sky-400/80 focus:border-2 data-[state=open]:border-sky-400/80 data-[state=open]:border-2 focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0 outline-none">
                             <SelectValue placeholder="Selecciona un motivo" />
                           </SelectTrigger>
                           <SelectContent className="bg-[#000d2a] border-white/15 text-white">
@@ -337,7 +337,7 @@ export default function ContactoPage() {
                           value={formData.subject}
                           onChange={(e) => handleInputChange("subject", e.target.value)}
                           placeholder="¿Sobre qué quieres hablar?"
-                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
+                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400/80 focus:border-2 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                       </div>
                     </div>
@@ -351,7 +351,7 @@ export default function ContactoPage() {
                         value={formData.message}
                         onChange={(e) => handleInputChange("message", e.target.value)}
                         placeholder="Cuéntanos los detalles de tu consulta..."
-                        className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400 focus:border-2 resize-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                        className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400/80 focus:border-2 resize-none focus-visible:ring-0 focus-visible:ring-offset-0"
                       />
                     </div>
 
