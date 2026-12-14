@@ -85,43 +85,59 @@ export default function ContactoPage() {
               {t("contact.subtitle")}
             </p>
           </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Information */}
-          <div className="space-y-6">
-            {/* Contact Details */}
-            <Card className="glass-card border-white/10">
-              <CardHeader>
-                <CardTitle className="font-overpass text-xl">{t("contact.getInTouch")}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <Mail className="h-5 w-5 text-[#00338d] mt-0.5" />
-                  <div>
-                    <p className="font-semibold">Email</p>
-                    <p className="text-white/80 text-sm">talpatunnelingupv@gmail.com</p>
+          <div className="max-w-6xl mx-auto space-y-10">
+            {/* Contact Information */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+              <Card className="glass-card border-white/10 flex flex-col shadow-xl">
+                <CardHeader>
+                  <CardTitle className="font-overpass text-xl text-white">
+                    {t("contact.whereAreWeQuestion")}
+                  </CardTitle>
+                  <p className="text-white/60 text-sm">{t("contact.visitCampus")}</p>
+                </CardHeader>
+                <CardContent className="flex-1 flex flex-col space-y-4">
+                  {/* Email */}
+                  <div className="flex items-start space-x-3">
+                    <Mail className="h-5 w-5 text-sky-400 mt-0.5 shrink-0" />
+                    <div>
+                      <p className="font-semibold text-white">Email</p>
+                      <a
+                        href="mailto:talpatunnelingupv@gmail.com"
+                        className="text-sky-400 hover:text-sky-300 text-sm transition-colors"
+                      >
+                        talpatunnelingupv@gmail.com
+                      </a>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start space-x-3">
-                  <MapPin className="h-5 w-5 text-[#00338d] mt-0.5" />
-                  <div>
-                    <p className="font-semibold">{t("contact.location")}</p>
-                    <p className="text-white/80 text-sm">
-                      {t("contact.building4Q")} (Talpa Tunneling UPV)<br />
-                      {t("contact.polytechnicUniversity")}<br />
-                      {t("contact.caminoVera")}<br />
-                      {t("contact.algiros")}
-                    </p>
+                  {/* Dirección única */}
+                  <div className="flex items-start space-x-3">
+                    <MapPin className="h-5 w-5 text-sky-400 mt-0.5 shrink-0" />
+                    <div>
+                      <p className="font-semibold text-white">{t("contact.building4Q")}</p>
+                      <p className="text-white/80 text-sm mt-0.5">
+                        {t("contact.polytechnicUniversity")} · {t("contact.caminoVera")}, {t("contact.algiros")}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-               
-              </CardContent>
-            </Card>
+                  {/* Mapa estirado para igualar altura con la card de la derecha */}
+                  <div className="bg-white/5 rounded-xl overflow-hidden flex-1 min-h-[240px] border border-white/10 mt-2">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3081.4!2d-0.337435!3d39.481592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604f1b3c2e4f8d%3A0x8b2b7b9b9b9b9b9b!2sUniversitat%20Polit%C3%A8cnica%20de%20Val%C3%A8ncia%2C%20Cam%C3%AD%20de%20Vera%2C%20s%2Fn%2C%20Algir%C3%B3s%2C%2046022%20Val%C3%A8ncia%2C%20Valencia!5e0!3m2!1ses!2ses!4v1703000000000!5m2!1ses!2ses"
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen={false}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
 
             {/* Social Media */}
-            <Card className="bg-gradient-to-b from-[#001b4d] via-[#0f0524] to-[#1E0524] border-white/10">
+            <Card className="bg-gradient-to-b from-[#001b4d] via-[#0f0524] to-[#1E0524] border-purple-400/20 shadow-xl flex flex-col ">
               <CardHeader>
                 <CardTitle className="font-overpass text-xl">{t("contact.followUs")}</CardTitle>
                 <p className="text-white/60 text-sm">{t("contact.stayUpdated")}</p>
@@ -198,7 +214,6 @@ export default function ContactoPage() {
                 </div>
               </CardContent>
             </Card>
-
           </div>
 
           {/* Additional Information */}
