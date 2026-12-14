@@ -116,26 +116,26 @@ export default function EventosPage() {
   const getEventStatus = (type: string) => {
     switch (type) {
       case "futuro":
-        return { color: "bg-green-500/20 hover:bg-green-500/30 text-green-400 border-green-500/30", label: t("events.proximo") }
+        return { color: "bg-green-500/20 hover:bg-green-500/30 text-green-400 border-green-500/30 border-2", label: t("events.proximo") }
       case "presente":
-        return { color: "bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border-blue-500/30", label: t("events.enCurso") }
+        return { color: "bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border-blue-500/30 border-2", label: t("events.enCurso") }
       case "pasado":
-        return { color: "bg-gray-500/20 hover:bg-gray-500/30 text-gray-400 border-gray-500/30", label: t("events.finalizado") }
+        return { color: "bg-gray-500/20 hover:bg-gray-500/30 text-gray-400 border-gray-500/30 border-2", label: t("events.finalizado") }
       default:
-        return { color: "bg-gray-500/20 hover:bg-gray-500/30 text-gray-400 border-gray-500/30", label: t("events.desconocido") }
+        return { color: "bg-gray-500/20 hover:bg-gray-500/30 text-gray-400 border-gray-500/30 border-2", label: t("events.desconocido") }
     }
   }
 
   const getCategoryColor = (category: string) => {
     // Usar las claves de traducción para comparar
     if (category === t("events.competition")) {
-      return "bg-red-500/20 hover:bg-red-500/30 text-red-400 border-red-500/30"
+      return "bg-red-500/20 hover:bg-red-500/30 text-red-400 border-red-500/30 border-2"
     } else if (category === t("events.networking")) {
-      return "bg-pink-500/20 hover:bg-pink-500/30 text-pink-400 border-pink-500/30"
+      return "bg-pink-500/20 hover:bg-pink-500/30 text-pink-400 border-pink-500/30 border-2"
     } else if (category === t("events.recognition")) {
-      return "bg-green-500/20 hover:bg-green-500/30 text-green-400 border-green-500/30"
+      return "bg-green-500/20 hover:bg-green-500/30 text-green-400 border-green-500/30 border-2"
     } else {
-      return "bg-gray-500/20 hover:bg-gray-500/30 text-gray-400 border-gray-500/30"
+      return "bg-gray-500/20 hover:bg-gray-500/30 text-gray-400 border-gray-500/30 border-2"
     }
   }
 
