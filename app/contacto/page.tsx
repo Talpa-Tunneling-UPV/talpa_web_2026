@@ -216,7 +216,29 @@ export default function ContactoPage() {
             </Card>
           </div>
             {/* Contact Form */}
-            <Card className="glass-card border-white/10">
+            <Card className="relative overflow-hidden rounded-2xl border-2 border-sky-400/30 bg-[var(--surface-card-navy)] shadow-2xl">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none relative h-16 w-full overflow-hidden"
+              >
+                <div
+                  className="absolute inset-0 bg-gradient-to-b from-[#001b4d]/90 to-[#00081a]"
+                  style={{ clipPath: "polygon(0 0, 50% 100%, 100% 0)" }}
+                />
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="absolute inset-0 h-full w-full"
+                >
+                  <polyline
+                    points="0,0 50,98 100,0"
+                    fill="none"
+                    stroke="rgba(56, 189, 248, 0.35)"
+                    strokeWidth="1.5"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </div>
               <CardHeader>
                 <CardTitle className="font-overpass text-xl text-white">
                   {t("contact.getInTouch")}
