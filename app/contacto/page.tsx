@@ -355,13 +355,13 @@ export default function ContactoPage() {
                       />
                     </div>
 
-                    <div className="flex justify-end">
+                    <div className="flex justify-center pt-4">
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 !bg-white px-8 py-3 text-sm font-bold !text-[#00338d] transition-all duration-1000 hover:border-white hover:!bg-[#000d2a] hover:!text-white disabled:opacity-60 w-full sm:w-auto"
+                        className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 !bg-white px-12 py-3.5 text-base font-bold !text-[#00338d] transition-all duration-1000 hover:border-white hover:!bg-[#000d2a] hover:!text-white disabled:opacity-60 w-full sm:w-auto"
                       >
-                        <span className="relative z-10 inline-flex items-center gap-2">
+                        <span className="relative z-10 inline-flex items-center gap-2.5">
                           <Send className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           <span>{isSubmitting ? "Enviando..." : "Enviar mensaje"}</span>
                         </span>
