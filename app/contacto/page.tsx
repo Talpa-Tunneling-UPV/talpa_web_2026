@@ -216,7 +216,7 @@ export default function ContactoPage() {
             </Card>
           </div>
             {/* Contact Form */}
-            <Card className="relative overflow-hidden rounded-2xl border-2 border-sky-400/30 bg-[var(--surface-card-navy)] shadow-2xl">
+            <Card className="relative overflow-hidden rounded-2xl border-2 border-sky-400/40 bg-[var(--surface-card-navy)] shadow-2xl">
               <div
                 aria-hidden="true"
                 className="pointer-events-none relative h-16 w-full overflow-hidden"
