@@ -103,7 +103,7 @@ export default function ContactoPage() {
                       <p className="font-semibold text-white">Email</p>
                       <a
                         href="mailto:talpatunnelingupv@gmail.com"
-                        className="text-sky-400 hover:text-sky-300 text-sm transition-colors"
+                        className="text-sky-400 hover:text-sky-300 text-sm transition-colors break-all"
                       >
                         talpatunnelingupv@gmail.com
                       </a>
