@@ -215,45 +215,144 @@ export default function ContactoPage() {
               </CardContent>
             </Card>
           </div>
-
-          {/* Additional Information */}
-          <div className="space-y-6">
-            {/* Location Info */}
+            {/* Contact Form */}
             <Card className="glass-card border-white/10">
               <CardHeader>
-                <CardTitle className="font-overpass text-xl">{t("contact.whereAreWeQuestion")}</CardTitle>
-                <p className="text-white/60 text-sm">{t("contact.visitCampus")}</p>
+                <CardTitle className="font-overpass text-xl text-white">
+                  {t("contact.getInTouch")}
+                </CardTitle>
+                <p className="text-white/60 text-sm">
+                  {t("contact.subtitle")}
+                </p>
               </CardHeader>
-              <CardContent className="space-y-4">
-                {/* Address Info */}
-                <div className="flex items-start space-x-3">
-                  <MapPin className="h-5 w-5 text-[#00338d] mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-white">{t("contact.building4Q")}</p>
-                    <div className="text-white/80 text-sm space-y-1 mt-1">
-                      <p>{t("contact.polytechnicUniversity")}</p>
-                      <p>{t("contact.caminoVera")}</p>
-                      <p>{t("contact.algiros")}</p>
+              <CardContent>
+                {isSubmitted ? (
+                  <div className="py-10 text-center">
+                    <div className="w-16 h-16 bg-emerald-500/20 border border-emerald-500/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <MessageCircle className="w-8 h-8 text-emerald-400" />
                     </div>
+                    <h3 className="font-overpass text-2xl font-bold mb-3 text-white">
+                      {t("contact.messageSent")}
+                    </h3>
+                    <p className="text-white/80 mb-6 max-w-md mx-auto">
+                      {t("contact.thankYouMessage")}
+                    </p>
+                    <Button
+                      onClick={() => {
+                        setIsSubmitted(false)
+                        setFormData({ name: "", email: "", phone: "", subject: "", message: "", reason: "" })
+                      }}
+                      className="rounded-xl border border-white/20 !bg-white !text-[#00338d] font-bold hover:border-white hover:!bg-[#000d2a] hover:!text-white transition-all duration-700"
+                    >
+                      {t("contact.sendAnotherMessage")}
+                    </Button>
                   </div>
-                </div>
-                
-                {/* Map */}
-                <div className="bg-white/5 rounded-lg overflow-hidden h-[300px] lg:h-[520px] mt-8">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3081.4!2d-0.337435!3d39.481592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604f1b3c2e4f8d%3A0x8b2b7b9b9b9b9b9b!2sUniversitat%20Polit%C3%A8cnica%20de%20Val%C3%A8ncia%2C%20Cam%C3%AD%20de%20Vera%2C%20s%2Fn%2C%20Algir%C3%B3s%2C%2046022%20Val%C3%A8ncia%2C%20Valencia!5e0!3m2!1ses!2ses!4v1703000000000!5m2!1ses!2ses"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen={false}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="rounded-lg"
-                  ></iframe>
-                </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="name" className="text-white/90">Nombre *</Label>
+                        <Input
+                          id="name"
+                          required
+                          value={formData.name}
+                          onChange={(e) => handleInputChange("name", e.target.value)}
+                          placeholder="Tu nombre"
+                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="email" className="text-white/90">Email *</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) => handleInputChange("email", e.target.value)}
+                          placeholder="tu@email.com"
+                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="phone" className="text-white/90">Teléfono</Label>
+                        <Input
+                          id="phone"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) => handleInputChange("phone", e.target.value)}
+                          placeholder="+34 600 000 000"
+                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="reason" className="text-white/90">Motivo *</Label>
+                        <Select
+                          value={formData.reason}
+                          onValueChange={(value) => handleInputChange("reason", value)}
+                          required
+                        >
+                          <SelectTrigger id="reason" className="bg-[#00081a]/80 border-white/15 text-white focus:border-sky-400">
+                            <SelectValue placeholder="Selecciona un motivo" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#000d2a] border-white/15 text-white">
+                            <SelectItem value="sponsorship">Patrocinio / Colaboración</SelectItem>
+                            <SelectItem value="join">Unirse al equipo</SelectItem>
+                            <SelectItem value="press">Prensa y medios</SelectItem>
+                            <SelectItem value="other">Consulta general</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="subject" className="text-white/90">Asunto *</Label>
+                        <Input
+                          id="subject"
+                          required
+                          value={formData.subject}
+                          onChange={(e) => handleInputChange("subject", e.target.value)}
+                          placeholder="¿Sobre qué quieres hablar?"
+                          className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="message" className="text-white/90">Mensaje *</Label>
+                      <Textarea
+                        id="message"
+                        required
+                        rows={5}
+                        value={formData.message}
+                        onChange={(e) => handleInputChange("message", e.target.value)}
+                        placeholder="Cuéntanos los detalles de tu consulta..."
+                        className="bg-[#00081a]/80 border-white/15 text-white placeholder:text-white/40 focus:border-sky-400 resize-none"
+                      />
+                    </div>
+
+                    <div className="flex justify-end">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 !bg-white px-8 py-3 text-sm font-bold !text-[#00338d] transition-all duration-1000 hover:border-white hover:!bg-[#000d2a] hover:!text-white disabled:opacity-60 w-full sm:w-auto"
+                      >
+                        <span className="relative z-10 inline-flex items-center gap-2">
+                          <Send className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <span>{isSubmitting ? "Enviando..." : "Enviar mensaje"}</span>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                        />
+                      </button>
+                    </div>
+                  </form>
+                )}
               </CardContent>
             </Card>
-          </div>
         </div>
       </div>
     </div>
