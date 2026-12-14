@@ -195,6 +195,64 @@ export default function FAQPage() {
           })}
         </div>
 
+          {/* Contact Section */}
+          <div className="text-center mt-28 mb-28 md:mb-16">
+            <div className="relative max-w-2xl mx-auto">
+              <Card className="relative overflow-hidden rounded-2xl border-2 border-sky-400/40 bg-[var(--surface-card-navy)] shadow-2xl">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none relative h-16 w-full overflow-hidden"
+                >
+                  <div
+                    className="absolute inset-0 bg-gradient-to-b from-[#001b4d]/90 to-[#00081a]"
+                    style={{ clipPath: "polygon(0 0, 50% 100%, 100% 0)" }}
+                  />
+                  <svg
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 h-full w-full"
+                  >
+                    <polyline
+                      points="0,0 50,98 100,0"
+                      fill="none"
+                      stroke="rgba(56, 189, 248, 0.35)"
+                      strokeWidth="1.5"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                </div>
+                <CardContent className="px-8 pb-10 pt-4">
+                  <div className="flex items-center justify-center gap-3 mb-4">
+                    <h2 className="font-overpass text-2xl font-bold text-white">
+                      {t("faq.notFoundAnswer")}
+                    </h2>
+                  </div>
+
+                  <p className="text-white/80 mb-8 max-w-xl mx-auto">
+                    {t("faq.notFoundAnswerDesc")}
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a
+                      href="mailto:talpatunnelingupv@gmail.com"
+                      className="group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/70 !bg-[#000d2a] px-8 py-3 text-sm font-bold !text-white transition-all duration-1000 hover:border-[#000d2a] hover:!bg-white hover:!text-[#00338d] w-full sm:w-auto"
+                    >
+                      <span className="relative z-10 inline-flex items-center gap-2">
+                        <Mail className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                        <span>{t("faq.contactUs")}</span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338d]/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                      />
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
       <Footer embedded />
     </PageBackground>
   )
