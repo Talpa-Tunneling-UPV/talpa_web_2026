@@ -121,7 +121,7 @@ export default function ContactoPage() {
             </Card>
 
             {/* Social Media */}
-            <Card className="glass-card border-white/10">
+            <Card className="bg-gradient-to-b from-[#001b4d] via-[#0f0524] to-[#1E0524] border-white/10">
               <CardHeader>
                 <CardTitle className="font-overpass text-xl">{t("contact.followUs")}</CardTitle>
                 <p className="text-white/60 text-sm">{t("contact.stayUpdated")}</p>
