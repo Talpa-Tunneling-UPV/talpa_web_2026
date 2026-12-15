@@ -74,6 +74,15 @@ const ALTURA_TARJETA_POR_NIVEL: Record<string, string> = {
   Acero: 'h-36',
 }
 
+const CLAVE_TRADUCCION_POR_NIVEL: Record<string, string> = {
+  Diamante: 'sponsors.tiers.diamond',
+  Rubí: 'sponsors.tiers.ruby',
+  Cuarzo: 'sponsors.tiers.quartz',
+  Titanio: 'sponsors.tiers.titanium',
+  Acero: 'sponsors.tiers.steel',
+}
+
+
 /**
  * Calcula las columnas de la cuadrícula para centrar los bloques
  * cuando un nivel tiene pocos patrocinadores (1 o 2).
@@ -176,7 +185,9 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
                 <div className="mb-8 flex items-center gap-4">
                   <div className="h-px flex-1" style={{ backgroundColor: `${estilo.colorHex}80` }} />
                   <h2 className="font-overpass text-xl font-bold" style={{ color: estilo.colorHex }}>
-                    {nivel.nombre}
+                    {CLAVE_TRADUCCION_POR_NIVEL[nivel.nombre]
+                      ? t(CLAVE_TRADUCCION_POR_NIVEL[nivel.nombre])
+                      : nivel.nombre}
                   </h2>
                   <div className="h-px flex-1" style={{ backgroundColor: `${estilo.colorHex}80` }} />
                 </div>
@@ -211,7 +222,7 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
                 {/* Dossier Español */}
                 <a
-                  href={dossierEs} // <-- AQUÍ VA LA DIRECCIÓN DEL PDF EN ESPAÑOL
+                  href={dossierEs}
                   download="Dossier_Patrocinio_Talpa_Tunneling_UPV_ES.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -224,7 +235,7 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
                 >
                   <span className="relative z-10 inline-flex items-center gap-2">
                     <Download className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
-                    <span>Dossier Español</span>
+                    <span>{t("sponsors.dossier_es")}</span>
                   </span>
                   <span
                     aria-hidden="true"
@@ -248,7 +259,7 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
                 >
                   <span className="relative z-10 inline-flex items-center gap-2">
                     <Download className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
-                    <span>English Dossier</span>
+                    <span>{t("sponsors.dossier_en")}</span>
                   </span>
                   <span
                     aria-hidden="true"
