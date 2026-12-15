@@ -1040,7 +1040,7 @@ const enTranslations = {
     evento: "Event"
   },
   tunneler: {
-    title: "Our Tunneler",
+    title: "Our 2027 Tunneler",
     comingsoon: "Coming Soon"
   },
   team: {
