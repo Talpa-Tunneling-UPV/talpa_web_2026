@@ -34,12 +34,12 @@ const ESTILOS_POR_NIVEL: Record<
   Rubí: {
     texto: 'text-rose-400',
     fondo: 'bg-[#1a0810]/85',
-    colorHex: '#fb7185',
+    colorHex: '#b12633',
   },
   Cuarzo: {
     texto: 'text-violet-400',
     fondo: 'bg-[#110b24]/85',
-    colorHex: '#a78bfa',
+    colorHex: '#CBBAFC',
   },
   Titanio: {
     texto: 'text-slate-300',
