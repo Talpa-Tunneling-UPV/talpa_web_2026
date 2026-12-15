@@ -1,17 +1,15 @@
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { MessageCircle, Users, Wrench, Trophy, GraduationCap, Mail } from "lucide-react"
+import { Mail } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
 import { PageBackground } from "@/components/layout/page-background"
 import { Footer } from "@/components/layout/footer"
 
 {/* Todo: Dependiendo de que direccion tomar con los iconos de las categorias, haria dos cosas. 
     O con iconos nuevos, sin colores, se queda el state-open en azul
-    O con iconos nuevos coloridos, o con estos mismos, matchear el color de state-open y hover con el color de los iconos */}
+    O con iconos de colores talpa*/}
 
 interface FAQ {
   id: string
@@ -144,11 +142,11 @@ export default function FAQPage() {
   ]
 
   const categories = [
-    { id: "proyecto", name: t("faq.categoryProject"), icon: MessageCircle, color: "bg-blue-500/20 text-blue-400" },
-    { id: "equipo", name: t("faq.categoryTeam"), icon: Users, color: "bg-green-500/20 text-green-400" },
-    { id: "tecnologia", name: t("faq.categoryTechnology"), icon: Wrench, color: "bg-purple-500/20 text-purple-400" },
-    { id: "competicion", name: t("faq.categoryCompetition"), icon: Trophy, color: "bg-yellow-500/20 text-yellow-400" },
-    { id: "academico", name: t("faq.categoryAcademic"), icon: GraduationCap, color: "bg-red-500/20 text-red-400" }
+    { id: "proyecto", name: t("faq.categoryProject")},
+    { id: "equipo", name: t("faq.categoryTeam") },
+    { id: "tecnologia", name: t("faq.categoryTechnology") },
+    { id: "competicion", name: t("faq.categoryCompetition") },
+    { id: "academico", name: t("faq.categoryAcademic") }
   ]
   
   return (
@@ -167,14 +165,10 @@ export default function FAQPage() {
         <div className="max-w-4xl mx-auto space-y-12">
           {categories.map((category) => {
             const categoryFAQs = faqs.filter(faq => faq.category === category.id)
-            const Icon = category.icon
             
             return (
               <div key={category.id} className="space-y-6 mb-8">
                 <div className="flex items-center space-x-3 mb-6">
-                  <div className={`p-3 rounded-lg ${category.color}`}>
-                    <Icon className="h-6 w-6" />
-                  </div>
                   <h2 className="font-overpass text-2xl font-bold">{category.name}</h2>
                 </div>
                 
