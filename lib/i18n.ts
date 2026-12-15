@@ -649,7 +649,16 @@ const esTranslations = {
     subtitle: "Empresas y organizaciones que apoyan nuestra misión",
     become_sponsor_title: "¿Quieres reinventar la forma de moverse?",
     become_sponsor_description: "Súmate como patrocinador y forma parte de la próxima generación de ingeniería subterránea.",
-    contact_button: "Conviértete en patrocinador"
+    contact_button: "Conviértete en patrocinador",
+    dossier_es: "Dossier Español",
+    dossier_en: "Dossier Inglés",
+    tiers: {
+      diamond: "Diamante",
+      ruby: "Rubí",
+      quartz: "Cuarzo",
+      titanium: "Titanio",
+      steel: "Acero"
+    }
   },
   departments: {
     title: "Nuestros Departamentos",
@@ -1335,7 +1344,16 @@ const enTranslations = {
     subtitle: "Companies and organizations supporting our mission",
     become_sponsor_title: "Do you want to reinvent the way you move?",
     become_sponsor_description: "Become a sponsor and be part of the next generation of underground engineering.",
-    contact_button: "Contact Us"
+    contact_button: "Contact Us",
+    dossier_es: "Spanish Dossier",
+    dossier_en: "English Dossier",
+    tiers: {
+      diamond: "Diamond",
+      ruby: "Ruby",
+      quartz: "Quartz",
+      titanium: "Titanium",
+      steel: "Steel"
+    }
   },
   departments: {
     title: "Our Departments",

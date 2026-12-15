@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { useTranslation } from '@/hooks/use-translation'
 import { PageBackground } from '@/components/layout/page-background'
 import { Footer } from '@/components/layout/footer'
+import { useState } from "react"
+import { Download } from "lucide-react"
 
 export type Patrocinador = {
   nombre: string
@@ -72,6 +74,15 @@ const ALTURA_TARJETA_POR_NIVEL: Record<string, string> = {
   Acero: 'h-36',
 }
 
+const CLAVE_TRADUCCION_POR_NIVEL: Record<string, string> = {
+  Diamante: 'sponsors.tiers.diamond',
+  Rubí: 'sponsors.tiers.ruby',
+  Cuarzo: 'sponsors.tiers.quartz',
+  Titanio: 'sponsors.tiers.titanium',
+  Acero: 'sponsors.tiers.steel',
+}
+
+
 /**
  * Calcula las columnas de la cuadrícula para centrar los bloques
  * cuando un nivel tiene pocos patrocinadores (1 o 2).
@@ -138,6 +149,15 @@ function TarjetaPatrocinador({
 export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatrocinio[] }) {
   const { t } = useTranslation()
 
+  const dossierEs = "#" // Ejemplo futuro: getPdfPath("Dossier_Patrocinio_Talpa_ES.pdf")
+  const dossierEn = "#" // Ejemplo futuro: getPdfPath("Dossier_Patrocinio_Talpa_EN.pdf")
+
+  const [hoveredBtn, setHoveredBtn] = useState<"es" | "en" | "contact" | null>(null)
+
+  const isEsBlue = hoveredBtn === "es" || hoveredBtn === "contact"
+  const isEnBlue = hoveredBtn === "en" || hoveredBtn === "contact"
+  const isContactWhite = hoveredBtn !== null
+
   return (
     <PageBackground>
     <div className="py-20">
@@ -165,7 +185,9 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
                 <div className="mb-8 flex items-center gap-4">
                   <div className="h-px flex-1" style={{ backgroundColor: `${estilo.colorHex}80` }} />
                   <h2 className="font-overpass text-xl font-bold" style={{ color: estilo.colorHex }}>
-                    {nivel.nombre}
+                    {CLAVE_TRADUCCION_POR_NIVEL[nivel.nombre]
+                      ? t(CLAVE_TRADUCCION_POR_NIVEL[nivel.nombre])
+                      : nivel.nombre}
                   </h2>
                   <div className="h-px flex-1" style={{ backgroundColor: `${estilo.colorHex}80` }} />
                 </div>
@@ -188,29 +210,89 @@ export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatroc
         </div>
 
         {/* (CTA) */}
-        <div className="mt-32 text-center">
-          <h2 className="font-overpass mb-4 text-2xl font-bold text-white md:text-3xl">
-            {t('sponsors.become_sponsor_title')}
-          </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-white/90">
-            {t('sponsors.become_sponsor_description')}
-          </p>
-          <Link
-            href="/contacto"
-            className=" group relative overflow-hidden inline-flex items-center justify-center rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#00338D] transition-colors duration-1000 hover:bg-[var(--surface-card-navy)] hover:border hover:border-white hover:text-white"
-          >
-            <span className="relative z-10">
-              {t("sponsors.contact_button")}
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-            />
-          </Link>
+          <div className="mt-32 mb-28 md:mb-36 text-center">
+            <h2 className="font-overpass mb-4 text-2xl font-bold text-white md:text-3xl">
+              {t("sponsors.become_sponsor_title")}
+            </h2>
+            <p className="mx-auto mb-8 max-w-2xl text-lg text-white/90">
+              {t("sponsors.become_sponsor_description")}
+            </p>
+
+            <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+                {/* Dossier Español */}
+                <a
+                  href={dossierEs}
+                  download="Dossier_Patrocinio_Talpa_Tunneling_UPV_ES.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => setHoveredBtn("es")}
+                  onMouseLeave={() => setHoveredBtn(null)}
+                  className={`group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border px-8 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${isEsBlue
+                      ? "border-white !bg-[#000d2a] !text-white"
+                      : "border-white/20 !bg-white !text-[#00338d]"
+                    }`}
+                >
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    <Download className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                    <span>{t("sponsors.dossier_es")}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full ${isEsBlue ? "via-white/35" : "via-[#00338d]/35"
+                      }`}
+                  />
+                </a>
+
+                {/* English Dossier */}
+                <a
+                  href={dossierEn} // <-- AQUÍ VA LA DIRECCIÓN DEL PDF EN INGLÉS
+                  download="Dossier_Patrocinio_Talpa_Tunneling_UPV_EN.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => setHoveredBtn("en")}
+                  onMouseLeave={() => setHoveredBtn(null)}
+                  className={`group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border px-8 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${isEnBlue
+                      ? "border-white !bg-[#000d2a] !text-white"
+                      : "border-white/20 !bg-white !text-[#00338d]"
+                    }`}
+                >
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    <Download className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                    <span>{t("sponsors.dossier_en")}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full ${isEnBlue ? "via-white/35" : "via-[#00338d]/35"
+                      }`}
+                  />
+                </a>
+              </div>
+
+              {/* Botón de Contacto */}
+              <Link
+                href="/contacto"
+                onMouseEnter={() => setHoveredBtn("contact")}
+                onMouseLeave={() => setHoveredBtn(null)}
+                className={`group relative overflow-hidden inline-flex items-center justify-center rounded-xl border px-8 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${isContactWhite
+                    ? "border-[#000d2a] !bg-white !text-[#00338d]"
+                    : "border-white/70 !bg-[#000d2a] !text-white"
+                  }`}
+              >
+                <span className="relative z-10">
+                  {t("sponsors.contact_button")}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full ${isContactWhite ? "via-[#00338d]/30" : "via-white/30"
+                    }`}
+                />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-    <Footer embedded />
+      <Footer embedded />
     </PageBackground>
   )
 }
