@@ -30,18 +30,17 @@ interface TeamMember {
 
 // Orden y color de cada grupo \\
 // La clave de traducción del título es team.group<Id> → ver i18n \\
-const GROUPS: { id: GroupId; color: string; labelKey: string }[] = [
-  { id: "direction", color: "#E5B345", labelKey: "team.groupDirection" },
-  { id: "software", color: "#7DB9F2", labelKey: "team.groupSoftware" },
-  { id: "hardware", color: "#7DB9F2", labelKey: "team.groupHardware" },
-  { id: "structural", color: "#B8C0D8", labelKey: "team.groupStructural" },
-  { id: "propulsion", color: "#B8C0D8", labelKey: "team.groupPropulsion" },
-  { id: "terrain", color: "#8E9BB8", labelKey: "team.groupTerrain" },
-  { id: "marketing", color: "#E8667F", labelKey: "team.groupMarketing" },
-  { id: "partners", color: "#E8667F", labelKey: "team.groupPartners" },
+const GROUPS: { id: GroupId; labelKey: string }[] = [
+  { id: "direction", labelKey: "team.groupDirection" },
+  { id: "partners", labelKey: "team.groupPartners" },
+  { id: "marketing", labelKey: "team.groupMarketing" },
+  { id: "software", labelKey: "team.groupSoftware" },
+  { id: "hardware", labelKey: "team.groupHardware" },
+  { id: "structural", labelKey: "team.groupStructural" },
+  { id: "propulsion", labelKey: "team.groupPropulsion" },
+  { id: "terrain", labelKey: "team.groupTerrain" },
 ]
 
-const GROUP_COLOR = Object.fromEntries(GROUPS.map((g) => [g.id, g.color])) as Record<GroupId, string>
 
 const currentMembers: TeamMember[] = [
   // Dirección
@@ -268,20 +267,19 @@ const hallOfFameMembers: TeamMember[] = [
   },
 ]
 
-function MemberCard({ member }: { member: TeamMember }) {
+function MemberCard({ member, isHallOfFame = false }: { member: TeamMember; isHallOfFame?: boolean }) {
   const { t } = useTranslation()
   const [imgSrc, setImgSrc] = useState(member.image)
-  const color = GROUP_COLOR[member.group]
-  // Dirección y Project Managers van destacados (borde completo con el color del grupo)
-  const featured = member.group === "direction" || member.roleKey === "team.projectManager"
+  const featured = !isHallOfFame && (member.group === "direction" || member.roleKey === "team.projectManager")
+
   return (
     <div
       className="overflow-hidden rounded-xl border bg-[#00102e]/70 transition-transform duration-300 hover:-translate-y-1"
       style={{
-        borderColor: featured ? color : "rgba(255,255,255,0.15)",
-        borderTopColor: color,
-        borderTopWidth: featured ? 4 : 2,
-        boxShadow: featured ? `0 8px 24px ${color}22` : undefined,
+        borderColor: featured ? "#EEEEEE" : "rgba(125, 185, 242, 0.25)",
+        borderTopColor: featured ? "#EEEEEE" : "#7DB9F2",
+        borderTopWidth: featured ? 4 : 3,
+        boxShadow: featured ? "0 8px 24px rgba(238, 238, 238, 0.12)" : undefined,
       }}
     >
       <div className="relative h-52 overflow-hidden bg-[#00338D]">
@@ -289,18 +287,22 @@ function MemberCard({ member }: { member: TeamMember }) {
           src={imgSrc}
           alt={member.name}
           loading="lazy"
-          className={`h-full w-full object-cover [image-rendering:auto] ${imgSrc === "/placeholder.svg" ? "object-center" : "object-top"
-            }`}
+          className={`h-full w-full object-cover [image-rendering:auto] ${
+            imgSrc === "/placeholder.svg" ? "object-center" : "object-top"
+          }`}
           onError={() => setImgSrc("/placeholder.svg")}
         />
       </div>
 
       <div className="p-5">
         <h3 className="font-overpass text-lg font-bold leading-tight text-white">{member.name}</h3>
-        <p className="mt-1 text-sm font-semibold" style={{ color }}>
+        <p className="mt-1 text-sm font-semibold text-[#7DB9F2]">
           {t(member.roleKey)}
         </p>
-        <p className="mt-1 text-sm text-white/60">{t(member.degreeKey)}</p>
+
+        {!isHallOfFame && (
+          <p className="mt-1 text-sm text-white/60">{t(member.degreeKey)}</p>
+        )}
 
         {(member.linkedin || member.github) && (
           <div className="mt-3 flex gap-3">
@@ -333,37 +335,49 @@ function MemberCard({ member }: { member: TeamMember }) {
   )
 }
 
+
 export default function EquipoPage() {
   const { t } = useTranslation()
   const [hallOpen, setHallOpen] = useState(false)
 
-  const divisions = GROUPS.filter((g) => g.id !== "direction").length
+  const uniqueDegreesCount = new Set(currentMembers.map((m) => m.degreeKey)).size
 
   const stats = [
-    { value: String(currentMembers.length), label: t("stats.members") },
-    { value: String(divisions), label: t("stats.subsystems") },
-    { value: "10+", label: t("stats.degrees") },
-    { value: "2026", label: t("stats.competition") },
-  ]
+  { value: String(currentMembers.length), label: t("stats.members") },
+  { value: String(uniqueDegreesCount), label: t("stats.degrees") },
+]
 
-  return (
+   return (
     <div className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Cabecera */}
+        {/* Cabecera limpia con línea integrada de miembros y titulaciones */}
         <div className="mb-14 text-center">
-          <h1 className="font-overpass mb-6 text-4xl font-bold sm:text-5xl">{t("team.title")}</h1>
-          <p className="mx-auto max-w-3xl text-xl text-white/80">{t("team.subtitle")}</p>
+          <h1 className="font-overpass mb-4 text-4xl font-bold text-[#EEEEEE] sm:text-5xl">
+            {t("team.title")}
+          </h1>
+          <p className="text-lg font-medium text-[#FFED59]">
+            {currentMembers.length} {t("stats.members").toLowerCase()} · {uniqueDegreesCount} {t("stats.degrees").toLowerCase()}
+          </p>
         </div>
+         
+         {/* Miembro y titulaciones con un cuadro, espero confirmacion de Ricardo para eliminar o dejar esta */}
+         {/* <div className="mx-auto mb-16 grid max-w-md grid-cols-2 gap-5">
+           {stats.map((stat) => (
+             <div
+               key={stat.label}
+               className="glass-card border border-[#FFED59]/30 bg-gradient-to-b from-[#001b4d]/80 to-[#000d2a]/90 p-5 text-center shadow-[0_0_20px_rgba(255,237,89,0.08)] transition-all duration-300 hover:border-[#FFED59]/60"
+             >
+               <div className="font-display mb-1 text-3xl font-bold text-[#FFED59]">
+                 {stat.value}
+               </div>
+               <div className="text-sm font-medium text-[#EEEEEE]/80">
+                 {stat.label}
+               </div>
+             </div>
+           ))}
+         </div> */}
 
-        {/* Estadísticas */}
-        <div className="mb-16 grid grid-cols-2 gap-5 md:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="glass-card p-5 text-center">
-              <div className="font-display mb-1 text-3xl font-bold text-white">{stat.value}</div>
-              <div className="text-sm text-white/70">{stat.label}</div>
-            </div>
-          ))}
-        </div>
+
 
         {/* Grupos de miembros */}
         <div className="space-y-14">
@@ -374,12 +388,14 @@ export default function EquipoPage() {
             return (
               <section key={group.id}>
                 <div className="mb-8 flex items-center gap-4">
-                  <div className="h-px flex-1" style={{ backgroundColor: `${group.color}80` }} />
-                  <h2 className="font-overpass text-lg font-bold" style={{ color: group.color }}>
+                  <div className="h-px flex-1 bg-sky-400/80" />
+                  <h2 className="font-overpass text-lg font-bold text-[#7DB9F2]">
                     {t(group.labelKey)}
                   </h2>
-                  <div className="h-px flex-1" style={{ backgroundColor: `${group.color}80` }} />
+                  <div className="h-px flex-1 bg-[#7DB9F2]/50" />
                 </div>
+                
+
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {members.map((member) => (
@@ -425,7 +441,7 @@ export default function EquipoPage() {
               >
                 <div className="grid grid-cols-1 gap-5 pt-8 sm:grid-cols-2 lg:grid-cols-4">
                   {hallOfFameMembers.map((member) => (
-                    <MemberCard key={member.name} member={member} />
+                    <MemberCard key={member.name} member={member} isHallOfFame />
                   ))}
                 </div>
               </motion.div>
