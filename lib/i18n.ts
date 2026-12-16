@@ -47,7 +47,7 @@ const esTranslations = {
         description: "Estudiantes multidisciplinares de la UPV"
       },
       sustainability: {
-        title: "Sostenibilidad", 
+        title: "Sostenibilidad",
         description: "Soluciones ecológicas para el transporte subterráneo"
       }
     }
@@ -75,7 +75,7 @@ const esTranslations = {
     stayUpdated: "Mantente al día con nuestras últimas noticias",
     linkedin: "LinkedIn",
     linkedinDesc: "Actualizaciones profesionales",
-    instagram: "Instagram", 
+    instagram: "Instagram",
     instagramDesc: "Fotos y videos del proyecto",
     joinCommunity: "¡Únete a nuestra comunidad y sigue nuestro progreso hacia la Not a Boring Competition 2027!",
     whereAreWe: "¿Dónde Estamos?",
@@ -169,7 +169,7 @@ const esTranslations = {
     answer18: "Desarrollarás competencias técnicas avanzadas, habilidades de trabajo en equipo, gestión de proyectos, presentación pública, resolución de problemas complejos, y liderazgo. También obtendrás experiencia práctica en tecnologías de vanguardia y contactos profesionales valiosos.",
     // Categorías del FAQ
     categoryProject: "Sobre el Proyecto",
-    categoryTeam: "Únete al Equipo", 
+    categoryTeam: "Únete al Equipo",
     categoryTechnology: "Tecnología",
     categoryCompetition: "Competición",
     categoryAcademic: "Académico"
@@ -551,7 +551,7 @@ const esTranslations = {
     personalData: "Datos Personales",
     fullName: "Nombre completo",
     fullNamePlaceholder: "Tu nombre completo",
-    email: "Correo electrónico", 
+    email: "Correo electrónico",
     emailPlaceholder: "usuario@upv.es",
     phone: "Teléfono móvil",
     phonePlaceholder: "+34 600 000 000",
@@ -587,7 +587,7 @@ const esTranslations = {
     validationHint: "Completa todos los campos obligatorios (*) y acepta el tratamiento de datos para enviar la solicitud",
     selected: "Seleccionado",
     year1: "1º Curso",
-    year2: "2º Curso", 
+    year2: "2º Curso",
     year3: "3º Curso",
     year4: "4º Curso",
     master: "Máster",
@@ -596,13 +596,13 @@ const esTranslations = {
   stats: {
     members: "Miembros",
     membersDesc: "Talento multidisciplinar",
-    subsystems: "Subsistemas", 
+    subsystems: "Subsistemas",
     subsystemsDesc: "Áreas especializadas",
     degrees: "Titulaciones",
     competition: "Competición",
     competitionDesc: "Not-a-Boring Competition",
     edition: "Edición",
-    editionValue: "2ª",   
+    editionValue: "2ª",
     editionDesc: "En la Universitat Politècnica de València"
   },
   subsystems: {
@@ -610,7 +610,7 @@ const esTranslations = {
     description: "Siete áreas especializadas trabajando en conjunto para crear la tuneladora más avanzada de la competición.",
     partners: "Partners",
     partnersDesc: "Gestión empresarial, patrocinios y relaciones estratégicas",
-    marketing: "Marketing", 
+    marketing: "Marketing",
     marketingDesc: "Identidad visual, comunicación y presencia digital",
     propulsion: "Propulsión",
     propulsionDesc: "Sistemas de avance y motores de alta eficiencia",
@@ -618,7 +618,7 @@ const esTranslations = {
     structuralDesc: "Chasis principal e integración de componentes",
     terrain: "Terrenos",
     terrainDesc: "Estudios geotécnicos y comportamiento del suelo",
-   software: "Software",
+    software: "Software",
     softwareDesc: "Web, automatización y control de la tuneladora",
     hardware: "Hardware",
     hardwareDesc: "Electrónica, sensórica y sistemas embebidos"
@@ -667,7 +667,26 @@ const esTranslations = {
   competition: {
     title: "Competición Not-a-Boring 2027",
     subtitle: "El desafío global de tunelización organizado por The Boring Company",
-  }
+  },
+  award: {
+    badge: "Innovation Award",
+    eyebrow: "Not-a-Boring Competition 2026 | Bastrop, Texas",
+    title: "Ganadores del Innovation Award",
+    description: "Talpa Tunneling UPV ha sido galardonado con el Innovation Award en la Not-a-Boring Competition 2026, organizada por The Boring Company. El premio reconoce las soluciones tecnológicas avanzadas que hemos desarrollado para excavar túneles de pequeño diámetro.",
+    criteriaTitle: "El reto evaluó",
+    criteriaSpeed: "Velocidad de perforación",
+    criteriaNavigation: "Precisión de navegación",
+    criteriaInnovation: "Capacidad de innovación",
+    statEditionValue: "5.ª",
+    statEditionLabel: "edición de la competición",
+    statTeamsValue: "8",
+    statTeamsLabel: "equipos internacionales",
+    statEuropeValue: "Único",
+    statEuropeLabel: "equipo europeo",
+    learnMore: "Saber más",
+    imageAlt: "Equipo Talpa Tunneling UPV con el trofeo Innovation Award",
+    photoCaption: "Talpa Tunneling UPV con el trofeo del Innovation Award"
+  },
 }
 
 // Traducciones en inglés
@@ -687,7 +706,7 @@ const enTranslations = {
   },
   hero: {
     title: "On the boring edge",
-    subtitle: "Innovation in Tunneling Technology", 
+    subtitle: "Innovation in Tunneling Technology",
     description: "We develop cutting-edge micro-tunnelers that will revolutionize underground transportation. We are Talpa Tunneling UPV.",
     joinTeam: "Join the Team",
     exploreTunneler: "Explore the Tunneler"
@@ -695,7 +714,7 @@ const enTranslations = {
   cta: {
     title: "Ready to Make History?",
     description: "Join us on this underground adventure. We are looking for passionate students and visionary companies who want to be part of the future.",
-    joinStudent: "Join as a Student", 
+    joinStudent: "Join as a Student",
     collaborateCompany: "Collaborate as Company"
   },
   about: {
@@ -1198,7 +1217,7 @@ const enTranslations = {
     ingenieroPartnersBio: "Specialist in strategic relations and partners."
   },
   events: {
-    title: "Events and Activities", 
+    title: "Events and Activities",
     subtitle: "Stay up to date with our latest activities, presentations and achievements",
     joinCta: "Want to participate?",
     joinDescription: "Join our events and be part of the revolution in tunneling technology. Stay informed about our upcoming activities.",
@@ -1241,7 +1260,7 @@ const enTranslations = {
     fullName: "Full name",
     fullNamePlaceholder: "Your full name",
     email: "Email address",
-    emailPlaceholder: "user@upv.es", 
+    emailPlaceholder: "user@upv.es",
     phone: "Mobile phone",
     phonePlaceholder: "+34 600 000 000",
     degree: "What Degree/Master's do you belong to?",
@@ -1271,13 +1290,13 @@ const enTranslations = {
     errorTitle: "Error sending form",
     validationMessage: "Complete all required fields (*) and accept data processing to submit the application",
     required: "*",
-    yes: "Yes", 
+    yes: "Yes",
     no: "No",
     validationHint: "Complete all required fields (*) and accept data processing to submit the application",
     selected: "Selected",
     year1: "1st Year",
     year2: "2nd Year",
-    year3: "3rd Year", 
+    year3: "3rd Year",
     year4: "4th Year",
     master: "Master's",
     doctorate: "Doctorate"
@@ -1287,11 +1306,11 @@ const enTranslations = {
     membersDesc: "Multidisciplinary talent",
     subsystems: "Subsystems",
     subsystemsDesc: "Specialized areas",
-    degrees: "Degrees", 
+    degrees: "Degrees",
     competition: "Competition",
     competitionDesc: "Not-a-Boring Competition",
     edition: "Edition",
-    editionValue: "1st", 
+    editionValue: "1st",
     editionDesc: "At the Universitat Politècnica de València"
   },
   subsystems: {
@@ -1301,7 +1320,7 @@ const enTranslations = {
     partnersDesc: "Business management, sponsorships and strategic relationships",
     marketing: "Marketing",
     marketingDesc: "Visual identity, communication and social media",
-    propulsion: "Propulsion", 
+    propulsion: "Propulsion",
     propulsionDesc: "Drive systems and high-efficiency motors",
     structural: "Structural Design",
     structuralDesc: "Main chassis and component integration",
@@ -1362,7 +1381,26 @@ const enTranslations = {
   competition: {
     title: "Not-a-Boring Competition",
     subtitle: "The ultimate challenge for innovative tunneling technology",
-  }
+  },
+  award: {
+  badge: "Innovation Award",
+  eyebrow: "Not-a-Boring Competition 2026 | Bastrop, Texas",
+  title: "Innovation Award Winners",
+  description: "Talpa Tunneling UPV won the Innovation Award at the 2026 Not-a-Boring Competition, organized by The Boring Company. The award recognizes the advanced technological solutions we developed for excavating small-diameter tunnels.",
+  criteriaTitle: "The challenge evaluated",
+  criteriaSpeed: "Drilling speed",
+  criteriaNavigation: "Navigation accuracy",
+  criteriaInnovation: "Capacity for innovation",
+  statEditionValue: "5th",
+  statEditionLabel: "edition of the competition",
+  statTeamsValue: "8",
+  statTeamsLabel: "international teams",
+  statEuropeValue: "Only",
+  statEuropeLabel: "European team",
+  learnMore: "Learn more",
+  imageAlt: "Talpa Tunneling UPV team with the Innovation Award trophy",
+  photoCaption: "Talpa Tunneling UPV with the Innovation Award trophy"
+},
 }
 i18n
   .use(LanguageDetector)

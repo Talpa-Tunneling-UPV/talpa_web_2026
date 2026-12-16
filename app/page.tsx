@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { HeroSection } from "@/components/sections/hero-section"
-import { StatsSection } from "@/components/sections/stats-section"
 import { SubsystemsSection } from "@/components/sections/subsystems-section"
 import { CTASection } from "@/components/sections/cta-section"
+import {AwardSection} from "@/components/sections/award-section"
 
 export const metadata: Metadata = {
   title: "Talpa Tunneling UPV | Microtuneladora Not-a-Boring Competition 2027",
@@ -69,8 +69,8 @@ export default function HomePage() {
       />
       <div className="min-h-screen">
         <HeroSection />
-        <StatsSection />
         <SubsystemsSection />
+        <AwardSection />
         <CTASection />
       </div>
     </>
