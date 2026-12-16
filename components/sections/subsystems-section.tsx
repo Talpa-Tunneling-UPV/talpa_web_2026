@@ -1,82 +1,72 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Users, Megaphone, Zap, Wrench, Drill, Wind, Mountain, Shield, Bot, Cpu } from "lucide-react"
+import { Users, Megaphone, Zap, Mountain } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
+import Image from "next/image"
+import type { LucideIcon } from "lucide-react"
+
+type Subsystem = {
+  id: string
+  name: string
+  icon?: LucideIcon
+  image?: string
+  description: string
+  accent: string
+}
 
 export function SubsystemsSection() {
   const { t } = useTranslation()
-  
-  const subsystems = [
+
+  const subsystems: Subsystem[] = [
     {
       id: "partners",
       name: t("subsystems.partners"),
-      icon: Users,
+      icon: Users, // Mantener personas
       description: t("subsystems.partnersDesc"),
-      color: "#4F7DF3",
+      accent: "#7DB9F2",
     },
     {
       id: "marketing",
       name: t("subsystems.marketing"),
-      icon: Megaphone,
+      icon: Megaphone, // Mantener megáfono
       description: t("subsystems.marketingDesc"),
-      color: "#3B82F6",
+      accent: "#7DB9F2",
     },
     {
-      id: "propulsion",
-      name: t("subsystems.propulsion"),
+      id: "software",
+      name: t("subsystems.software"),
+      image: "/software.png",
+      description: t("subsystems.softwareDesc"),
+      accent: "#7DB9F2",
+    },
+    {
+      id: "hardware",
+      name: t("subsystems.hardware"),
       icon: Zap,
-      description: t("subsystems.propulsionDesc"),
-      color: "#10B981",
+      description: t("subsystems.hardwareDesc"),
+      accent: "#7DB9F2",
     },
     {
       id: "structural",
       name: t("subsystems.structural"),
-      icon: Wrench,
+      image: "/corona.png",
       description: t("subsystems.structuralDesc"),
-      color: "#F59E0B",
+      accent: "#7DB9F2",
     },
     {
-      id: "cutting",
-      name: t("subsystems.cutting"),
-      icon: Drill,
-      description: t("subsystems.cuttingDesc"),
-      color: "#EF4444",
-    },
-    {
-      id: "ventilation",
-      name: t("subsystems.ventilation"),
-      icon: Wind,
-      description: t("subsystems.ventilationDesc"),
-      color: "#8B5CF6",
+      id: "propulsion",
+      name: t("subsystems.propulsion"),
+      image: "/propulsion.png",
+      description: t("subsystems.propulsionDesc"),
+      accent: "#7DB9F2",
     },
     {
       id: "terrain",
       name: t("subsystems.terrain"),
-      icon: Mountain,
+      icon: Mountain, // Mantener montaña
       description: t("subsystems.terrainDesc"),
-      color: "#84CC16",
-    },
-    {
-      id: "containment",
-      name: t("subsystems.containment"),
-      icon: Shield,
-      description: t("subsystems.containmentDesc"),
-      color: "#06B6D4",
-    },
-    {
-      id: "automation",
-      name: t("subsystems.automation"),
-      icon: Bot,
-      description: t("subsystems.automationDesc"),
-      color: "#EC4899",
-    },
-    {
-      id: "electrical",
-      name: t("subsystems.electrical"),
-      icon: Cpu,
-      description: t("subsystems.electricalDesc"),
-      color: "#F97316",
+      accent: "#7DB9F2",
     },
   ];
 
@@ -96,7 +86,7 @@ export function SubsystemsSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+        <div className="flex flex-wrap justify-center items-stretch gap-5">
           {subsystems.map((subsystem, index) => (
             <motion.div
               key={subsystem.id}
@@ -104,14 +94,36 @@ export function SubsystemsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.08 }}
-              className="group h-full rounded-2xl border border-white/10 bg-[#001446]/25 p-6 text-center backdrop-blur-sm transition-colors duration-300 hover:bg-[#001446]/40"
-              style={{ borderTopWidth: 4, borderTopColor: subsystem.color }}
+              className="group w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.34px)] xl:w-[calc(25%-15px)] rounded-2xl border border-white/10 bg-[#001446]/25 p-6 text-center backdrop-blur-sm transition-colors duration-300 hover:bg-[#001446]/40"
+              style={{ borderTopWidth: 4, borderTopColor: subsystem.accent }}
             >
               <div
                 className="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
-                style={{ backgroundColor: `${subsystem.color}26` }}
+                style={{ backgroundColor: `${subsystem.accent}26` }}
               >
-                <subsystem.icon className="w-7 h-7" style={{ color: subsystem.color }} />
+                {subsystem.image ? (
+                  <div
+                    role="img"
+                    aria-label={subsystem.name}
+                    className="w-8 h-8"
+                    style={{
+                      backgroundColor: subsystem.accent,
+                      maskImage: `url(${subsystem.image})`,
+                      WebkitMaskImage: `url(${subsystem.image})`,
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskPosition: "center",
+                      WebkitMaskPosition: "center",
+                      maskSize: "contain",
+                      WebkitMaskSize: "contain",
+                    }}
+                  />
+                ) : subsystem.icon ? (
+                  <subsystem.icon
+                    className="w-7 h-7"
+                    style={{ color: subsystem.accent }}
+                  />
+                ) : null}
               </div>
 
               <h3 className="text-base font-bold text-white mb-2">{subsystem.name}</h3>
