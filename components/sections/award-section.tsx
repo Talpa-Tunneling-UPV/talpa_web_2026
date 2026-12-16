@@ -123,26 +123,29 @@ export function AwardSection() {
             className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16"
           >
             <div className="lg:col-span-7">
-              <p className="mb-8 text-lg leading-relaxed text-white/85">
+              <p className="mb-4 text-lg leading-relaxed text-white/85">
                 {t("award.description")}
               </p>
 
               <Link
                 href={LEARN_MORE_HREF}
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3 text-sm font-bold text-[#00338D] transition-colors hover:bg-gray-100"
+                className="group relative overflow-hidden inline-flex w-full items-center justify-center rounded-xl border border-white/20 bg-white py-3 text-sm font-bold text-[#00338d] transition-all duration-300 hover:border-white hover:bg-transparent hover:text-white"
               >
-                <span>{t("award.learnMore")}</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <span className="relative z-10">{t("award.learnMore")}</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                />
               </Link>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 ">
               <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-white/60 md:text-sm">
                 {t("award.criteriaTitle")}
               </h3>
               <ul className="divide-y divide-white/10">
                 {criteria.map((item) => (
-                  <li key={item.label} className="flex items-center gap-4 py-4">
+                  <li key={item.label} className="flex items-center gap-4 py-[19px]">
                     <item.icon
                       className="h-5 w-5 flex-shrink-0 sm:h-6 sm:w-6"
                       style={{ color: GOLD }}
