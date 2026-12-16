@@ -145,7 +145,10 @@ export function AwardSection() {
               </h3>
               <ul className="divide-y divide-white/15">
                 {criteria.map((item) => (
-                  <li key={item.label} className="flex items-center gap-4 py-[19px] ">
+                  <li
+                    key={item.label}
+                    className="flex items-center gap-4 py-[19px] "
+                  >
                     <item.icon
                       className="h-5 w-5 flex-shrink-0 sm:h-6 sm:w-6"
                       style={{ color: GOLD }}
