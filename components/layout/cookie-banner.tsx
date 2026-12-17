@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useTranslation } from "react-i18next"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -13,7 +14,7 @@ import {
   DialogTrigger 
 } from "@/components/ui/dialog"
 import { Switch } from "@/components/ui/switch"
-import { Cookie, Settings, Shield, BarChart3, X } from "lucide-react"
+import { Cookie, Settings, Shield, BarChart3 } from "lucide-react"
 
 interface CookiePreferences {
   necessary: boolean
@@ -22,6 +23,7 @@ interface CookiePreferences {
 }
 
 export function CookieBanner() {
+  const { t } = useTranslation()
   const [showBanner, setShowBanner] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const [preferences, setPreferences] = useState<CookiePreferences>({
@@ -31,14 +33,11 @@ export function CookieBanner() {
   })
 
   useEffect(() => {
-    // Verificar si el usuario ya ha dado su consentimiento
     const cookieConsent = localStorage.getItem('talpa-cookie-consent')
     if (!cookieConsent) {
-      // Mostrar el banner después de un pequeño delay para mejor UX
       const timer = setTimeout(() => setShowBanner(true), 1500)
       return () => clearTimeout(timer)
     } else {
-      // Cargar preferencias guardadas
       try {
         const savedPreferences = JSON.parse(cookieConsent)
         setPreferences(savedPreferences)
@@ -76,19 +75,16 @@ export function CookieBanner() {
     setPreferences(prefs)
     setShowBanner(false)
     
-    // Aquí podrías inicializar las herramientas de analytics/marketing según las preferencias
     if (prefs.analytics) {
-      // Inicializar Google Analytics, etc.
       console.log('Analytics cookies enabled')
     }
     if (prefs.marketing) {
-      // Inicializar herramientas de marketing
       console.log('Marketing cookies enabled')
     }
   }
 
   const handlePreferenceChange = (type: keyof CookiePreferences, value: boolean) => {
-    if (type === 'necessary') return // Las cookies necesarias no se pueden desactivar
+    if (type === 'necessary') return
     
     setPreferences(prev => ({
       ...prev,
@@ -112,26 +108,26 @@ export function CookieBanner() {
                 </div>
                 <div className="space-y-2 sm:space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                    <h3 className="font-overpass font-semibold text-base sm:text-lg">🍪 Configuración de Cookies</h3>
+                    <h3 className="font-overpass font-semibold text-base sm:text-lg">
+                      🍪 {t("cookies.settingsTitle")}
+                    </h3>
                     <Badge variant="secondary" className="bg-[#00338d]/20 text-[#00338d] text-xs w-fit">
-                      RGPD
+                      {t("cookies.gdprShort")}
                     </Badge>
                   </div>
                   <p className="text-white/80 text-sm sm:text-base leading-relaxed">
-                    Utilizamos cookies para mejorar tu experiencia de navegación, analizar el uso del sitio web 
-                    y ayudar en nuestros esfuerzos de marketing. Al hacer clic en "Aceptar todas", consientes 
-                    el uso de TODAS las cookies. También puedes gestionar tus preferencias individualmente.
+                    {t("cookies.bannerDescription")}
                   </p>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-xs text-white/60">
                     <div className="flex items-center gap-2">
                       <Shield className="h-3 w-3 flex-shrink-0" />
-                      <span>Tus datos están protegidos según nuestra</span>
+                      <span>{t("cookies.dataProtectedText")}</span>
                     </div>
                     <a 
                       href="/privacidad" 
                       className="text-[#00338d] hover:text-[#00338d]/80 underline transition-colors duration-200 ml-4 sm:ml-0"
                     >
-                      Política de Privacidad
+                      {t("cookies.privacyPolicy")}
                     </a>
                   </div>
                 </div>
@@ -147,18 +143,17 @@ export function CookieBanner() {
                       className="border-white/30 hover:bg-white/10 text-white/90 transition-all duration-200 hover:border-white/50 hover:scale-105 active:scale-95 min-h-[40px] flex-1 sm:flex-none sm:min-w-[120px]"
                     >
                       <Settings className="h-4 w-4 mr-2 transition-transform hover:rotate-45" />
-                      <span className="font-medium">Personalizar</span>
+                      <span className="font-medium">{t("cookies.customize")}</span>
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="glass-card border-white/20 max-w-2xl max-h-[80vh] overflow-y-auto">
                     <DialogHeader>
                       <DialogTitle className="flex items-center gap-2">
                         <Cookie className="h-5 w-5 text-[#00338d]" />
-                        Configuración de Cookies
+                        {t("cookies.settingsTitle")}
                       </DialogTitle>
                       <DialogDescription className="text-white/70">
-                        Personaliza qué tipos de cookies quieres permitir. Las cookies necesarias 
-                        siempre están activas para el funcionamiento básico del sitio.
+                        {t("cookies.modalDescription")}
                       </DialogDescription>
                     </DialogHeader>
 
@@ -171,8 +166,8 @@ export function CookieBanner() {
                               <Shield className="h-4 w-4 text-green-400" />
                             </div>
                             <div>
-                              <h4 className="font-semibold">Cookies Necesarias</h4>
-                              <p className="text-sm text-white/70">Requeridas para el funcionamiento básico</p>
+                              <h4 className="font-semibold">{t("cookies.necessaryCookiesTitle")}</h4>
+                              <p className="text-sm text-white/70">{t("cookies.necessaryCookiesDesc")}</p>
                             </div>
                           </div>
                           <Switch 
@@ -182,8 +177,7 @@ export function CookieBanner() {
                           />
                         </div>
                         <p className="text-xs text-white/60 ml-11">
-                          Estas cookies son esenciales para que el sitio web funcione correctamente. 
-                          Incluyen funciones como navegación básica, acceso a áreas seguras y preferencias de idioma.
+                          {t("cookies.necessaryCookiesLongDesc")}
                         </p>
                       </div>
 
@@ -195,8 +189,8 @@ export function CookieBanner() {
                               <BarChart3 className="h-4 w-4 text-blue-400" />
                             </div>
                             <div>
-                              <h4 className="font-semibold">Cookies de Análisis</h4>
-                              <p className="text-sm text-white/70">Nos ayudan a mejorar el sitio web</p>
+                              <h4 className="font-semibold">{t("cookies.analyticsCookiesTitle")}</h4>
+                              <p className="text-sm text-white/70">{t("cookies.analyticsCookiesDesc")}</p>
                             </div>
                           </div>
                           <Switch 
@@ -205,8 +199,7 @@ export function CookieBanner() {
                           />
                         </div>
                         <p className="text-xs text-white/60 ml-11">
-                          Estas cookies nos permiten contar visitas y fuentes de tráfico para medir y mejorar 
-                          el rendimiento de nuestro sitio. Nos ayudan a saber qué páginas son más populares.
+                          {t("cookies.analyticsCookiesLongDesc")}
                         </p>
                       </div>
 
@@ -218,8 +211,8 @@ export function CookieBanner() {
                               <Cookie className="h-4 w-4 text-purple-400" />
                             </div>
                             <div>
-                              <h4 className="font-semibold">Cookies de Marketing</h4>
-                              <p className="text-sm text-white/70">Para contenido personalizado</p>
+                              <h4 className="font-semibold">{t("cookies.marketingCookiesTitle")}</h4>
+                              <p className="text-sm text-white/70">{t("cookies.marketingCookiesDesc")}</p>
                             </div>
                           </div>
                           <Switch 
@@ -228,8 +221,7 @@ export function CookieBanner() {
                           />
                         </div>
                         <p className="text-xs text-white/60 ml-11">
-                          Estas cookies pueden ser establecidas por nuestros socios publicitarios para 
-                          crear un perfil de tus intereses y mostrarte anuncios relevantes.
+                          {t("cookies.marketingCookiesLongDesc")}
                         </p>
                       </div>
                     </div>
@@ -241,7 +233,7 @@ export function CookieBanner() {
                       >
                         <div className="flex items-center justify-center gap-2">
                           <Shield className="h-4 w-4 transition-transform group-hover:rotate-12" />
-                          <span className="font-semibold">Guardar Preferencias</span>
+                          <span className="font-semibold">{t("cookies.savePreferences")}</span>
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                       </Button>
@@ -250,7 +242,7 @@ export function CookieBanner() {
                         onClick={() => setShowSettings(false)}
                         className="border-white/30 hover:bg-white/10 transition-all duration-200 hover:border-white/50 sm:min-w-[100px]"
                       >
-                        Cancelar
+                        {t("cookies.cancel")}
                       </Button>
                     </div>
                   </DialogContent>
@@ -263,7 +255,7 @@ export function CookieBanner() {
                   className="border-white/30 hover:bg-white/10 text-white/90 transition-all duration-200 hover:border-white/50 hover:scale-105 active:scale-95 min-h-[40px] flex-1 sm:flex-none sm:min-w-[130px]"
                 >
                   <Shield className="h-4 w-4 mr-2" />
-                  <span className="font-medium">Solo Necesarias</span>
+                  <span className="font-medium">{t("cookies.onlyNecessary")}</span>
                 </Button>
                 
                 <Button 
@@ -273,7 +265,7 @@ export function CookieBanner() {
                 >
                   <div className="flex items-center justify-center gap-2 relative z-10">
                     <Cookie className="h-4 w-4 transition-transform group-hover:rotate-12" />
-                    <span className="font-semibold">Aceptar Todas</span>
+                    <span className="font-semibold">{t("cookies.acceptAll")}</span>
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                 </Button>
@@ -309,6 +301,7 @@ export function useCookieConsent() {
 
 // Componente para gestionar cookies desde la configuración
 export function CookieSettings() {
+  const { t } = useTranslation()
   const [preferences, setPreferences] = useState<CookiePreferences>({
     necessary: true,
     analytics: false,
@@ -329,7 +322,6 @@ export function CookieSettings() {
   const handleSave = () => {
     localStorage.setItem('talpa-cookie-consent', JSON.stringify(preferences))
     
-    // Crear notificación visual moderna
     const notification = document.createElement('div')
     notification.className = 'fixed top-4 right-4 z-50 glass-card border-green-500/30 bg-green-500/10 text-green-100 p-4 rounded-lg shadow-lg transform translate-x-full transition-all duration-300'
     notification.innerHTML = `
@@ -337,18 +329,16 @@ export function CookieSettings() {
         <svg class="h-5 w-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
         </svg>
-        <span class="font-medium">Preferencias guardadas correctamente</span>
+        <span class="font-medium">${t("cookies.preferencesSaved")}</span>
       </div>
     `
     
     document.body.appendChild(notification)
     
-    // Animación de entrada
     setTimeout(() => {
       notification.classList.remove('translate-x-full')
     }, 100)
     
-    // Remover después de 3 segundos
     setTimeout(() => {
       notification.classList.add('translate-x-full')
       setTimeout(() => {
@@ -372,12 +362,11 @@ export function CookieSettings() {
         <div className="flex items-center gap-3">
           <Cookie className="h-6 w-6 text-[#00338d]" />
           <div>
-            <h3 className="font-overpass font-semibold text-xl">Configuración de Cookies</h3>
-            <p className="text-white/70">Gestiona tus preferencias de cookies</p>
+            <h3 className="font-overpass font-semibold text-xl">{t("cookies.settingsTitle")}</h3>
+            <p className="text-white/70">{t("cookies.settingsSubtitle")}</p>
           </div>
         </div>
 
-        {/* Mismas secciones que en el modal pero como componente independiente */}
         <div className="space-y-6">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
@@ -386,8 +375,8 @@ export function CookieSettings() {
                   <Shield className="h-4 w-4 text-green-400" />
                 </div>
                 <div>
-                  <h4 className="font-semibold">Cookies Necesarias</h4>
-                  <p className="text-sm text-white/70">Requeridas para el funcionamiento básico</p>
+                  <h4 className="font-semibold">{t("cookies.necessaryCookiesTitle")}</h4>
+                  <p className="text-sm text-white/70">{t("cookies.necessaryCookiesDesc")}</p>
                 </div>
               </div>
               <Switch checked={preferences.necessary} disabled={true} className="opacity-50" />
@@ -401,8 +390,8 @@ export function CookieSettings() {
                   <BarChart3 className="h-4 w-4 text-blue-400" />
                 </div>
                 <div>
-                  <h4 className="font-semibold">Cookies de Análisis</h4>
-                  <p className="text-sm text-white/70">Nos ayudan a mejorar el sitio web</p>
+                  <h4 className="font-semibold">{t("cookies.analyticsCookiesTitle")}</h4>
+                  <p className="text-sm text-white/70">{t("cookies.analyticsCookiesDesc")}</p>
                 </div>
               </div>
               <Switch 
@@ -419,8 +408,8 @@ export function CookieSettings() {
                   <Cookie className="h-4 w-4 text-purple-400" />
                 </div>
                 <div>
-                  <h4 className="font-semibold">Cookies de Marketing</h4>
-                  <p className="text-sm text-white/70">Para contenido personalizado</p>
+                  <h4 className="font-semibold">{t("cookies.marketingCookiesTitle")}</h4>
+                  <p className="text-sm text-white/70">{t("cookies.marketingCookiesDesc")}</p>
                 </div>
               </div>
               <Switch 
@@ -437,7 +426,7 @@ export function CookieSettings() {
         >
           <div className="flex items-center justify-center gap-2">
             <Shield className="h-5 w-5 transition-transform group-hover:rotate-12" />
-            <span className="font-semibold text-base">Guardar Preferencias</span>
+            <span className="font-semibold text-base">{t("cookies.savePreferences")}</span>
           </div>
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
         </Button>
