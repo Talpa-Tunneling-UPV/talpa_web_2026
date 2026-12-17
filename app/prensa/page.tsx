@@ -1,43 +1,48 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ExternalLink, Calendar, Share2, Linkedin, Users, Trophy } from "lucide-react"
-import { getAssetPath } from "@/lib/assets"
-import { useTranslation } from "@/hooks/use-translation"
-import { PageBackground } from "@/components/layout/page-background"
-import { Footer } from "@/components/layout/footer"
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  ExternalLink,
+  Calendar,
+  Share2,
+  Linkedin,
+  Users,
+  Trophy,
+} from "lucide-react";
+import { getAssetPath } from "@/lib/assets";
+import { useTranslation } from "@/hooks/use-translation";
+import { PageBackground } from "@/components/layout/page-background";
+import { Footer } from "@/components/layout/footer";
 
 interface Article {
-  id: string
-  title: string
-  excerpt: string
-  content: string
-  date: string
-  category: string
-  readTime: string
-  image: string | null
-  author: string
-  linkedinUrl: string
-  likes: number
-  comments: number
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  date: string;
+  category: string;
+  readTime: string;
+  image: string | null;
+  author: string;
+  linkedinUrl: string;
+  likes: number;
+  comments: number;
 }
-
-
 
 const getImageSrc = (image: string | null) => {
   // Si hay imagen, usarla; si no, usar placeholder
-  return image ? image : getAssetPath("placeholder-bg.svg")
-}
+  return image ? image : getAssetPath("placeholder-bg.svg");
+};
 
 export default function PrensaPage() {
-  const { t, currentLanguage } = useTranslation()
+  const { t, currentLanguage } = useTranslation();
 
-  const [isSwapped, setIsSwapped] = useState(false)
-  
+  const [isSwapped, setIsSwapped] = useState(false);
+
   const articles: Article[] = [
     {
       id: "1",
@@ -59,9 +64,10 @@ Gracias a la Universitat Politècnica de València (UPV), a Generación Espontá
       readTime: `4 ${t("press.readTime")}`,
       image: "/galeria/album01/1752147687873.webp",
       author: "Talpa Tunneling UPV",
-      linkedinUrl: "https://www.linkedin.com/posts/talpa-tunneling-upv_tuneladoras-canal-canal-activity-7349059833708408832-prV1?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEJ6Rc4BMQQQSu5sMbGzGHvqN5_Ve9HYKxI",
+      linkedinUrl:
+        "https://www.linkedin.com/posts/talpa-tunneling-upv_tuneladoras-canal-canal-activity-7349059833708408832-prV1?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEJ6Rc4BMQQQSu5sMbGzGHvqN5_Ve9HYKxI",
       likes: 35,
-      comments: 1
+      comments: 1,
     },
     {
       id: "2",
@@ -81,9 +87,10 @@ Gracias por hacernos partícipes de un evento tan especial, y por seguir constru
       readTime: `3 ${t("press.readTime")}`,
       image: "/galeria/album01/21c6cb0f-f632-4f2a-8491-90163cb2dbfd.webp",
       author: "Talpa Tunneling UPV",
-      linkedinUrl: "https://www.linkedin.com/posts/talpa-tunneling-upv_upv-talpatunnelingupv-istobal-activity-7346205033991933952-nKW3?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEJ6Rc4BMQQQSu5sMbGzGHvqN5_Ve9HYKxI",
+      linkedinUrl:
+        "https://www.linkedin.com/posts/talpa-tunneling-upv_upv-talpatunnelingupv-istobal-activity-7346205033991933952-nKW3?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEJ6Rc4BMQQQSu5sMbGzGHvqN5_Ve9HYKxI",
       likes: 43,
-      comments: 2
+      comments: 2,
     },
     {
       id: "3",
@@ -113,15 +120,16 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
       readTime: `4 ${t("press.readTime")}`,
       image: "/galeria/album01/1750866188624.webp",
       author: "Talpa Tunneling UPV",
-      linkedinUrl: "https://www.linkedin.com/posts/talpa-tunneling-upv_taeqneles-autopista-tuneladoras-activity-7343956199094083586-H_fZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEJ6Rc4BMQQQSu5sMbGzGHvqN5_Ve9HYKxI",
+      linkedinUrl:
+        "https://www.linkedin.com/posts/talpa-tunneling-upv_taeqneles-autopista-tuneladoras-activity-7343956199094083586-H_fZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEJ6Rc4BMQQQSu5sMbGzGHvqN5_Ve9HYKxI",
       likes: 28,
-      comments: 0
-    }
-  ]
-  
+      comments: 0,
+    },
+  ];
+
   return (
     <PageBackground>
-  <div className="py-20">
+      <div className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-16">
@@ -131,163 +139,170 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
             <p className="text-xl text-white/80 max-w-3xl mx-auto mb-8">
               {t("press.subtitle")}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            </div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center"></div>
           </div>
 
-        {/* Articles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
-          {articles.map((article) => (
-            <Card key={article.id} className="glass-card border-white/10 hover:border-white/20 transition-all duration-300 group h-full flex flex-col">
-              <div className="relative overflow-hidden rounded-t-lg">
-                <a
-                  href={article.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={article.title}
-                  className="relative block overflow-hidden rounded-t-lg"
-                >
-                <img 
-                  src={getImageSrc(article.image)}
-                  alt={article.title}
-                  className="w-full h-64 object-cover object-center transition-transform duration-300 group-hover:scale-105"
+          {/* Articles Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
+            {articles.map((article) => (
+              <Card
+                key={article.id}
+                className="glass-card border-white/10 hover:border-white/20 transition-all duration-300 group h-full flex flex-col"
+              >
+                <div className="relative overflow-hidden rounded-t-lg">
+                  <a
+                    href={article.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={article.title}
+                    className="relative block overflow-hidden rounded-t-lg"
+                  >
+                    <img
+                      src={getImageSrc(article.image)}
+                      alt={article.title}
+                      className="w-full h-64 object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute top-2 left-2">
+                      <Badge
+                        variant="outline"
+                        className="text-xs rounded-sm border-2 border-sky-400 text-sky-400 bg-[#000d2a] mt-auto"
+                      >
+                        {article.category}
+                      </Badge>
+                    </div>
+                  </a>
+                </div>
+
+                <CardContent className="p-8 flex flex-col h-full">
+                  <div className="flex items-center gap-2 text-sm text-white/60 mb-2">
+                    <Calendar className="h-4 w-4" />
+                    <span>
+                      {new Date(article.date).toLocaleDateString(
+                        currentLanguage.startsWith("en") ? "en-US" : "es-ES",
+                        {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        },
+                      )}
+                    </span>
+                    <span>•</span>
+                    <span>{article.readTime}</span>
+                  </div>
+                  <a
+                    href={article.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block mb-2"
+                  >
+                    <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-sky-400 transition-colors">
+                      {article.title}
+                    </h3>
+                  </a>
+                  <p className="text-white/80 mb-1 line-clamp-2 flex-grow text-sm">
+                    {article.excerpt}
+                  </p>
+
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm text-white/60">
+                      {article.author}
+                    </span>
+                    <div className="flex items-center gap-4 text-sm text-white/60">
+                      <div className="flex items-center gap-1">
+                        <Trophy className="h-4 w-4" />
+                        {article.likes}
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Users className="h-4 w-4" />
+                        {article.comments}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4 mt-auto">
+                    <Button
+                      size="sm"
+                      className="flex-1 bg-[var(--surface-card-navy)] hover:bg-[#00A6FF] border-2 border-sky-400 hover:border-[var(--surface-card-elevated)] transition-all duration-500 ease-in-out"
+                      onClick={() => window.open(article.linkedinUrl, "_blank")}
+                    >
+                      <Linkedin className="h-4 w-4 mr-2" />
+                      {t("press.viewOnLinkedIn")}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="px-3"
+                      onClick={() => {
+                        if (navigator.share) {
+                          navigator.share({
+                            title: article.title,
+                            text: article.excerpt,
+                            url: article.linkedinUrl,
+                          });
+                        }
+                      }}
+                    >
+                      <Share2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* CTA para más contenido */}
+          <div className="mt-32 mb-28 md:mb-36 text-center">
+            <Users className="h-12 w-12 text-sky-400 mx-auto mb-4" />
+            <h2 className="font-overpass mb-4 text-2xl font-bold text-white md:text-3xl">
+              {t("press.stayUpdated")}
+            </h2>
+            <p className="mx-auto mb-8 max-w-5xl text-lg text-white/90">
+              {t("press.followDescription")}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              {/* Botón principal */}
+              <Link
+                href="https://www.linkedin.com/company/talpa-tunneling-upv/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => setIsSwapped(true)}
+                onMouseLeave={() => setIsSwapped(false)}
+                className={`group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white px-6 py-3 text-sm font-bold text-[#00338D] transition-all duration-1000 hover:border-white hover:bg-[var(--surface-card-navy)] hover:text-white w-full sm:w-auto ${
+                  isSwapped
+                    ? "border-white !bg-[#000d2a] !text-white"
+                    : "border-white/20 !bg-white !text-[#00338d]"
+                }`}
+              >
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <Linkedin className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+                  <span>{t("press.followLinkedIn")}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
                 />
-                <div className="absolute top-2 left-2">
-                  <Badge variant="outline" className="text-xs rounded-sm border-2 border-sky-400 text-sky-400 bg-[#000d2a] mt-auto">
-                    {article.category}
-                  </Badge>
-                  </div>
-                </a>
-              </div>
-              
-              <CardContent className="p-8 flex flex-col h-full">
-                <div className="flex items-center gap-2 text-sm text-white/60 mb-2">
-                  <Calendar className="h-4 w-4" />
-                  <span>{new Date(article.date).toLocaleDateString(
-                    currentLanguage.startsWith("en") ? "en-US" : "es-ES",
-                    {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric"
-                    }
-                  )}</span>
-                  <span>•</span>
-                  <span>{article.readTime}</span>
-                </div>
-                <a
-                  href={article.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block mb-2"
-                >
-                  <h3 className="font-overpass text-lg font-bold mb-2 line-clamp-2 group-hover:text-sky-400 transition-colors">
-                    {article.title}
-                  </h3>
-                </a>
-                <p className="text-white/80 mb-1 line-clamp-2 flex-grow text-sm">
-                  {article.excerpt}
-                </p>
-
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-white/60">{article.author}</span>
-                  <div className="flex items-center gap-4 text-sm text-white/60">
-                    <div className="flex items-center gap-1">
-                      <Trophy className="h-4 w-4" />
-                      {article.likes}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Users className="h-4 w-4" />
-                      {article.comments}
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex gap-4 mt-auto">
-                  
-                  
-                  <Button 
-                    size="sm" 
-                    className="flex-1 bg-[var(--surface-card-navy)] hover:bg-[#00A6FF] border-2 border-sky-400 hover:border-[var(--surface-card-elevated)] transition-all duration-500 ease-in-out"
-                    onClick={() => window.open(article.linkedinUrl, '_blank')}
-                  >
-                    <Linkedin className="h-4 w-4 mr-2" />
-{t("press.viewOnLinkedIn")}
-                  </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="sm"
-                    className="px-3"
-                    onClick={() => {
-                      if (navigator.share) {
-                        navigator.share({
-                          title: article.title,
-                          text: article.excerpt,
-                          url: article.linkedinUrl
-                        });
-                      }
-                    }}
-                  >
-                    <Share2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* CTA para más contenido */}
-        <div className="mt-32 mb-28 md:mb-36 text-center">
-              <Users className="h-12 w-12 text-sky-400 mx-auto mb-4" />
-              <h2 className="font-overpass mb-4 text-2xl font-bold text-white md:text-3xl">{t("press.stayUpdated")}</h2>
-              <p className="mx-auto mb-8 max-w-5xl text-lg text-white/90">
-                {t("press.followDescription")}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                {/* Botón principal */}
-                <Link
-                  href="https://www.linkedin.com/company/talpa-tunneling-upv/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onMouseEnter={() => setIsSwapped(true)}
-                  onMouseLeave={() => setIsSwapped(false)}
-                  className={`group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white px-6 py-3 text-sm font-bold text-[#00338D] transition-all duration-1000 hover:border-white hover:bg-[var(--surface-card-navy)] hover:text-white w-full sm:w-auto ${
-                    isSwapped
-                      ? "border-white !bg-[#000d2a] !text-white"
-                      : "border-white/20 !bg-white !text-[#00338d]"
-                  }`}
-                >
-                  <span className="relative z-10 inline-flex items-center gap-2">
-                    <Linkedin className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
-                    <span>{t("press.followLinkedIn")}</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-                  />
-                </Link>
-                <Link
-                  href="/contacto"
-                  onMouseEnter={() => setIsSwapped(true)}
-                  onMouseLeave={() => setIsSwapped(false)}
-                  className={`group relative overflow-hidden inline-flex items-center justify-center rounded-xl border px-6 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${
-                    isSwapped
-                      ? "border-[#000d2a] !bg-white !text-[#00338d]"
-                      : "border-white/70 !bg-[#000d2a] !text-white"
-                  }`}
-                >
-                  <span className="relative z-10">
-                    {t("press.contactTeam")}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338D]/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-                  />
-                </Link>
-              </div>
+              </Link>
+              <Link
+                href="/contacto"
+                onMouseEnter={() => setIsSwapped(true)}
+                onMouseLeave={() => setIsSwapped(false)}
+                className={`group relative overflow-hidden inline-flex items-center justify-center rounded-xl border px-6 py-3 text-sm font-bold transition-all duration-1000 w-full sm:w-auto ${
+                  isSwapped
+                    ? "border-[#000d2a] !bg-white !text-[#00338d]"
+                    : "border-white/70 !bg-[#000d2a] !text-white"
+                }`}
+              >
+                <span className="relative z-10">{t("press.contactTeam")}</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#00338D]/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-    <Footer embedded />
+      <Footer embedded />
     </PageBackground>
-  )
+  );
 }
