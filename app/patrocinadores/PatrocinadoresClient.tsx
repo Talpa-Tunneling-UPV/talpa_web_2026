@@ -149,8 +149,8 @@ function TarjetaPatrocinador({
 export default function PatrocinadoresClient({ niveles }: { niveles: NivelPatrocinio[] }) {
   const { t } = useTranslation()
 
-  const dossierEs = "#" // Ejemplo futuro: getPdfPath("Dossier_Patrocinio_Talpa_ES.pdf")
-  const dossierEn = "#" // Ejemplo futuro: getPdfPath("Dossier_Patrocinio_Talpa_EN.pdf")
+  const dossierEs = "/Sobre_Nosotros_261216_104656.pdf"
+  const dossierEn = "/About_Us_261216_104721.pdf"
 
   const [hoveredBtn, setHoveredBtn] = useState<"es" | "en" | "contact" | null>(null)
 
