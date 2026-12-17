@@ -34,7 +34,7 @@ const getImageSrc = (image: string | null) => {
 }
 
 export default function PrensaPage() {
-  const { t } = useTranslation()
+  const { t, currentLanguage } = useTranslation()
 
   const [isSwapped, setIsSwapped] = useState(false)
   
@@ -163,11 +163,14 @@ Nuestro enfoque: precisión, eficiencia y tecnología de vanguardia en formato m
               <CardContent className="p-8 flex flex-col h-full">
                 <div className="flex items-center gap-2 text-sm text-white/60 mb-2">
                   <Calendar className="h-4 w-4" />
-                  <span>{new Date(article.date).toLocaleDateString('es-ES', { 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                  })}</span>
+                  <span>{new Date(article.date).toLocaleDateString(
+                    currentLanguage.startsWith("en") ? "en-US" : "es-ES",
+                    {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric"
+                    }
+                  )}</span>
                   <span>•</span>
                   <span>{article.readTime}</span>
                 </div>
