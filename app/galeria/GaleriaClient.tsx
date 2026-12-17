@@ -10,7 +10,8 @@ import { Footer } from "@/components/layout/footer"
 
 type Foto = Extract<Elemento, { tipo: "foto" }>
 
-function Incrustado({ item, en }: { item: Exclude<Elemento, Foto>; en: boolean }) {
+function Incrustado({ item }: { item: Exclude<Elemento, Foto> }) {
+  const { t } = useTranslation()
   const [activo, setActivo] = useState(false)
   const esVideo = item.tipo === "youtube"
   const red = item.tipo === "youtube" ? "YouTube" : item.red
@@ -41,36 +42,37 @@ function Incrustado({ item, en }: { item: Exclude<Elemento, Foto>; en: boolean }
       <Play className="h-10 w-10" />
       <span className="font-semibold">{item.titulo}</span>
       <span className="text-sm text-white/70">
-        {en ? `Load from ${red} (it may set cookies)` : `Cargar desde ${red} (puede usar cookies)`}
+        {t("gallery.load", { red })}
       </span>
     </button>
   )
 }
 
 export default function GaleriaClient() {
-  const { currentLanguage } = useTranslation()
+  const { t, currentLanguage } = useTranslation()
   const en = currentLanguage?.startsWith("en") ?? false
   const [foto, setFoto] = useState<Foto | null>(null)
 
   return (
     <PageBackground>
-      <div className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <header className="text-center mb-16">
-            <h1 className="font-overpass text-4xl sm:text-5xl font-bold mb-6">
-              {en ? "Gallery" : "Galería"}
-            </h1>
-            <p className="text-xl text-white/80 max-w-3xl mx-auto">
-              {en ? "Photos and videos from the places we have been." : "Fotos y vídeos de los sitios donde hemos estado."}
-            </p>
-          </header>
+      <div className="flex min-h-screen flex-col">
+        <div className="flex-1 py-20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <header className="text-center mb-16">
+              <h1 className="font-overpass text-4xl sm:text-5xl font-bold mb-6">
+                {t("gallery.title")}
+              </h1>
+              <p className="text-xl text-white/80 max-w-3xl mx-auto">
+                {t("gallery.subtitle")}
+              </p>
+            </header>
 
-          {albumes.length === 0 && (
-            <p className="text-center text-white/70">
-              {en ? "Photos and videos coming soon." : "Muy pronto publicaremos fotos y vídeos."}
-            </p>
-          )}
-
+            {albumes.length === 0 && (
+              <p className="text-center text-white/70">
+                {t("gallery.empty")}
+              </p>
+            )}
+          </div>
           {albumes.map((album) => (
             <section key={album.id} id={album.id} className="mb-16">
               <h2 className="font-overpass text-2xl font-bold">{en ? album.titulo.en : album.titulo.es}</h2>
@@ -93,7 +95,7 @@ export default function GaleriaClient() {
                       />
                     </button>
                   ) : (
-                    <Incrustado key={i} item={item} en={en} />
+                    <Incrustado key={i} item={item} />
                   )
                 )}
               </div>
@@ -107,8 +109,9 @@ export default function GaleriaClient() {
             {foto && <img src={foto.src} alt={foto.alt} className="max-h-[75vh] w-full object-contain" />}
           </DialogContent>
         </Dialog>
+        <div />
+        <Footer embedded />
       </div>
-      <Footer embedded />
     </PageBackground>
   )
 }
