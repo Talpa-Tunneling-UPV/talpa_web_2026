@@ -12,7 +12,7 @@ const esTranslations = {
     departamentos: "Departamentos",
     competicion: "Competición",
     press: "Prensa",
-    events: "Galería",
+    gallery: "Galería",
     faq: "FAQ",
     contact: "Contacto",
     join: "Únete"
@@ -379,6 +379,12 @@ const esTranslations = {
     tecnologia: "Tecnología",
     evento: "Evento"
   },
+    gallery: {
+    title: "Galería",
+    subtitle: "Fotos y vídeos de los sitios donde hemos estado.",
+    empty: "Muy pronto publicaremos fotos y vídeos.",
+    load: "Cargar desde {{red}} (puede usar cookies)"
+  },
   tunneler: {
     title: "Nuestra Tuneladora 2027",
     comingsoon: "Próximamente"
@@ -660,7 +666,7 @@ const enTranslations = {
     departments: "Departments",
     competition: "Competition",
     press: "Press",
-    events: "Gallery",
+    gallery: "Gallery",
     faq: "FAQ",
     contact: "Contact",
     join: "Join"
@@ -1028,6 +1034,12 @@ const enTranslations = {
     tecnologia: "Technology",
     evento: "Event"
   },
+    gallery: {
+    title: "Gallery",
+    subtitle: "Photos and videos from the places we have been.",
+    empty: "Photos and videos coming soon.",
+    load: "Load from {{red}} (it may set cookies)"
+  },
   tunneler: {
     title: "Our 2027 Tunneler",
     comingsoon: "Coming Soon"
@@ -1305,24 +1317,24 @@ const enTranslations = {
     subtitle: "The ultimate challenge for innovative tunneling technology",
   },
   award: {
-  badge: "Innovation Award",
-  eyebrow: "Not-a-Boring Competition 2026 | Bastrop, Texas",
-  title: "Innovation Award Winners",
-  description: "Talpa Tunneling UPV won the Innovation Award at the 2026 Not-a-Boring Competition, organized by The Boring Company. The award recognizes the advanced technological solutions we developed for excavating small-diameter tunnels.",
-  criteriaTitle: "The challenge evaluated",
-  criteriaSpeed: "Drilling speed",
-  criteriaNavigation: "Navigation accuracy",
-  criteriaInnovation: "Capacity for innovation",
-  statEditionValue: "5th",
-  statEditionLabel: "edition of the competition",
-  statTeamsValue: "8",
-  statTeamsLabel: "international teams",
-  statEuropeValue: "Only",
-  statEuropeLabel: "European team",
-  learnMore: "Learn more",
-  imageAlt: "Talpa Tunneling UPV team with the Innovation Award trophy",
-  photoCaption: "Talpa Tunneling UPV with the Innovation Award trophy"
-},
+    badge: "Innovation Award",
+    eyebrow: "Not-a-Boring Competition 2026 | Bastrop, Texas",
+    title: "Innovation Award Winners",
+    description: "Talpa Tunneling UPV won the Innovation Award at the 2026 Not-a-Boring Competition, organized by The Boring Company. The award recognizes the advanced technological solutions we developed for excavating small-diameter tunnels.",
+    criteriaTitle: "The challenge evaluated",
+    criteriaSpeed: "Drilling speed",
+    criteriaNavigation: "Navigation accuracy",
+    criteriaInnovation: "Capacity for innovation",
+    statEditionValue: "5th",
+    statEditionLabel: "edition of the competition",
+    statTeamsValue: "8",
+    statTeamsLabel: "international teams",
+    statEuropeValue: "Only",
+    statEuropeLabel: "European team",
+    learnMore: "Learn more",
+    imageAlt: "Talpa Tunneling UPV team with the Innovation Award trophy",
+    photoCaption: "Talpa Tunneling UPV with the Innovation Award trophy"
+  },
 }
 i18n
   .use(LanguageDetector)
