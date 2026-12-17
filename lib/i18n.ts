@@ -1258,18 +1258,12 @@ const enTranslations = {
     propulsionDesc: "Drive systems and high-efficiency motors",
     structural: "Structural Design",
     structuralDesc: "Main chassis and component integration",
-    cutting: "Cutting and Excavation",
-    cuttingDesc: "Cutting head and drilling systems",
-    ventilation: "Ventilation and Debris Removal",
-    ventilationDesc: "Material evacuation and cooling",
     terrain: "Terrain",
     terrainDesc: "Geotechnical studies and soil behavior",
-    containment: "Containment",
-    containmentDesc: "Tunnel support systems",
-    automation: "Automation",
-    automationDesc: "AI, robotics and process optimization",
-    electrical: "Electrical Systems",
-    electricalDesc: "Electronics, control and embedded systems"
+    software: "Software",
+    softwareDesc: "Web, automation and tunnelling machine control",
+    hardware: "Hardware",
+    hardwareDesc: "Electronics, sensing and embedded systems"
   },
   pages: {
     notFound: "Page not found",
