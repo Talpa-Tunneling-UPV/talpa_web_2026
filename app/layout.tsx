@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     description: "Equipo de estudiantes de la UPV desarrollando microtuneladoras de vanguardia para revolucionar el transporte subterráneo. Not-a-Boring Competition 2027.",
     images: [
       {
-        url: `${siteUrl}/eventos/IMG_3610.jpg`,
+        url: `${siteUrl}/galeria/IMG_3610.jpg`,
         width: 1200,
         height: 630,
         alt: "Equipo Talpa Tunneling UPV - Microtuneladora",
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Talpa Tunneling UPV | Microtuneladora Not-a-Boring Competition",
     description: "Desarrollamos microtuneladoras de vanguardia. Equipo UPV en la Not-a-Boring Competition 2027.",
-    images: [`${siteUrl}/eventos/IMG_3610.jpg`],
+    images: [`${siteUrl}/galeria/IMG_3610.jpg`],
     creator: "@TalpaTunneling",
     site: "@TalpaTunneling",
   },

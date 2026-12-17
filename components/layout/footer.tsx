@@ -10,7 +10,7 @@ const EMBEDDED_ROUTES = [
   "/patrocinadores",
   "/tuneladora",
   "/prensa",
-  "/eventos",
+  "/galeria",
   "/faq",
   "/contacto",
 ]
@@ -37,7 +37,7 @@ export function Footer({ embedded = false }: { embedded?: boolean }) {
     { href: "/equipo", label: t("navigation.team") },
     { href: "/tuneladora", label: t("navigation.tunneler") },
     { href: "/prensa", label: t("navigation.press") },
-    { href: "/eventos", label: t("navigation.events") },
+    { href: "/galeria", label: t("navigation.gallery") },
   ]
 
   const legalLinks = [

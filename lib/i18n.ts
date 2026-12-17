@@ -12,7 +12,7 @@ const esTranslations = {
     departamentos: "Departamentos",
     competicion: "Competición",
     press: "Prensa",
-    events: "Galería",
+    gallery: "Galería",
     faq: "FAQ",
     contact: "Contacto",
     join: "Únete"
@@ -379,6 +379,12 @@ const esTranslations = {
     tecnologia: "Tecnología",
     evento: "Evento"
   },
+    gallery: {
+    title: "Galería",
+    subtitle: "Fotos y vídeos de los sitios donde hemos estado.",
+    empty: "Muy pronto publicaremos fotos y vídeos.",
+    load: "Cargar desde {{red}} (puede usar cookies)"
+  },
   tunneler: {
     title: "Nuestra Tuneladora 2027",
     comingsoon: "Próximamente"
@@ -507,45 +513,6 @@ const esTranslations = {
     ingenieroMarketingBio: "Especialista en marketing y comunicación.",
     pmPartnersBio: "Project Manager del subsistema de partners.",
     ingenieroPartnersBio: "Especialista en relaciones estratégicas y partners."
-  },
-  events: {
-    title: "Eventos y Actividades",
-    subtitle: "Mantente al día con nuestras últimas actividades, presentaciones y logros",
-    joinCta: "¿Quieres participar?",
-    joinDescription: "Únete a nuestros eventos y forma parte de la revolución en tecnología de tunelización.",
-    joinButton: "Únete al Equipo",
-    upcomingEvents: "Próximos Eventos",
-    pastEvents: "Eventos Pasados",
-    next: "Próximo",
-    finished: "Finalizado",
-    competition: "Competición",
-    networking: "Networking",
-    recognition: "Reconocimiento",
-    // Eventos específicos
-    event1Title: "Not-a-Boring Competition 2027",
-    event1Description: "¡El gran desafío! Talpa Tunneling UPV participará en la quinta edición de la Not-a-Boring Competition organizada por The Boring Company. Competiremos con nuestra tuneladora contra equipos de todo el mundo durante una semana de actividades para 'beat the snail' (superar al caracol). Una oportunidad única de demostrar nuestra innovación en tecnología de tunelización.",
-    event2Title: "Evento de Networking - Día 2",
-    event2Description: "En Talpa Tunneling UPV, si hacemos algo, lo hacemos a lo grande. Nuestro evento tuvo que posponerse, pero eso solo significa una cosa: ¡volvemos con más fuerza y con el doble de oportunidades para conocernos! Ven, conócenos y descubre cómo puedes unirte a la revolución subterránea.",
-    event3Title: "Evento de Networking - Día 1 Tarde",
-    event3Description: "Segunda parte del primer día de nuestro evento de networking. Un espacio donde podrás conocer más sobre nuestro proyecto y las oportunidades de unirte al equipo.",
-    event4Title: "Evento de Networking - Día 1 Mañana",
-    event4Description: "Primera parte de nuestro evento de networking donde podrás conocer más sobre Talpa Tunneling UPV, descubrir cómo puedes unirte y charlar con nuestro equipo. También contaremos con la presencia de cátedras, profesores y figuras clave de la universidad.",
-    event5Title: "Evento de Networking - Primera Convocatoria",
-    event5Description: "¿Te imaginas formar parte de un equipo que diseña y construye una tuneladora para competir en un desafío global? Este evento fue cancelado por causas mayores, pero se reprogramó para marzo con el doble de oportunidades.",
-    event6Title: "Incorporación a Generación Espontánea",
-    event6Description: "¡Talpa Tunneling UPV ya forma parte de Generación Espontánea UPV! Hoy celebramos un paso gigante en nuestro camino. Hemos sido reconocidos oficialmente como parte de Generación Espontánea UPV, el programa que impulsa a los equipos más innovadores y emprendedores de la UPV.",
-    // Estados y etiquetas
-    proximo: "Próximo",
-    enCurso: "En Curso",
-    finalizado: "Finalizado",
-    desconocido: "Desconocido",
-    inscritos: "inscritos",
-    asistentes: "asistentes",
-    verDetalles: "Ver Detalles",
-    online: "Online",
-    proximosEventos: "Próximos Eventos",
-    eventosActuales: "Eventos Actuales",
-    eventosPasados: "Eventos Pasados"
   },
   form: {
     personalData: "Datos Personales",
@@ -699,7 +666,7 @@ const enTranslations = {
     departments: "Departments",
     competition: "Competition",
     press: "Press",
-    events: "Gallery",
+    gallery: "Gallery",
     faq: "FAQ",
     contact: "Contact",
     join: "Join"
@@ -1067,6 +1034,12 @@ const enTranslations = {
     tecnologia: "Technology",
     evento: "Event"
   },
+    gallery: {
+    title: "Gallery",
+    subtitle: "Photos and videos from the places we have been.",
+    empty: "Photos and videos coming soon.",
+    load: "Load from {{red}} (it may set cookies)"
+  },
   tunneler: {
     title: "Our 2027 Tunneler",
     comingsoon: "Coming Soon"
@@ -1216,45 +1189,6 @@ const enTranslations = {
     pmPartnersBio: "Project Manager of the partners subsystem.",
     ingenieroPartnersBio: "Specialist in strategic relations and partners."
   },
-  events: {
-    title: "Events and Activities",
-    subtitle: "Stay up to date with our latest activities, presentations and achievements",
-    joinCta: "Want to participate?",
-    joinDescription: "Join our events and be part of the revolution in tunneling technology. Stay informed about our upcoming activities.",
-    joinButton: "Join the Team",
-    upcomingEvents: "Upcoming Events",
-    pastEvents: "Past Events",
-    next: "Next",
-    finished: "Finished",
-    competition: "Competition",
-    networking: "Networking",
-    recognition: "Recognition",
-    // Specific events
-    event1Title: "Not-a-Boring Competition 2027",
-    event1Description: "The great challenge! Talpa Tunneling UPV will participate in the fifth edition of the Not-a-Boring Competition organized by The Boring Company. We will compete with our tunneler against teams from around the world during a week of activities to 'beat the snail'. A unique opportunity to demonstrate our innovation in tunneling technology.",
-    event2Title: "Networking Event - Day 2",
-    event2Description: "At Talpa Tunneling UPV, if we do something, we do it big. Our event had to be postponed, but that only means one thing: we're coming back stronger and with double the opportunities to get to know each other! Come, meet us and discover how you can join the underground revolution.",
-    event3Title: "Networking Event - Day 1 Afternoon",
-    event3Description: "Second part of the first day of our networking event. A space where you can learn more about our project and the opportunities to join the team.",
-    event4Title: "Networking Event - Day 1 Morning",
-    event4Description: "First part of our networking event where you can learn more about Talpa Tunneling UPV, discover how you can join and chat with our team. We will also have the presence of chairs, professors and key figures from the university.",
-    event5Title: "Networking Event - First Call",
-    event5Description: "Can you imagine being part of a team that designs and builds a tunneler to compete in a global challenge? This event was cancelled due to force majeure, but was rescheduled for March with double the opportunities.",
-    event6Title: "Incorporation into Generación Espontánea",
-    event6Description: "Talpa Tunneling UPV is now part of Generación Espontánea UPV! Today we celebrate a giant step in our journey. We have been officially recognized as part of Generación Espontánea UPV, the program that drives the most innovative and entrepreneurial teams at UPV.",
-    // States and labels
-    proximo: "Upcoming",
-    enCurso: "Ongoing",
-    finalizado: "Finished",
-    desconocido: "Unknown",
-    inscritos: "registered",
-    asistentes: "attendees",
-    verDetalles: "View Details",
-    online: "Online",
-    proximosEventos: "Upcoming Events",
-    eventosActuales: "Current Events",
-    eventosPasados: "Past Events"
-  },
   form: {
     personalData: "Personal Data",
     fullName: "Full name",
@@ -1383,24 +1317,24 @@ const enTranslations = {
     subtitle: "The ultimate challenge for innovative tunneling technology",
   },
   award: {
-  badge: "Innovation Award",
-  eyebrow: "Not-a-Boring Competition 2026 | Bastrop, Texas",
-  title: "Innovation Award Winners",
-  description: "Talpa Tunneling UPV won the Innovation Award at the 2026 Not-a-Boring Competition, organized by The Boring Company. The award recognizes the advanced technological solutions we developed for excavating small-diameter tunnels.",
-  criteriaTitle: "The challenge evaluated",
-  criteriaSpeed: "Drilling speed",
-  criteriaNavigation: "Navigation accuracy",
-  criteriaInnovation: "Capacity for innovation",
-  statEditionValue: "5th",
-  statEditionLabel: "edition of the competition",
-  statTeamsValue: "8",
-  statTeamsLabel: "international teams",
-  statEuropeValue: "Only",
-  statEuropeLabel: "European team",
-  learnMore: "Learn more",
-  imageAlt: "Talpa Tunneling UPV team with the Innovation Award trophy",
-  photoCaption: "Talpa Tunneling UPV with the Innovation Award trophy"
-},
+    badge: "Innovation Award",
+    eyebrow: "Not-a-Boring Competition 2026 | Bastrop, Texas",
+    title: "Innovation Award Winners",
+    description: "Talpa Tunneling UPV won the Innovation Award at the 2026 Not-a-Boring Competition, organized by The Boring Company. The award recognizes the advanced technological solutions we developed for excavating small-diameter tunnels.",
+    criteriaTitle: "The challenge evaluated",
+    criteriaSpeed: "Drilling speed",
+    criteriaNavigation: "Navigation accuracy",
+    criteriaInnovation: "Capacity for innovation",
+    statEditionValue: "5th",
+    statEditionLabel: "edition of the competition",
+    statTeamsValue: "8",
+    statTeamsLabel: "international teams",
+    statEuropeValue: "Only",
+    statEuropeLabel: "European team",
+    learnMore: "Learn more",
+    imageAlt: "Talpa Tunneling UPV team with the Innovation Award trophy",
+    photoCaption: "Talpa Tunneling UPV with the Innovation Award trophy"
+  },
 }
 i18n
   .use(LanguageDetector)

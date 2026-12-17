@@ -16,5 +16,5 @@ Disallow: /out/
 Allow: /public/
 Allow: /empresas/
 Allow: /equipo/
-Allow: /eventos/
+Allow: /galeria/
 Allow: /tuneladora/
