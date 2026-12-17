@@ -13,6 +13,9 @@ const EMBEDDED_ROUTES = [
   "/galeria",
   "/faq",
   "/contacto",
+  "/cookies",
+  "/terminos",
+  "/privacidad"
 ]
 
 export function Footer({ embedded = false }: { embedded?: boolean }) {
