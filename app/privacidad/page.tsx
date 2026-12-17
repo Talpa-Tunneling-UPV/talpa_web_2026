@@ -4,13 +4,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Shield, Eye, Database, Lock, Mail, Phone } from "lucide-react"
 import { useTranslation } from "@/hooks/use-translation"
+import { PageBackground } from "@/components/layout/page-background"
+import { Footer } from "@/components/layout/footer"
 
 export default function PrivacidadPage() {
   const { t } = useTranslation()
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+    <PageBackground>
+      <div className="py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
         <div className="text-center mb-16">
           <div className="flex justify-center mb-6">
             <div className="p-4 rounded-full bg-[#00338d]/20 border border-[#00338d]/30">
@@ -368,8 +371,10 @@ export default function PrivacidadPage() {
               </p>
             </CardContent>
           </Card>
+          </div>
         </div>
       </div>
-    </div>
+      <Footer embedded />
+    </PageBackground>
   )
 }

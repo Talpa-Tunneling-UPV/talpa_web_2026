@@ -7,15 +7,18 @@ import { Badge } from "@/components/ui/badge"
 import { Cookie, Shield, BarChart3, Info, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { useTranslation } from "react-i18next"
+import { PageBackground } from "@/components/layout/page-background"
+import { Footer } from "@/components/layout/footer"
 
 export default function CookiesPage() {
   const { t } = useTranslation()
 
   return (
-    <div className="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
+    <PageBackground>
+      <div className="py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="text-center mb-16">
           <div className="flex justify-center mb-6">
             <div className="p-4 rounded-full bg-[#00338d]/20 border border-[#00338d]/30">
               <Cookie className="h-12 w-12 text-[#00338d]" />
@@ -188,9 +191,11 @@ export default function CookiesPage() {
                 </Button>
               </div>
             </CardContent>
-          </Card>
+            </Card>
+          </div>
         </div>
       </div>
-    </div>
+      <Footer embedded />
+    </PageBackground>
   )
 }
