@@ -21,7 +21,7 @@ export function Navigation() {
     { name: t("navigation.tunneler"), href: "/tuneladora" },
     { name: t("navigation.sponsors"), href: "/patrocinadores" },
     { name: t("navigation.press"), href: "/prensa" },
-    { name: t("navigation.events"), href: "/eventos" },
+    { name: t("navigation.galeria"), href: "/galeria" },
     { name: t("navigation.faq"), href: "/faq" },
     { name: t("navigation.contact"), href: "/contacto" },
   ]
